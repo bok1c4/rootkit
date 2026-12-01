@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rootkit — vizuelni pravci (mockup)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px 24px 40px;background:#24262b;color:#e8e8ea;font-family:system-ui,"Segoe UI",sans-serif}
+  h1{font-size:19px;margin:0 0 4px} .lead{margin:0 0 14px;color:#a3a6af;font-size:14px;max-width:900px;line-height:1.45}
+  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid #454852;background:#2e3138;color:#d6d8de;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:#e8e8ea;color:#16171b;border-color:#e8e8ea;font-weight:600}
+  .opis{margin:12px 0 0;color:#c3c6cf;font-size:14px;max-width:900px;line-height:1.5}
+
+  /* ---- zajednički kostur aplikacije ---- */
+  .app{max-width:1240px;background:var(--bg);color:var(--ink);font-family:var(--font);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px;line-height:1.45}
+  .app a{color:var(--acc)}
+  .top{display:flex;align-items:center;gap:20px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--ink);white-space:nowrap} .logo b{color:var(--acc)}
+  .top input{flex:1;min-width:120px;font:inherit;padding:8px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2)}
+  .top nav{display:flex;gap:16px;white-space:nowrap} .top nav span{color:var(--mute)} .top nav .on{color:var(--ink);font-weight:600}
+  .znacka{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;text-align:center;font-weight:700}
+  .telo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0}
+  .sadrzaj{padding:18px 22px 24px;min-width:0}
+  .putanja{color:var(--mute);font-size:13px;margin-bottom:10px;font-family:var(--mono)}
+  .glava{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+  .slika{width:210px;height:230px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);display:grid;place-items:center}
+  .slika svg{width:150px;height:190px}
+  .info{flex:1;min-width:260px}
+  .sifra{font-family:var(--mono);color:var(--mute);font-size:12px;letter-spacing:.06em}
+  h2{margin:2px 0 6px;font-size:26px;line-height:1.15;font-family:var(--naslov)}
+  .ocena{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .ocena svg{width:16px;height:16px;color:var(--acc)} .ocena svg.prazan{color:var(--line)}
+  .ocena b{font-size:16px} .ocena span{color:var(--mute)}
+  .oznake{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .oznake span{padding:2px 9px;border:1px solid var(--line);border-radius:var(--r3);font-size:12px;color:var(--mute);font-family:var(--mono)}
+  .kupi{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .cena{font-size:24px;font-weight:700;font-family:var(--mono)} .cena small{font-size:13px;color:var(--mute);font-weight:400}
+  .dugme{font:inherit;font-weight:700;padding:10px 20px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);border-radius:var(--r2);cursor:pointer}
+  .dugme.sporedno{background:transparent;color:var(--acc)}
+  h3{margin:22px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-family:var(--mono);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
+  td{padding:7px 10px;border-top:1px solid var(--line)} tr:last-child td{border-bottom:1px solid var(--line)}
+  td:first-child{color:var(--mute);width:40%}
+  .merac{display:inline-block;width:70px;height:7px;background:var(--line);vertical-align:middle;margin-right:8px;border-radius:var(--r3);overflow:hidden} .merac i{display:block;height:100%;background:var(--acc)}
+  ol{margin:0;padding-left:20px} ol li{margin-bottom:4px}
+  .rec{padding:10px 0;border-top:1px solid var(--line)} .rec b{margin-right:8px} .rec small{color:var(--mute)}
+
+  /* ---- agent ---- */
+  .agent{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:100%}
+  .agent header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .znak{width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r2);background:var(--acc);color:var(--acc-ink);font-family:var(--mono);font-weight:700}
+  .agent header b{font-family:var(--mono)} .agent header small{display:block;color:var(--mute)}
+  .agent header .x{margin-left:auto;color:var(--mute);font-size:18px}
+  .poruke{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+  .p{max-width:92%;padding:9px 11px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg)}
+  .p.ja{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+  .p .kart{margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:var(--r2);font-family:var(--mono);font-size:12px}
+  .brzi{display:flex;gap:6px;flex-wrap:wrap} .brzi span{padding:4px 10px;border:1px solid var(--acc);color:var(--acc);border-radius:var(--r3);font-size:12px}
+  .unos{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+  .unos div{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r2);color:var(--mute);background:var(--bg);font-family:var(--mono);font-size:13px}
+
+  /* ---- A: Terminal ---- */
+  .tA{--bg:#0b0f0b;--panel:#101610;--ink:#d8f7d8;--mute:#7fae7f;--line:#254525;--acc:#7dfc7d;--acc-ink:#04140a;
+      --font:Consolas,"Cascadia Mono","Courier New",monospace;--mono:Consolas,"Cascadia Mono","Courier New",monospace;--naslov:var(--mono);--r:0;--r2:0;--r3:0}
+  .tA .p.sudo::before{content:"sudo> ";color:var(--acc)} .tA .p.ja::before{content:"$ "}
+  .tA .p{border:0;background:none;padding:0;max-width:100%} .tA .p.ja{background:none;color:var(--ink);align-self:flex-start}
+  .tA h2::before{content:"# ";color:var(--acc)}
+
+  /* ---- B: Tehnički list ---- */
+  .tB{--bg:#f5f4ee;--panel:#ffffff;--ink:#1b2320;--mute:#5f6b66;--line:#d3d7cf;--acc:#1c7448;--acc-ink:#ffffff;
+      --font:system-ui,"Segoe UI",sans-serif;--mono:Consolas,"Cascadia Mono",monospace;--naslov:var(--font);--r:6px;--r2:4px;--r3:3px}
+  .tB .slika{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:21px 21px;background-color:#fff}
+  .tB table{background:#fff;border:1px solid var(--line)} .tB td:first-child{border-right:1px solid var(--line)}
+
+  /* ---- C: Moderna tamna ---- */
+  .tC{--bg:#12161c;--panel:#1a2029;--ink:#e9eef3;--mute:#93a0b0;--line:#2b3542;--acc:#4ade80;--acc-ink:#05210f;
+      --font:system-ui,"Segoe UI",sans-serif;--mono:Consolas,"Cascadia Mono",monospace;--naslov:var(--font);--r:16px;--r2:12px;--r3:99px}
+  .tC .slika{background:radial-gradient(circle at 50% 35%,#24402f,#1a2029 70%)}
+  .tC table{background:var(--panel);border-radius:12px;overflow:hidden} .tC td{border-color:var(--bg)}
+
+  @media (max-width:860px){.telo{grid-template-columns:1fr}.agent{border-left:0;border-top:1px solid var(--line)}.top nav span:not(.on){display:none}}
+</style>
+</head>
+<body>
+<h1>Rootkit — tri vizuelna pravca</h1>
+<p class="lead">Ovo je slika za izbor izgleda, ne aplikacija: dugmad ne rade. Isti ekran (stranica biljke sa otvorenim agentom <b>sudo</b>) u tri stila. Sadržaj i raspored su isti u sva tri, menja se samo izgled.</p>
+<div class="tabs" id="tabs"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 16 16"><path fill="currentColor" d="M2 14C2 6 7 2 14 2c0 7-4 12-12 12z"/></symbol>
+  <symbol id="biljka" viewBox="0 0 150 190">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path d="M75 140C70 100 66 60 72 14c8 44 8 86 3 126z"/><path d="M62 140C50 108 40 78 36 40c16 32 26 64 30 100z"/>
+      <path d="M88 140c8-34 18-64 32-92-2 34-12 64-24 92z"/><path d="M54 140C42 122 30 106 16 94c18 8 32 24 42 46z"/>
+      <path d="M98 140c10-16 22-28 36-36-8 14-18 26-28 36z"/>
+    </g>
+    <path d="M40 140h70l-8 42H48z" fill="currentColor" opacity=".85"/>
+  </symbol>
+</svg>
+
+<div class="app tA" id="app">
+  <div class="top">
+    <div class="logo"><b>&gt;_</b> rootkit</div>
+    <input value="" placeholder="Pretraži biljke: naziv, opis, tip…" aria-label="Pretraga">
+    <nav><span class="on">Katalog</span><span>Korpa<i class="znacka" style="font-style:normal">2</i></span><span>Profil</span><span>sudo &gt;_</span></nav>
+  </div>
+  <div class="telo">
+    <div class="sadrzaj">
+      <div class="putanja">katalog / sobne / sansevierija</div>
+      <div class="glava">
+        <div class="slika"><svg style="color:var(--acc)"><use href="#biljka"/></svg></div>
+        <div class="info">
+          <div class="sifra">MODEL SNS-01 · SADNICA PROIZVEDENA 12. 9. 2026.</div>
+          <h2>Sansevierija „Zmijin jezik”</h2>
+          <div class="ocena">
+            <svg><use href="#list"/></svg><svg><use href="#list"/></svg><svg><use href="#list"/></svg><svg><use href="#list"/></svg><svg class="prazan"><use href="#list"/></svg>
+            <b>4,6 / 5</b><span>(23 ocene)</span>
+          </div>
+          <div class="oznake"><span>sobna</span><span>malo svetla</span><span>suv vazduh</span><span>za početnike</span><span>kancelarija</span></div>
+          <p style="margin:0 0 14px">Biljka koja preživi sobu bez dnevnog svetla i vlasnika koji tri nedelje ne ustaje od tastature. Stoji uspravno, pa staje pored monitora.</p>
+          <div class="kupi"><div class="cena">1.290 <small>RSD</small></div><button class="dugme">Rezerviši</button><button class="dugme sporedno">Pitaj sudo</button></div>
+        </div>
+      </div>
+
+      <h3>Specifikacija</h3>
+      <table>
+        <tr><td>Svetlo</td><td><span class="merac"><i style="width:30%"></i></span>slabo do srednje</td></tr>
+        <tr><td>Zalivanje</td><td><span class="merac"><i style="width:20%"></i></span>na 2–3 nedelje</td></tr>
+        <tr><td>Temperatura</td><td>15–30 °C</td></tr>
+        <tr><td>Visina</td><td>40–60 cm</td></tr>
+        <tr><td>Tip</td><td>sobna, tropsko podneblje, cele godine</td></tr>
+        <tr><td>Ciljna grupa</td><td>početnik, kancelarija, soba bez sunca</td></tr>
+      </table>
+
+      <h3>Uputstvo za održavanje</h3>
+      <ol><li>Presaditi u saksiju sa rupom na dnu, u zemlju za kaktuse.</li><li>Zaliti tek kad je zemlja potpuno suva.</li><li>Jednom mesečno obrisati prašinu sa listova.</li></ol>
+
+      <h3>Recenzije kupaca</h3>
+      <div class="rec"><b>Milica T.</b><small>pristiglo 3. 10. 2026. · 5 / 5</small><div>Stoji pored kućišta već dva meseca i raste. Zalila sam je dvaput.</div></div>
+      <div class="rec"><b>Stefan R.</b><small>pristiglo 21. 9. 2026. · 4 / 5</small><div>Odlična, ali je stigla manja nego što sam očekivao.</div></div>
+    </div>
+
+    <aside class="agent">
+      <header><div class="znak">&gt;_</div><div><b>sudo</b><small>pomoćnik za izbor biljke</small></div><span class="x">×</span></header>
+      <div class="poruke">
+        <div class="p sudo">sudo je tu. Opiši mi svoj sto i naći ću biljku koja će na njemu preživeti.</div>
+        <div class="p ja">Soba bez sunca, često zaboravim da zalijem.</div>
+        <div class="p sudo">Jedan pogodak:
+          <div class="kart">Sansevierija „Zmijin jezik”<br>sobna · početnik · 12. 9. 2026.<br>1.290 RSD · 4,6 / 5 (23)<br><a href="#">otvori biljku →</a></div>
+        </div>
+        <div class="brzi"><span>Rezerviši je</span><span>Još predloga</span><span>Do 1.000 RSD</span></div>
+      </div>
+      <div class="unos"><div>Napiši poruku…</div><button class="dugme">Pošalji</button></div>
+    </aside>
+  </div>
+</div>
+<p class="opis" id="opis"></p>
+
+<script>
+const PRAVCI = [
+  ["tA", "A — Terminal", "Sve je u jednom fontu fiksne širine, zeleno na crnom, bez zaobljenih ivica; agent izgleda kao komandna linija. Najjači karakter i najbliže imenu Rootkit. Rizik: duži tekst (nega, recenzije) se teže čita, a to se ocenjuje heuristikama."],
+  ["tB", "B — Tehnički list", "Svetla podloga, biljka na milimetarskom papiru, specifikacija kao tabela iz uputstva za komponentu. Najčitljivije i najlakše za štampu u PDF dokumentaciju. Rizik: najmanje „gejmerski” od tri."],
+  ["tC", "C — Moderna tamna", "Tamna prodavnica sa zaobljenim karticama i zelenim akcentom, kao sajt za opremu. Čitljiva i poznata kupcima. Rizik: liči na mnoge postojeće sajtove, tema „biljka kao komponenta” se vidi samo u sadržaju."],
+];
+const app = document.getElementById("app"), opis = document.getElementById("opis"), tabs = document.getElementById("tabs");
+const izaberi = (i) => {
+  app.className = "app " + PRAVCI[i][0];
+  opis.textContent = PRAVCI[i][2];
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+};
+PRAVCI.forEach(([, ime], i) => {
+  const b = document.createElement("button");
+  b.textContent = ime; b.onclick = () => izaberi(i); tabs.appendChild(b);
+});
+izaberi(0);
+</script>
+</body>
+</html>
