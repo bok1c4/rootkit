@@ -1,0 +1,18 @@
+> Poruka poslata izvršiocu zadatka 8 (nastavak istog agenta), doslovno: "Fix round 1 for Zadatak 8: the task review and the controller's own run of the agent found issues. Your complete instructions for this round are in the file ai-log/27-zadatak8-ispravka1.md in the project folder. Read it fully and follow it exactly." Ispod je sadržaj tog fajla, doslovno.
+
+The controller ran the agent on the real catalog with a Node script (whole search and order flows work). Fix the following in one round. Keep every brief test passing verbatim.
+
+Controller rulings for this round (recorded as R26):
+- `sledeciKorak` gets an optional 5th parameter `imeKorisnika?: string`, and `ChatService.handleUserInput`'s `okolina` an optional `ime?: string` passed through. The brief's signatures and tests stay valid.
+- `StanjeAgenta` may get one extra field to remember earlier filters (e.g. `prethodniFilteri: Filter[]`), added to `POCETNO_STANJE`.
+
+Findings:
+1. (Important, plan gap) `about_user` must say the logged-in user's name („Prijavljeni ste kao Ana.” + where to see/edit the profile), or invite a guest to log in. Use the new optional name parameter. Test it (name present; guest invitation).
+2. (Controller run) Criteria accumulate silently: after „biljka sa malo svetla”, „imate li lavandu” gives 0 hits and the user never sees why. Fix: (a) every search answer starts with the active criteria in plain words, e.g. „Tražim: tip malo svetla, naziv lavanda.”; (b) in step `pretraga`, „nazad” removes the most recently added criterion (restores the previous filter from the remembered list) and re-runs the search; with no earlier filter it goes to `pocetak`; (c) the zero-hit answer offers „nazad” first in its quick replies and says „Recite „nazad” da uklonim poslednji kriterijum.” Tests for (a)–(c).
+3. (Controller run) Multi-word catalog terms in other grammatical cases are not recognised: „za sobu bez sunca” → `nlu_fallback`. Match multi-word terms word by word: every word of the term must be found by its stem (word minus its last letter when the word has ≥ 4 letters... use the same stem rule per word; short words like „bez” must match whole). Also make „iskusan” match „iskusne/iskusnog” (e.g. stem rule: if a word ends in „-an”, also try it without the „a”: „iskusn”). Tests: „za sobu bez sunca” → ciljnaGrupa „soba bez sunca”; „za iskusne” → „iskusan”; existing tests stay green.
+4. (Review minor 1 — plan focus #4) A search message during `nar_kolicina`/`nar_preuzimanje`/`nar_potvrda` silently drops the order draft. Keep it simple: the answer must say so first („Prekidam rezervaciju i tražim: …”). Test.
+5. (Review minor 2 — safety) An Ollama answer must never confirm an order: treat `confirm` (and `quantity`, `pickup`) coming from Ollama as `nlu_fallback`; only the rules may produce them. Test with a stubbed fetch.
+6. (Assignment: „sumarne recenzije korisnika”) The plant block in answers: after „Ocena: 4,5 / 5 (2 ocene)” add a short review summary — the newest review's text in quotes, cut to ~60 characters (e.g. „Poslednja recenzija: „Cveta već tri meseca…””); „još nema ocena” when none.
+7. (Review minors 4, 5, 7, 8) `kup` prefix matches „kupus/kupatilo” → match whole words „kupi/kupiti/kupujem/kupim”; `tekst.replace(m[0], ' ')` → cut by `m.index`; use the shared `Preuzimanje` type in `korak.ts`; rename the misnamed test „ChatService primer”.
+
+Re-run the covering tests, append a fix report to `.sdd/work/zadatak-8-report.md`, run `npm test` and `npm run build`, commit as "Zadatak 8: ispravke posle pregleda", update the touched files' disclosure blocks (append `ai-log/27-zadatak8-ispravka1.md` to item 2; item 3/4), keep LF line endings, and reply with the short status contract.
