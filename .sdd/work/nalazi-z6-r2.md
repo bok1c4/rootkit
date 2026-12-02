@@ -1,0 +1,2 @@
+1. (Important, introduced by round 1) `Zasticeno.tsx` `bioPrijavljen` guard: logout not via /profil „Odjavi se” (e.g. footer „Vrati demo podatke” while on /korpa or /profil) left a blank protected page. Required: after the user had been logged in and becomes a guest → redirect to `/`, store nothing; a guest opening the route directly → store intent with reason, go to /prijava; never an empty page; profile logout still lands on `/` with „Odjavljeni ste.”.
+2. (Minor) /registracija showed login wording („Prijavite se …”); must use registration wording.
