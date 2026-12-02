@@ -1,0 +1,92 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { expect, test } from 'vitest'
+import { A, B } from './probneBiljke.ts'
+import {
+  izmeni,
+  obrisi,
+  oceni,
+  otkazi,
+  oznaciPristiglo,
+  rezervisi,
+  ukupno,
+} from './rezervacije.ts'
+
+const u = { korisnickoIme: 'ana', biljkaId: 1, kolicina: 2, preuzimanje: 'dostava' as const, napomena: '' }
+const r1 = rezervisi([], u, 'r1', '2026-12-02')
+
+test('rezervisi: nova stavka i spajanje iste biljke', () => {
+  expect(r1).toEqual([{ id: 'r1', ...u, status: 'rezervisano', datum: '2026-12-02' }])
+  const r2 = rezervisi(r1, { ...u, kolicina: 1 }, 'r2', '2026-12-03')
+  expect(r2.length).toBe(1)
+  expect(r2[0].kolicina).toBe(3)
+  expect(r1[0].kolicina).toBe(2) // ulaz nije menjan
+})
+
+test('rezervisi: druga biljka ili drugi korisnik daje novi red', () => {
+  expect(rezervisi(r1, { ...u, biljkaId: 2 }, 'r2', '2026-12-03').length).toBe(2)
+  expect(rezervisi(r1, { ...u, korisnickoIme: 'marko' }, 'r2', '2026-12-03').length).toBe(2)
+})
+
+test('rezervisi: loša količina vraća isti niz', () => {
+  expect(rezervisi(r1, { ...u, kolicina: 0 }, 'x', '2026-12-03')).toBe(r1)
+  expect(rezervisi(r1, { ...u, kolicina: 100 }, 'x', '2026-12-03')).toBe(r1)
+  expect(rezervisi(r1, { ...u, kolicina: 2.5 }, 'x', '2026-12-03')).toBe(r1)
+  expect(rezervisi(r1, { ...u, kolicina: 98 }, 'x', '2026-12-03')).toBe(r1) // 2 + 98 = 100 > 99
+})
+
+test('izmeni, otkazi, obrisi, oceni po statusu', () => {
+  expect(izmeni(r1, 'r1', { kolicina: 5, preuzimanje: 'licno', napomena: 'zvati' })[0]).toMatchObject({
+    kolicina: 5,
+    preuzimanje: 'licno',
+    napomena: 'zvati',
+  })
+  expect(obrisi(r1, 'r1')).toBe(r1) // rezervisano se ne briše
+  expect(oceni(r1, 'r1', 5, 'ok')).toBe(r1) // rezervisano se ne ocenjuje
+  expect(otkazi(r1, 'r1')[0].status).toBe('otkazano')
+  const p = oznaciPristiglo(r1, 'r1')
+  expect(p[0].status).toBe('pristiglo')
+  expect(izmeni(p, 'r1', { kolicina: 9, preuzimanje: 'licno', napomena: '' })).toBe(p)
+  expect(otkazi(p, 'r1')).toBe(p)
+  expect(oceni(p, 'r1', 6, 'x')).toBe(p)
+  expect(oceni(p, 'r1', 0, 'x')).toBe(p)
+  const o = oceni(p, 'r1', 4, 'lepa')
+  expect(o[0].recenzija).toEqual({ ocena: 4, tekst: 'lepa' })
+  expect(oceni(o, 'r1', 1, 'opet')).toBe(o) // samo jednom
+  expect(obrisi(p, 'r1')).toEqual([])
+})
+
+test('izmeni odbija loše količine', () => {
+  const nova = { preuzimanje: 'licno' as const, napomena: '' }
+  expect(izmeni(r1, 'r1', { ...nova, kolicina: 0 })).toBe(r1)
+  expect(izmeni(r1, 'r1', { ...nova, kolicina: 100 })).toBe(r1)
+  expect(izmeni(r1, 'r1', { ...nova, kolicina: 2.5 })).toBe(r1)
+})
+
+test('nepoznat id vraća isti niz', () => {
+  expect(izmeni(r1, 'nema', { kolicina: 1, preuzimanje: 'licno', napomena: '' })).toBe(r1)
+  expect(otkazi(r1, 'nema')).toBe(r1)
+  expect(oznaciPristiglo(r1, 'nema')).toBe(r1)
+  expect(obrisi(r1, 'nema')).toBe(r1)
+  expect(oceni(r1, 'nema', 3, '')).toBe(r1)
+})
+
+test('oznaciPristiglo samo za rezervisano', () => {
+  const o = otkazi(r1, 'r1')
+  expect(oznaciPristiglo(o, 'r1')).toBe(o)
+})
+
+test('ukupno: samo rezervisane stavke tog korisnika', () => {
+  const p = oznaciPristiglo(r1, 'r1')
+  const mix = [...rezervisi(r1, { ...u, biljkaId: 2, kolicina: 1 }, 'r3', '2026-12-03'), { ...p[0], id: 'r4' }]
+  expect(ukupno(mix, 'ana', [A, B])).toBe(2 * 1290 + 890)
+  expect(ukupno(mix, 'marko', [A, B])).toBe(0)
+})
+
+/* REFLEKSIJA (autor, 50–100 reči): */
