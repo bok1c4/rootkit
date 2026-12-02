@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija. Završne ispravke: „Poništi” vraća baš ovu obrisanu stavku.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: ocena se nije prikazivala za neocenjene stavke, a posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: zastavica cekaFokusOcene ostaje postavljena posle otkazane ocene.
  */
 
@@ -29,7 +29,7 @@ const SKRACENO = 110 // toliko znakova opisa se vidi dok nije „Prikaži sve”
 
 // Jedna stavka korpe. Dugmad zavise od statusa: izmena i otkazivanje samo za „rezervisano”, ocena i brisanje samo za „pristiglo”.
 export default function StavkaKorpe({ rezervacija: r, biljka, naFokus }: Props) {
-  const { aktivni, otkazi, oznaciPristiglo, obrisi, vratiObrisano, obavesti } = useStanje()
+  const { aktivni, rezervacije, otkazi, oznaciPristiglo, obrisi, vratiObrisano, obavesti } = useStanje()
   const [otvoreno, postaviOtvoreno] = useState<Otvoreno>(null)
   const [prosireno, postaviProsireno] = useState(false)
   const detaljiId = useId()
@@ -55,9 +55,11 @@ export default function StavkaKorpe({ rezervacija: r, biljka, naFokus }: Props) 
 
   function potvrdiBrisanje() {
     zatvori()
+    const indeks = rezervacije.findIndex((x) => x.id === r.id)
     obrisi(r.id)
     naFokus('pristiglo')
-    obavesti(`Obrisano iz korpe: ${biljka.naziv}`, { tekst: 'Poništi', na: vratiObrisano })
+    // Svako „Poništi” vraća baš ovu stavku, bez obzira na kasnija brisanja.
+    obavesti(`Obrisano iz korpe: ${biljka.naziv}`, { tekst: 'Poništi', na: () => vratiObrisano(r, indeks) })
   }
 
   function oznaci() {

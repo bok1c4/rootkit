@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.
  */
 
@@ -167,7 +167,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
           tekstPoruke = ishodNarudzbe.tekst
           uspeh = ishodNarudzbe.uspeh
         }
-        if (odgovor.prilog?.tip === 'login_required') cekaPrijavuRef.current = true
+        // Posle prijave sudo sam potvrđuje samo ako je prijava tražena pri potvrdi rezervacije (ne i za „ko sam ja”).
+        if (odgovor.prilog?.tip === 'login_required' && odgovor.prilog.nastavi) cekaPrijavuRef.current = true
         nove.push({ od: 'sudo', tekst: tekstPoruke, odgovor, uspeh })
       }
       stanjeRef.current = ishod.stanje

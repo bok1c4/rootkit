@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto. Završne ispravke: odjava briše zapamćenu nameru prijave.
  * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
  */
 
@@ -10,6 +10,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
 import type { Biljka, Korisnik, Preuzimanje, Rezervacija } from '../models/modeli.ts'
 import { BILJKE } from '../services/PlantService.ts'
+import { obrisi as obrisiNameru } from '../services/namera.ts'
 import { vratiDemoPodatke, sacuvaj, ucitaj } from '../services/skladiste.ts'
 import { reducer, type Izmene, type Podaci } from '../services/stanje.ts'
 import { izmeniProfil, prijavi, registruj } from '../services/UserService.ts'
@@ -18,7 +19,7 @@ type Greske = Record<string, string>
 type Akcija = { tekst: string; na: () => void }
 
 function pocetno(): Podaci {
-  return { ...ucitaj(), obrisano: null, demoEpoha: 0 }
+  return { ...ucitaj(), demoEpoha: 0 }
 }
 
 // Današnji datum po lokalnom vremenu, „YYYY-MM-DD”.
@@ -44,7 +45,7 @@ export interface StanjeVrednost {
   otkazi(id: string): void
   oznaciPristiglo(id: string): void
   obrisi(id: string): void
-  vratiObrisano(): void
+  vratiObrisano(rezervacija: Rezervacija, indeks: number): void
   oceni(id: string, ocena: number, tekst: string): void
   obavesti(tekst: string, akcija?: Akcija): void
   vratiDemo(): void
@@ -93,7 +94,10 @@ export function StanjeProvider({ children }: { children: ReactNode }) {
     dispatch({ tip: 'prijava', korisnickoIme, lozinka })
     return true
   }, [])
-  const odjava = useCallback(() => dispatch({ tip: 'odjava' }), [])
+  const odjava = useCallback(() => {
+    obrisiNameru() // zapamćena namera prijave ne sme da preživi odjavu
+    dispatch({ tip: 'odjava' })
+  }, [])
   const registracija = useCallback((korisnik: Korisnik) => {
     const r = registruj(trenutno.current.korisnici, korisnik)
     if (!r.ok) return r.greske
@@ -119,7 +123,7 @@ export function StanjeProvider({ children }: { children: ReactNode }) {
   const otkazi = useCallback((id: string) => dispatch({ tip: 'otkazi', id }), [])
   const oznaciPristiglo = useCallback((id: string) => dispatch({ tip: 'oznaciPristiglo', id }), [])
   const obrisi = useCallback((id: string) => dispatch({ tip: 'obrisi', id }), [])
-  const vratiObrisano = useCallback(() => dispatch({ tip: 'vratiObrisano' }), [])
+  const vratiObrisano = useCallback((rezervacija: Rezervacija, indeks: number) => dispatch({ tip: 'vratiObrisano', rezervacija, indeks }), [])
   const oceni = useCallback((id: string, ocena: number, tekst: string) => {
     const { aktivni: ime, korisnici } = trenutno.current
     const k = korisnici.find((x) => x.korisnickoIme === ime)

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/37-zadatak10-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: posle brisanja poslednje stavke fokus ide na h1.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: posle brisanja poslednje stavke fokus nema cilj (prazna korpa).
  */
 
@@ -31,9 +31,10 @@ export default function Korpa() {
   // fokus ide na naslov grupe u koju je stavka otišla (kod brisanja: grupe iz koje je otišla).
   const [fokusGrupa, postaviFokusGrupu] = useState<Status | null>(null)
   const naslovi = useRef<Partial<Record<Status, HTMLHeadingElement | null>>>({})
+  const glavniNaslov = useRef<HTMLHeadingElement>(null) // kad nema nijedne stavke, fokus ide na h1
   useEffect(() => {
     if (fokusGrupa === null) return
-    naslovi.current[fokusGrupa]?.focus()
+    ;(naslovi.current[fokusGrupa] ?? glavniNaslov.current)?.focus()
     postaviFokusGrupu(null)
   }, [fokusGrupa])
 
@@ -44,7 +45,9 @@ export default function Korpa() {
   if (moje.length === 0) {
     return (
       <>
-        <h1>Korpa rezervacija</h1>
+        <h1 tabIndex={-1} ref={glavniNaslov}>
+          Korpa rezervacija
+        </h1>
         <div className="prazno">
           <p>
             <b>Korpa je prazna.</b> Još niste rezervisali nijednu biljku.
@@ -59,7 +62,9 @@ export default function Korpa() {
 
   return (
     <>
-      <h1>Korpa rezervacija</h1>
+      <h1 tabIndex={-1} ref={glavniNaslov}>
+        Korpa rezervacija
+      </h1>
 
       {GRUPE.map((g) => {
         // samo stavke čija biljka postoji: broj u naslovu i spisak se uvek slažu

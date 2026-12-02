@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama).
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika.
  * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve.
  */
 
@@ -77,7 +77,7 @@ export function ucitaj(): Stanje {
   const rezervacije = procitaj(KLJUCEVI.rezervacije)
   const recenzije = procitaj(KLJUCEVI.recenzije)
 
-  const korisnici = Array.isArray(sirovi) && sirovi.every(jeKorisnik) ? (sirovi as Korisnik[]) : [DEMO_KORISNIK]
+  const korisnici = Array.isArray(sirovi) && sirovi.length > 0 && sirovi.every(jeKorisnik) ? (sirovi as Korisnik[]) : [DEMO_KORISNIK]
   return {
     korisnici,
     // aktivni mora biti postojeći korisnik, inače niko nije prijavljen

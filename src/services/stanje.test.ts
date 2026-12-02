@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/11-zadatak4-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u ispravci Zadatka 4 posle pregleda; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u ispravci Zadatka 4 posle pregleda; pregleda ga AI pregledač. Završne ispravke: test dva uzastopna brisanja i „Poništi”.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -19,7 +19,7 @@ function rezervacija(id: string, status: Rezervacija['status'], korisnik = demo,
 }
 
 function pocetno(rezervacije: Rezervacija[], aktivni: string | null = demo): Podaci {
-  return { korisnici: [DEMO_KORISNIK, ana], aktivni, rezervacije, recenzije: {}, obrisano: null, demoEpoha: 0 }
+  return { korisnici: [DEMO_KORISNIK, ana], aktivni, rezervacije, recenzije: {}, demoEpoha: 0 }
 }
 
 test('tuđa rezervacija se ignoriše', () => {
@@ -35,7 +35,6 @@ test('brisanje stavke koja nije „pristiglo” ne pamti ništa', () => {
   const s = pocetno([rezervacija('a', 'rezervisano')])
   const novo = reducer(s, { tip: 'obrisi', id: 'a' })
   expect(novo.rezervacije).toHaveLength(1)
-  expect(novo.obrisano).toBeNull()
 })
 
 test('brisanje pa vratiObrisano vraća stavku na isto mesto', () => {
@@ -43,10 +42,22 @@ test('brisanje pa vratiObrisano vraća stavku na isto mesto', () => {
   const s = pocetno(niz)
   const obrisano = reducer(s, { tip: 'obrisi', id: 'b' })
   expect(obrisano.rezervacije.map((r) => r.id)).toEqual(['a', 'c'])
-  expect(obrisano.obrisano?.rezervacija.id).toBe('b')
-  const vraceno = reducer(obrisano, { tip: 'vratiObrisano' })
+  const vraceno = reducer(obrisano, { tip: 'vratiObrisano', rezervacija: niz[1], indeks: 1 })
   expect(vraceno.rezervacije).toEqual(niz)
-  expect(vraceno.obrisano).toBeNull()
+  // drugi „Poništi” za istu stavku ne pravi duplikat
+  expect(reducer(vraceno, { tip: 'vratiObrisano', rezervacija: niz[1], indeks: 1 })).toBe(vraceno)
+})
+
+test('dva brisanja zaredom: svako „Poništi” vraća svoju stavku', () => {
+  const niz = [rezervacija('a', 'pristiglo'), rezervacija('b', 'pristiglo'), rezervacija('c', 'pristiglo')]
+  const posleA = reducer(pocetno(niz), { tip: 'obrisi', id: 'a' })
+  const posleB = reducer(posleA, { tip: 'obrisi', id: 'b' })
+  expect(posleB.rezervacije.map((r) => r.id)).toEqual(['c'])
+  // prvo se poništava prvo brisanje (a, mesto 0): vraća se „a”, a ne „b”
+  const vracenoA = reducer(posleB, { tip: 'vratiObrisano', rezervacija: niz[0], indeks: 0 })
+  expect(vracenoA.rezervacije.map((r) => r.id)).toEqual(['a', 'c'])
+  const vracenoB = reducer(vracenoA, { tip: 'vratiObrisano', rezervacija: niz[1], indeks: 1 })
+  expect(vracenoB.rezervacije.map((r) => r.id)).toEqual(['a', 'b', 'c'])
 })
 
 test('ocenjivanje „pristiglo” dodaje tačno jednu recenziju; drugi put ne dodaje', () => {

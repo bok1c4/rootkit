@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame. Završne ispravke: test prazne liste korisnika.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -40,6 +40,11 @@ afterEach(() => vi.unstubAllGlobals())
 test('ucitaj: prazan magacin daje demo podatke', () => {
   vi.stubGlobal('localStorage', napraviMagacin())
   expect(ucitaj()).toEqual(demo)
+})
+
+test('ucitaj: sačuvana prazna lista korisnika vraća demo korisnike', () => {
+  vi.stubGlobal('localStorage', napraviMagacin({ [KLJUCEVI.korisnici]: '[]' }))
+  expect(ucitaj().korisnici).toEqual([DEMO_KORISNIK])
 })
 
 test('ucitaj: pokvaren ključ ne briše ostale', () => {
