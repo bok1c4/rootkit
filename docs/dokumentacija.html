@@ -2,8 +2,8 @@
 <!--
   AI USE DISCLOSURE
   (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
-  (2) Upit: ai-log/35-zadatak10-izvrsilac.md (grana razvoj)
-  (3) Korišćenje i izmene: Stranicu i opise funkcija ekrana napisao je AI izvršilac u Zadatku 10 prema planu, na osnovu koda aplikacije i dizajna; pregleda ih AI pregledač. Snimke ekrana pravi skripta scripts/snimci.mjs, a PDF nastaje štampanjem ove stranice u Chrome-u.
+  (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md (grana razvoj)
+  (3) Korišćenje i izmene: Stranicu i opise funkcija ekrana napisao je AI izvršilac u Zadatku 10 prema planu, na osnovu koda aplikacije i dizajna; pregleda ih AI pregledač. Snimke ekrana pravi skripta scripts/snimci.mjs, a PDF nastaje štampanjem ove stranice u Chrome-u. Zadatak 14: opisi ekrana ažurirani (demo nalozi, sudo otvoren po podrazumevanju i indikator, prekidač jezika), dodate strane 21 i 22 (engleska verzija).
   (4) Uočena ograničenja ili greške: autor mora sam da upiše ime, prezime i broj indeksa na naslovnoj strani.
 -->
 <html lang="sr">
@@ -87,7 +87,7 @@
       <p class="podnaslov">Prototip korisničkog interfejsa prodavnice biljaka sa tekstualnim agentom sudo</p>
       <p class="opis">
         Dokumentacija ekrana: jedan ekran po stranici, a ispod slike opis funkcije koju ekran obavlja.
-        Snimci su pravljeni na širini prozora od 1280 piksela.
+        Snimci su pravljeni na širini prozora od 1280 piksela. Ekrani 1–20 su na srpskom, a poslednja dva (21 i 22) pokazuju englesku verziju, koju korisnik bira prekidačem SR / EN u zaglavlju.
       </p>
       <dl>
         <dt>Predmet</dt>
@@ -107,7 +107,7 @@
         biljke (po prosečnoj oceni, pa po broju ocena), svaku sa cenom i rangom cene. Dugme „Pregledaj katalog” vodi na
         pretragu, „Pitaj sudo” otvara agenta, a „Rezerviši” na kartici otvara dijalog rezervacije. Zaglavlje je isto na
         svim ekranima: brza pretraga po nazivu, Katalog, Korpa (sa brojem rezervisanih stavki, samo kad je korisnik
-        prijavljen), Prijava ili Profil i dugme sudo.
+        prijavljen), Prijava ili Profil, prekidač jezika SR / EN, indikator stanja agenta (ikona terminala sa svetlom, uz dugme) i dugme sudo. Na snimku je panel sudo zatvoren, jer se stranice snimaju bez njega.
       </p>
     </section>
 
@@ -189,7 +189,7 @@
         otvori korpu ili profil dolazi ovde sa objašnjenjem razloga („Prijavite se da dovršite rezervaciju”). Posle
         uspešne prijave korisnik se vraća na stranicu na kojoj je bio, a započeta rezervacija se dovršava tačno jednom.
         Pogrešno korisničko ime ili lozinka daju poruku o grešci, ime ostaje upisano, a lozinka se briše. Okvir „Demo
-        nalog” ispisuje podatke za prijavu, a „Popuni” ih upisuje u polja. Ko nema nalog, ide na registraciju.
+        nalozi” ispisuje sva četiri demo naloga (demo, marko, jelena i stefan) sa lozinkom i opisom njihove korpe, a „Popuni” pored naloga upisuje njegove podatke u polja. Ko nema nalog, ide na registraciju.
       </p>
     </section>
 
@@ -287,7 +287,10 @@
       <h2>17. sudo: pozdrav</h2>
       <img src="snimci/17-sudo-pozdrav.png" alt="Panel agenta sudo sa pozdravom i brzim odgovorima" />
       <p>
-        <b>Funkcija:</b> Otvaranje agenta sa bilo kog ekrana (dugme „sudo” u zaglavlju ili prečica Ctrl+K). Panel se
+        <b>Funkcija:</b> Agent sudo je po podrazumevanju otvoren: panel je pri pokretanju sa desne strane, a zatvara se
+        dugmetom „×”, tasterom Escape, dugmetom „sudo” u zaglavlju ili prečicom Ctrl+K (izbor se pamti u toj kartici
+        pregledača). Pored dugmeta „sudo” stoji indikator stanja agenta (spreman, razmišlja, nova poruka dok je panel
+        zatvoren, Ollama uključena), vidljiv na slici u zaglavlju. Panel se
         otvara sa desne strane, sadržaj stranice ostaje upotrebljiv, a zatvaranje panela ne briše razgovor. Agent se
         predstavlja, kaže šta zna da uradi i nudi brze odgovore „Nađi biljku”, „Naruči biljku” i „Pomoć”, pa se sve može
         i bez kucanja. Zupčanik otvara podešavanja, u kojima se po želji uključuje Ollama kao zamena za prepoznavanje
@@ -327,6 +330,29 @@
         prijava i daje vezu „Prijavi se”. Razgovor se ne gubi: posle prijave (ili registracije) korisnik se vraća na
         stranicu na kojoj je bio, agent javlja „Prijavljeni ste. Nastavljam od potvrde.” i rezervacija se izvršava
         tačno jednom.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>21. Engleska verzija: katalog</h2>
+      <img src="snimci/21-katalog-en.png" alt="Katalog na engleskom jeziku sa prekidačem SR i EN u zaglavlju" />
+      <p>
+        <b>Funkcija:</b> Prekidač „SR / EN” u zaglavlju menja jezik celog interfejsa: oznake, dugmad, poruke o greškama,
+        obaveštenja, nazive i opise biljaka, tipove i ciljne grupe, recenzije, formate datuma i cena. Izbor se pamti u
+        pregledaču i određuje atribut lang stranice. Tipovi i ciljne grupe u adresi pretrage ostaju isti na oba jezika,
+        pa isti filter radi na srpskom i engleskom. Na slici je katalog na engleskom („Catalogue”, „Found: 12 plants”).
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>22. sudo na engleskom</h2>
+      <img src="snimci/22-sudo-en.png" alt="Agent sudo odgovara na engleskom na pretragu indoor under 1000" />
+      <p>
+        <b>Funkcija:</b> Agent razume srpski i engleski unos bez obzira na izabrani jezik interfejsa (ovde „indoor under
+        1000”) i odgovara na jeziku interfejsa: ispisuje šta traži, koliko je pogodaka našao i prikazuje biljke sa
+        engleskim nazivima, opisima, tipom, ciljnom grupom, datumom proizvodnje, cenom sa rangom, ocenom i poslednjom
+        recenzijom, uz vezu „open plant”. Poruke ostaju na jeziku na kome su napisane i kad se jezik interfejsa kasnije
+        promeni.
       </p>
     </section>
   </body>

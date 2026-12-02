@@ -1,12 +1,12 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto.
- * (4) Uočena ograničenja ili greške: skripta zavisi od teksta dugmadi i oznaka u interfejsu (ako se tekst promeni, treba je ažurirati) i od putanje do instaliranog Chrome-a.
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md (grana razvoj)
+ * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto. Zadatak 14: tekstovi dugmadi i polja dolaze iz rečnika interfejsa (src/i18n, Node 26 čita .ts direktno), pa skripta radi na oba jezika; dodati snimci na engleskom (21, 22 i docs/snimci/en/) i provera čiste konzole (Runtime.consoleAPICalled, Runtime.exceptionThrown, Log.entryAdded) na svim stranicama oba jezika.
+ * (4) Uočena ograničenja ili greške: skripta zavisi od ključeva rečnika (ako se ključ preimenuje, treba je ažurirati), od Node-a koji čita .ts fajlove i od putanje do instaliranog Chrome-a.
  */
 
-// Pravi 20 snimaka ekrana u docs/snimci/. Koristi samo ugrađene module Node-a:
+// Pravi 22 snimka ekrana u docs/snimci/ i 3 engleska u docs/snimci/en/, pa proverava da konzola ostaje čista na svim stranicama oba jezika. Koristi samo ugrađene module Node-a:
 // pokreće `vite preview`, pokreće Chrome bez prozora i razgovara sa njim preko DevTools protokola (WebSocket).
 // Pokretanje: npm run snimci
 
@@ -16,8 +16,12 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// Tekstovi dugmadi i polja se traže u istim rečnicima koje koristi aplikacija (Node 26 izvršava .ts fajlove).
+import { recnici, agentRecnici } from '../src/i18n/index.ts'
+
 const KOREN = join(dirname(fileURLToPath(import.meta.url)), '..')
 const IZLAZ = join(KOREN, 'docs', 'snimci')
+const IZLAZ_EN = join(IZLAZ, 'en')
 const CHROME = process.env.CHROME_PUTANJA ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const SERVER_PORT = 4173
 const CHROME_PORT = 9223
@@ -99,7 +103,7 @@ const poOznaci = (tekst, k = document) =>
 `
 
 async function pokreni() {
-  mkdirSync(IZLAZ, { recursive: true })
+  mkdirSync(IZLAZ_EN, { recursive: true })
   const profil = mkdtempSync(join(tmpdir(), 'rootkit-chrome-'))
   let server
   let chrome
@@ -136,6 +140,16 @@ async function pokreni() {
     const cdp = (m, p) => veza.posalji(m, p, sessionId)
     await cdp('Page.enable')
     await cdp('Runtime.enable')
+    await cdp('Log.enable')
+    // Sve greške iz konzole stranice, sa oznakom gde je nastala (vidi `kontekst`).
+    const greske = []
+    let kontekst = ''
+    veza.slusaoci.push((d) => {
+      if (d.sessionId !== sessionId) return
+      if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') greske.push(`${kontekst}: console.error ${d.params.args.map((a) => a.value ?? a.description).join(' ')}`)
+      if (d.method === 'Runtime.exceptionThrown') greske.push(`${kontekst}: izuzetak ${d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text}`)
+      if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') greske.push(`${kontekst}: ${d.params.entry.text} ${d.params.entry.url ?? ''}`)
+    })
     await cdp('Emulation.setScrollbarsHidden', { hidden: true }) // bez traka za klizanje na snimcima
 
     // ---------- radnje nad stranicom ----------
@@ -154,6 +168,7 @@ async function pokreni() {
     }
 
     async function idi(putanja) {
+      kontekst = `${J} ${putanja}`
       const ucitano = new Promise((resolve) => {
         const s = (d) => {
           if (d.method === 'Page.loadEventFired' && d.sessionId === sessionId) {
@@ -172,11 +187,16 @@ async function pokreni() {
       await cekaj(300)
     }
 
+    // Jezik snimaka: 'sr' ili 'en'. Rečnici su isti kao u aplikaciji.
+    let J = 'sr'
+    const T = () => recnici[J]
+    const A = () => agentRecnici[J]
+
     // Čisto stanje: obriše oba skladišta (aplikacija tada učitava demo podatke).
     // Panel sudo je podrazumevano otvoren, pa se pamti da je zatvoren: stranice se snimaju bez njega.
     async function reset() {
       await idi('/')
-      await ev(`localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('rootkit_sudo_zatvoren', '1'); return true`)
+      await ev(`localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('rootkit_sudo_zatvoren', '1'); localStorage.setItem('rootkit_jezik', ${JSON.stringify(J)}); return true`)
       await idi('/')
     }
 
@@ -225,15 +245,17 @@ async function pokreni() {
     // Prijava kroz sam interfejs: dugme „Popuni” pa „Prijavi se”.
     async function prijaviDemo() {
       await idi('/prijava')
-      await klikni('Popuni')
-      await klikni('Prijavi se', 'button')
+      await ev(`const e = document.querySelector('button[aria-label="' + ${JSON.stringify(T().prijava.popuniNalog('demo'))} + '"]'); if (!e) return { greska: 'Nema dugmeta Popuni nalog demo' }; e.click(); return true`)
+      await cekaj(200)
+      await klikni(T().prijava.prijaviSe, 'button')
       await cekaj(500)
     }
 
+    const A_poruka = () => T().agent.poruka
     // Razgovor sa agentom: kuca poruku u polje i šalje.
     async function kazi(tekst) {
-      await upisi('Poruka za sudo', tekst)
-      await klikni('Pošalji', 'button')
+      await upisi(A_poruka(), tekst)
+      await klikni(T().agent.posalji, 'button')
       for (let i = 0; i < 30; i++) {
         const radi = await ev(`return !!document.querySelector('.agent-ceka')`)
         if (!radi) break
@@ -242,7 +264,10 @@ async function pokreni() {
       await cekaj(500)
     }
 
-    console.log('Snimam…')
+    // Oznaka tipa „sobna” na jeziku snimaka (srpski: sobna, engleski: indoor).
+    const sobna = () => T().oznakeTipova.sobna
+
+    console.log('Snimam (srpski)…')
 
     // 01 početna
     await reset()
@@ -254,16 +279,16 @@ async function pokreni() {
 
     // 03 katalog sa filterima: stvarne kontrole, pa „Primeni”
     await idi('/katalog')
-    await oznaci('sobna')
+    await oznaci(sobna())
     await upisi('#cenaDo', 1500)
-    await upisi('Najmanja prosečna ocena', 4)
-    await klikni('Primeni', 'button')
+    await upisi(T().filteri.minOcena, 4)
+    await klikni(T().filteri.primeni, 'button')
     await snimi('03-katalog-filteri', { puna: true, najvise: 1500 })
 
     // 04 katalog bez rezultata
     await idi('/katalog')
     await upisi('#naziv', 'orhideja zlatna')
-    await klikni('Primeni', 'button')
+    await klikni(T().filteri.primeni, 'button')
     await snimi('04-katalog-bez-rezultata')
 
     // 05 biljka
@@ -273,70 +298,70 @@ async function pokreni() {
     // 06–07 dijalog rezervacije i obaveštenje (prijavljen demo korisnik; biljka 2 još nije u korpi)
     await prijaviDemo()
     await idi('/biljka/2')
-    await klikni('Rezerviši', 'button')
-    await upisi('Količina', 2, 'dialog[open]')
-    await upisi('Napomena (nije obavezna)', 'Ostaviti kod portira.', 'dialog[open]')
+    await klikni(T().biljka.rezervisi, 'button')
+    await upisi(T().dijalozi.kolicina, 2, 'dialog[open]')
+    await upisi(T().dijalozi.napomena, 'Ostaviti kod portira.', 'dialog[open]')
     await snimi('06-dijalog-rezervacije')
-    await klikni('Rezerviši', 'button', 'dialog[open]')
+    await klikni(T().dijalozi.rezervisi, 'button', 'dialog[open]')
     await cekaj(300)
     await snimi('07-obavestenje-rezervacije')
 
-    // 08 prijava: gost je kliknuo „Rezerviši”, pa je poslat na prijavu sa objašnjenjem
+    // 08 prijava: gost je kliknuo „Rezerviši”, pa je poslat na prijavu sa objašnjenjem (vidi se i lista demo naloga)
     await reset()
     await idi('/biljka/2')
-    await klikni('Rezerviši', 'button')
-    await klikni('Rezerviši', 'button', 'dialog[open]')
+    await klikni(T().biljka.rezervisi, 'button')
+    await klikni(T().dijalozi.rezervisi, 'button', 'dialog[open]')
     await cekaj(500)
-    await snimi('08-prijava')
+    await snimi('08-prijava', { puna: true, najvise: 1300 })
 
     // 09 registracija sa greškama: neispravan email i nepotpuna forma
     await reset()
     await idi('/registracija')
-    await upisi('Ime', 'Mila')
-    await upisi('Email', 'mila@')
-    await upisi('Lozinka', 'abc')
-    await klikni('Registruj se', 'button')
+    await upisi(T().profil.ime, 'Mila')
+    await upisi(T().profil.email, 'mila@')
+    await upisi(T().profil.lozinka, 'abc')
+    await klikni(T().registracija.dugme, 'button')
     await snimi('09-registracija-greske', { puna: true, najvise: 1500 })
 
     // 10–11 profil i izmena profila
     await prijaviDemo()
     await idi('/profil')
     await snimi('10-profil')
-    await klikni('Izmeni', 'button')
+    await klikni(T().profil.izmeni, 'button')
     await snimi('11-izmena-profila', { puna: true, najvise: 1500 })
 
     // 12–15 korpa demo korisnika
     await idi('/korpa')
     await snimi('12-korpa', { puna: true, najvise: 2600 })
-    await klikni('Izmeni', 'button')
-    await upisi('Količina', 3, 'dialog[open]')
+    await klikni(T().stavka.izmeni, 'button')
+    await upisi(T().dijalozi.kolicina, 3, 'dialog[open]')
     await snimi('13-izmena-rezervacije')
-    await klikni('Odustani', 'button', 'dialog[open]')
-    await klikni('Oceni', 'button')
-    await oznaci('4 od 5', 'dialog[open]')
-    await upisi('Komentar (nije obavezan)', 'Dobro uspeva uz monitor.', 'dialog[open]')
+    await klikni(T().dijalozi.odustani, 'button', 'dialog[open]')
+    await klikni(T().stavka.oceni, 'button')
+    await oznaci(`4${T().ocena.od5}`, 'dialog[open]')
+    await upisi(T().dijalozi.komentar, 'Dobro uspeva uz monitor.', 'dialog[open]')
     await snimi('14-ocenjivanje')
-    await klikni('Odustani', 'button', 'dialog[open]')
-    await klikni('Obriši', 'button')
+    await klikni(T().dijalozi.odustani, 'button', 'dialog[open]')
+    await klikni(T().stavka.obrisi, 'button')
     await snimi('15-potvrda-brisanja')
 
     // 16 prazna korpa: tek registrovan korisnik
     await reset()
     await idi('/registracija')
-    await upisi('Ime', 'Mila')
-    await upisi('Prezime', 'Jovanović')
-    await upisi('Email', 'mila@primer.rs')
-    await upisi('Telefon', '063 555 1234')
-    await upisi('Adresa', 'Ulica 1, Novi Sad')
-    await oznaci('sobna')
-    await upisi('Korisničko ime', 'mila')
-    await upisi('Lozinka', 'lozinka1')
-    await klikni('Registruj se', 'button')
+    await upisi(T().profil.ime, 'Mila')
+    await upisi(T().profil.prezime, 'Jovanović')
+    await upisi(T().profil.email, 'mila@primer.rs')
+    await upisi(T().profil.telefon, '063 555 1234')
+    await upisi(T().profil.adresa, 'Ulica 1, Novi Sad')
+    await oznaci(sobna())
+    await upisi(T().profil.korisnickoIme, 'mila')
+    await upisi(T().profil.lozinka, 'lozinka1')
+    await klikni(T().registracija.dugme, 'button')
     await cekaj(500)
     await idi('/korpa')
     await snimi('16-prazna-korpa')
 
-    // 17 sudo pozdrav
+    // 17 sudo pozdrav (u zaglavlju se vidi indikator stanja agenta, a panel je otvoren)
     await reset()
     await otvoriSudo()
     await cekaj(400)
@@ -358,7 +383,7 @@ async function pokreni() {
     await otvoriSudo()
     await kazi('naruči lavandu')
     await kazi('3')
-    await klikni('Dostava', 'button', '.agent-brzi')
+    await klikni(A().brzi.dostava, 'button', '.agent-brzi')
     await snimi('19-sudo-narucivanje')
 
     // 20 sudo i prijava: gost na koraku potvrde dobija vezu „Prijavi se”
@@ -367,11 +392,61 @@ async function pokreni() {
     await otvoriSudo()
     await kazi('naruči lavandu')
     await kazi('3')
-    await klikni('Dostava', 'button', '.agent-brzi')
-    await klikni('Da', 'button', '.agent-brzi')
+    await klikni(A().brzi.dostava, 'button', '.agent-brzi')
+    await klikni(A().brzi.da, 'button', '.agent-brzi')
     await snimi('20-sudo-prijava')
 
-    console.log('Gotovo: 20 snimaka u docs/snimci/')
+    // ---------- engleska verzija ----------
+    console.log('Snimam (engleski)…')
+    J = 'en'
+
+    // 21 katalog na engleskom (puna stranica, panel zatvoren) i engleski snimci za PORTFOLIO
+    await reset()
+    await snimi('en/01-home', { puna: true })
+    await idi('/katalog')
+    await snimi('21-katalog-en', { puna: true, najvise: 1500 })
+    await oznaci(sobna())
+    await upisi('#cenaDo', 1500)
+    await upisi(T().filteri.minOcena, 4)
+    await klikni(T().filteri.primeni, 'button')
+    await snimi('en/02-catalogue-filters', { puna: true, najvise: 1500 })
+
+    // 22 sudo na engleskom: pretraga rečenicom na engleskom
+    await idi('/katalog')
+    await otvoriSudo()
+    await kazi('indoor under 1000')
+    await ev(`const k = [...document.querySelectorAll('.agent-korisnik')].pop(); k.scrollIntoView({ block: 'start' }); return true`)
+    await cekaj(200)
+    await snimi('22-sudo-en')
+    await snimi('en/03-sudo-search')
+
+    console.log('Gotovo: 22 snimka u docs/snimci/ i 3 u docs/snimci/en/')
+
+    // ---------- čista konzola ----------
+    // Sve stranice na oba jezika na svežem serveru; greške iz konzole su prikupljene u `greske` od početka rada.
+    console.log('Proveravam konzolu…')
+    for (const jezik of ['sr', 'en']) {
+      J = jezik
+      await reset()
+      for (const putanja of ['/', '/katalog', '/katalog?tip=sobna&cenaDo=1500&minOcena=4', '/katalog?cenaOd=3000&cenaDo=1000', '/katalog?naziv=orhideja+zlatna', '/biljka/1', '/biljka/12', '/biljka/999', '/prijava', '/registracija', '/korpa', '/profil', '/nepostoji']) {
+        await idi(putanja)
+      }
+      await prijaviDemo()
+      for (const putanja of ['/korpa', '/profil']) await idi(putanja)
+      await klikni(T().profil.izmeni, 'button')
+      await otvoriSudo()
+      await kazi('sobna do 1000')
+      await kazi('naruči lavandu')
+      await kazi('3')
+      await klikni(A().brzi.dostava, 'button', '.agent-brzi')
+      await klikni(A().brzi.da, 'button', '.agent-brzi')
+      await kazi('asdf')
+      await ev(`document.getElementById('sudo-dugme').click(); return true`)
+      await cekaj(300)
+      console.log(`  ${jezik}: stranice i agent obiđeni`)
+    }
+    console.log(greske.length === 0 ? 'Konzola: čista (0 grešaka, oba jezika).' : `Konzola: ${greske.length} grešaka:\n  ${greske.join('\n  ')}`)
+    if (greske.length > 0) process.exitCode = 1
   } finally {
     veza?.zatvori()
     ubij(chrome)
