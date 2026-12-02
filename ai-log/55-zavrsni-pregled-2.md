@@ -49,7 +49,7 @@ Do all of this review yourself. Never spawn a subagent. If the project feels too
 
 **Usability (this is what is graded):** H1–H10 as claimed in DIZAJN.md and ODBRANA.md — are the claims true in the code/screenshots?
 
-**Deliverables:** `AI-KORISCENJE.md` is accurate (it is an academic-integrity document: anything stated as fact must be true; the final-review entry is intentionally marked pending and will be filled in after your review — do not flag that); `ODBRANA.md` points to real files/functions; `README.md` commands work; `PORTFOLIO.md` numbers plausible; the PDF has one screen per page with a "Funkcija:" description (function, not appearance).
+**Deliverables:** `AI-KORISCENJE.md` is accurate (it is an academic-integrity document: anything stated as fact must be true; the first final review (Claude Fable 5.2) must now be recorded as done, and this second review may be listed as in progress); `ODBRANA.md` points to real files/functions; `README.md` commands work; `PORTFOLIO.md` numbers plausible; the PDF has one screen per page with a "Funkcija:" description (function, not appearance).
 
 **Deferred minor findings to triage:** the ledger lines containing "minor (deferred" and "final review list" (grep `.sdd/progress.md`). For each, say: fix before hand-over, or leave (with reason). Known cosmetic item from the last task: the date input placeholder is slightly clipped in the narrow filter column.
 
