@@ -1,19 +1,22 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/46-zadatak12-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija); pregleda ga AI pregledač. Zadatak 13: dodat agentRecnici (rečnici agenta).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
+import { agentEn } from './agent.en.ts'
+import { agentSr, type AgentRecnik } from './agent.sr.ts'
 import { en } from './en.ts'
 import { sr, type Recnik } from './sr.ts'
 
 export type Jezik = 'sr' | 'en'
-export type { Recnik }
+export type { Recnik, AgentRecnik }
 
 export const JEZICI: Jezik[] = ['sr', 'en']
 export const recnici: Record<Jezik, Recnik> = { sr, en }
+export const agentRecnici: Record<Jezik, AgentRecnik> = { sr: agentSr, en: agentEn } // tekstovi koje sudo piše
 
 export function jeJezik(x: unknown): x is Jezik {
   return x === 'sr' || x === 'en'

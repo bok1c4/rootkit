@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu. Zadatak 12: okvirni tekstovi agenta (ishod rezervacije, prazan unos, greška, nastavak posle prijave) idu kroz rečnik.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu. Zadatak 12: okvirni tekstovi agenta (ishod rezervacije, prazan unos, greška, nastavak posle prijave) idu kroz rečnik. Zadatak 13: poruke pamte jezik na kome su napisane (PorukaAgenta.jezik); jezik se šalje agentu; pozdrav i greška na jeziku slanja.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.; Zadatak 12: najnovije.current se i dalje piše tokom renderovanja (samo otvorenRef je prebačen u efekat).
  */
 
@@ -15,7 +15,7 @@ import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
 import { postaviSudoZatvoren, sacuvajOllamu, sudoZatvoren, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
 import { useJezik } from './Jezik.tsx'
 import { useStanje, type StanjeVrednost } from './Stanje.tsx'
-import type { Jezik, Recnik } from '../i18n/index.ts'
+import { agentRecnici, type Jezik, type Recnik } from '../i18n/index.ts'
 
 // Id-jevi elemenata koje povezuju zaglavlje (dugme) i panel.
 export const PANEL_ID = 'agent-panel'
@@ -25,6 +25,7 @@ export interface PorukaAgenta {
   id: number
   od: 'korisnik' | 'sudo' | 'sistem'
   tekst: string
+  jezik: Jezik // jezik na kome je poruka napisana: stare poruke ostaju na njemu kad se jezik promeni
   odgovor?: Odgovor // kod poruka sudo: prilog i brzi odgovori
   uspeh?: boolean // kod create_order: da li je rezervacija zaista dodata
 }
@@ -43,6 +44,11 @@ interface AgentVrednost {
 }
 
 const AgentKontekst = createContext<AgentVrednost | null>(null)
+
+// „nazad” i „ispočetka” na datom jeziku (brzi odgovori poruke o grešci).
+function nazadIIspocetka(jezik: Jezik): string[] {
+  return [agentRecnici[jezik].brzi.nazad, agentRecnici[jezik].brzi.ispocetka]
+}
 
 // Rezervacija koju je sudo upravo potvrdio: izvršava se jednom, kad stigne odgovor. Vraća tekst ishoda.
 function izvrsiNarudzbu(
@@ -85,8 +91,9 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   const otvorio = useRef<HTMLElement | null>(null) // element koji je otvorio panel
   const epohaRef = useRef(stanjeApp.demoEpoha)
 
-  const dodaj = useCallback((nove: Omit<PorukaAgenta, 'id'>[]) => {
-    const sa = nove.map((p) => ({ ...p, id: ++brojac.current }))
+  // Poruke dobijaju jezik u trenutku slanja (podrazumevano: sadašnji jezik interfejsa).
+  const dodaj = useCallback((nove: Omit<PorukaAgenta, 'id' | 'jezik'>[], jezikPoruke: Jezik = najnovije.current.jezik) => {
+    const sa = nove.map((p) => ({ ...p, jezik: jezikPoruke, id: ++brojac.current }))
     postaviPoruke((stare) => [...stare, ...sa])
   }, [])
 
@@ -122,8 +129,9 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   // Pozdrav se dodaje samo ako još nema poruka, pa se ne udvostručuje ni kad React efekat pokrene dvaput (StrictMode).
   useEffect(() => {
     if (!otvoren) return
-    const p = pozdrav()
-    postaviPoruke((stare) => (stare.length > 0 ? stare : [{ id: ++brojac.current, od: 'sudo', tekst: p.tekst, odgovor: p }]))
+    const jezikPoruke = najnovije.current.jezik
+    const p = pozdrav(jezikPoruke)
+    postaviPoruke((stare) => (stare.length > 0 ? stare : [{ id: ++brojac.current, od: 'sudo', tekst: p.tekst, odgovor: p, jezik: jezikPoruke }]))
   }, [otvoren, poruke.length])
 
   // „Vrati demo podatke” menja demoEpoha: razgovor počinje ispočetka (Ruling R10).
@@ -146,7 +154,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       cekaRef.current = true
       cekaPrijavuRef.current = false
       const epoha = epohaRef.current
-      dodaj([{ od: 'korisnik', tekst: tekst.trim() === '' ? najnovije.current.t.agent.praznUnos : tekst }])
+      const jezikSlanja = najnovije.current.jezik // odgovor se piše na jeziku koji je bio izabran u trenutku slanja
+      dodaj([{ od: 'korisnik', tekst: tekst.trim() === '' ? najnovije.current.t.agent.praznUnos : tekst }], jezikSlanja)
       postaviCeka(true)
 
       const { stanjeApp: s, podesavanja: pod } = najnovije.current
@@ -157,15 +166,16 @@ export function AgentProvider({ children }: { children: ReactNode }) {
           biljke: s.biljke,
           prijavljen: s.aktivni !== null,
           ime: s.aktivni?.ime,
+          jezik: jezikSlanja,
           ollama: pod.ukljuceno ? { adresa: pod.adresa.trim(), model: pod.model.trim() } : undefined,
         })
       } catch {
         // Ne bi trebalo da se desi (ChatService hvata greške Ollame), ali panel ne sme da ostane zaključan.
-        ishod = { stanje: stanjeRef.current, odgovori: [{ tekst: najnovije.current.t.agent.greska, brzi: ['nazad', 'ispočetka'] }] }
+        ishod = { stanje: stanjeRef.current, odgovori: [{ tekst: najnovije.current.t.agent.greska, brzi: nazadIIspocetka(jezikSlanja) }] }
       }
       if (epohaRef.current !== epoha) return // za to vreme su vraćeni demo podaci: odgovor se odbacuje
 
-      const nove: Omit<PorukaAgenta, 'id'>[] = []
+      const nove: Omit<PorukaAgenta, 'id' | 'jezik'>[] = []
       if (ishod.upozorenje && !upozorenoRef.current) {
         upozorenoRef.current = true
         nove.push({ od: 'sistem', tekst: ishod.upozorenje })
@@ -187,7 +197,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       }
       stanjeRef.current = ishod.stanje
       postaviStanjeAgenta(ishod.stanje)
-      dodaj(nove)
+      dodaj(nove, jezikSlanja)
       if (!otvorenRef.current && nove.length > 0) postaviNova(true)
       cekaRef.current = false
       postaviCeka(false)
