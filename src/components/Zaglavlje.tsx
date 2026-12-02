@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). U Zadatku 5 brza pretraga vodi na katalog. Zadatak 7: krajevi redova vraćeni na LF.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). U Zadatku 5 brza pretraga vodi na katalog. Zadatak 7: krajevi redova vraćeni na LF. Zadatak 9: dugme sudo otvara i zatvara panel agenta.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -10,10 +10,12 @@ import { useState, type FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useStanje } from '../stanje/Stanje.tsx'
 import { filterUAdresu } from '../services/filterUrl.ts'
+import { SUDO_DUGME_ID, PANEL_ID, useAgent } from '../stanje/Agent.tsx'
 import { mnozinaStavki } from './mnozina.ts'
 
 export default function Zaglavlje() {
   const { aktivni, rezervacije } = useStanje()
+  const { otvoren, otvori, zatvori } = useAgent()
   const navigate = useNavigate()
   const [pretraga, postaviPretragu] = useState('')
 
@@ -66,7 +68,15 @@ export default function Zaglavlje() {
           <NavLink to="/prijava">Prijava</NavLink>
         )}
       </nav>
-      <button type="button" className="sudo-dugme">
+      <button
+        type="button"
+        id={SUDO_DUGME_ID}
+        className="sudo-dugme"
+        aria-expanded={otvoren}
+        aria-controls={PANEL_ID}
+        aria-keyshortcuts="Control+K"
+        onClick={() => (otvoren ? zatvori() : otvori())}
+      >
         sudo
       </button>
     </header>

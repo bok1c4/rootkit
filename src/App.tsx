@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac) i Zadatku 6 (<Zasticeno> oko korpe i profila).
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac) i Zadatku 6 (<Zasticeno> oko korpe i profila). Zadatak 9: AgentProvider iznad ruta, Panel u rasporedu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -18,42 +18,50 @@ import Registracija from './views/Registracija.tsx'
 import Profil from './views/Profil.tsx'
 import Zasticeno from './components/Zasticeno.tsx'
 import Obavestenja from './components/Obavestenja.tsx'
+import Panel from './components/agent/Panel.tsx'
+import { AgentProvider, useAgent } from './stanje/Agent.tsx'
 
 function Raspored() {
+  const { otvoren } = useAgent()
   return (
-    <div className="aplikacija">
+    // Kad je panel agenta otvoren, na širokom ekranu se sadržaj pomera ulevo (klasa agent-otvoren), da ostane upotrebljiv.
+    <div className={otvoren ? 'aplikacija agent-otvoren' : 'aplikacija'}>
       <Zaglavlje />
       <main className="sadrzaj">
         <Outlet />
       </main>
       <Podnozje />
       <Obavestenja />
+      <Panel />
     </div>
   )
 }
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Raspored />}>
-        <Route path="/" element={<Pocetna />} />
-        <Route path="/katalog" element={<Katalog />} />
-        <Route path="/biljka/:id" element={<BiljkaStrana />} />
-        <Route path="/korpa" element={
-            <Zasticeno razlog="korpa">
-              <Korpa />
-            </Zasticeno>
-          } />
-        <Route path="/prijava" element={<Prijava />} />
-        <Route path="/registracija" element={<Registracija />} />
-        <Route path="/profil" element={
-            <Zasticeno razlog="profil">
-              <Profil />
-            </Zasticeno>
-          } />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Route>
-    </Routes>
+    // Provajder agenta je iznad ruta, pa razgovor preživljava prelazak između stranica i prijavu.
+    <AgentProvider>
+      <Routes>
+        <Route element={<Raspored />}>
+          <Route path="/" element={<Pocetna />} />
+          <Route path="/katalog" element={<Katalog />} />
+          <Route path="/biljka/:id" element={<BiljkaStrana />} />
+          <Route path="/korpa" element={
+              <Zasticeno razlog="korpa">
+                <Korpa />
+              </Zasticeno>
+            } />
+          <Route path="/prijava" element={<Prijava />} />
+          <Route path="/registracija" element={<Registracija />} />
+          <Route path="/profil" element={
+              <Zasticeno razlog="profil">
+                <Profil />
+              </Zasticeno>
+            } />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </AgentProvider>
   )
 }
 /* REFLEKSIJA (autor, 50–100 reči): */

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama).
  * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno.
  */
 
@@ -106,6 +106,34 @@ export function vratiDemoPodatke(): void {
     Object.values(KLJUCEVI).forEach((kljuc) => localStorage.removeItem(kljuc))
   } catch {
     // nema šta da se briše
+  }
+}
+
+// ---------- podešavanja Ollame (panel agenta) ----------
+// Zaseban ključ, van KLJUCEVI: „Vrati demo podatke” ne briše podešavanja agenta.
+export const KLJUC_OLLAMA = 'rootkit_ollama'
+
+export interface OllamaPodesavanja {
+  ukljuceno: boolean
+  adresa: string
+  model: string
+}
+
+// Isključena, adresa lokalnog servera, model prazan (bez podrazumevane vrednosti).
+export const OLLAMA_PODRAZUMEVANO: OllamaPodesavanja = { ukljuceno: false, adresa: 'http://localhost:11434', model: '' }
+
+export function ucitajOllamu(): OllamaPodesavanja {
+  const x = procitaj(KLJUC_OLLAMA)
+  if (!jeObjekat(x) || typeof x.ukljuceno !== 'boolean' || !jeTekst(x.adresa) || !jeTekst(x.model)) return OLLAMA_PODRAZUMEVANO
+  // Ne može biti uključena bez modela, ni ako je zapis ručno izmenjen.
+  return { ukljuceno: x.ukljuceno && x.model.trim() !== '', adresa: x.adresa, model: x.model }
+}
+
+export function sacuvajOllamu(p: OllamaPodesavanja): void {
+  try {
+    localStorage.setItem(KLJUC_OLLAMA, JSON.stringify(p))
+  } catch {
+    // localStorage nije dostupan: podešavanja važe do osvežavanja stranice.
   }
 }
 

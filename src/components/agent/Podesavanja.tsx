@@ -1,0 +1,63 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { useId } from 'react'
+import type { OllamaPodesavanja } from '../../services/skladiste.ts'
+
+interface Props {
+  id: string // id odeljka, da ga dugme sa zupčanikom može nazvati u aria-controls
+  podesavanja: OllamaPodesavanja
+  naPromenu: (p: OllamaPodesavanja) => void
+}
+
+export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
+  const polje = useId()
+  const bezModela = podesavanja.model.trim() === ''
+
+  return (
+    <section id={id} className="agent-podesavanja" aria-label="Podešavanja agenta">
+      <div className="agent-polje">
+        <input
+          id={`${polje}-ukljuceno`}
+          type="checkbox"
+          checked={podesavanja.ukljuceno}
+          disabled={bezModela}
+          aria-describedby={`${polje}-objasnjenje`}
+          onChange={(e) => naPromenu({ ...podesavanja, ukljuceno: e.target.checked })}
+        />
+        <label htmlFor={`${polje}-ukljuceno`}>Koristi Ollamu</label>
+      </div>
+      <p id={`${polje}-objasnjenje`} className="agent-objasnjenje">
+        Kad je uključeno, poruke koje sudo ne razume pravilima šalju se na server ispod.
+        {bezModela && ' Prekidač je isključen dok ne upišete model.'}
+      </p>
+      <div className="agent-polje agent-polje-tekst">
+        <label htmlFor={`${polje}-adresa`}>Adresa servera</label>
+        <input
+          id={`${polje}-adresa`}
+          type="text"
+          value={podesavanja.adresa}
+          onChange={(e) => naPromenu({ ...podesavanja, adresa: e.target.value })}
+        />
+      </div>
+      <div className="agent-polje agent-polje-tekst">
+        <label htmlFor={`${polje}-model`}>Model</label>
+        <input
+          id={`${polje}-model`}
+          type="text"
+          value={podesavanja.model}
+          // Bez modela Ollama ne sme da ostane uključena.
+          onChange={(e) =>
+            naPromenu({ ...podesavanja, model: e.target.value, ukljuceno: podesavanja.ukljuceno && e.target.value.trim() !== '' })
+          }
+        />
+      </div>
+    </section>
+  )
+}
+/* REFLEKSIJA (autor, 50–100 reči): */

@@ -1,0 +1,205 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
+import type { Odgovor, Prilog, StanjeAgenta } from '../models/agent.ts'
+import { ChatService, type Ishod } from '../services/ChatService.ts'
+import { POCETNO_STANJE, pozdrav } from '../services/agent/korak.ts'
+import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
+import { sacuvajOllamu, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
+import { useStanje, type StanjeVrednost } from './Stanje.tsx'
+
+// Id-jevi elemenata koje povezuju zaglavlje (dugme) i panel.
+export const PANEL_ID = 'agent-panel'
+export const SUDO_DUGME_ID = 'sudo-dugme'
+
+export interface PorukaAgenta {
+  id: number
+  od: 'korisnik' | 'sudo' | 'sistem'
+  tekst: string
+  odgovor?: Odgovor // kod poruka sudo: prilog i brzi odgovori
+}
+
+interface AgentVrednost {
+  otvoren: boolean
+  poruke: PorukaAgenta[]
+  stanjeAgenta: StanjeAgenta
+  ceka: boolean
+  podesavanja: OllamaPodesavanja
+  otvori(): void
+  zatvori(): void
+  posalji(tekst: string): Promise<void>
+  postaviPodesavanja(p: OllamaPodesavanja): void
+}
+
+const AgentKontekst = createContext<AgentVrednost | null>(null)
+
+// Rezervacija koju je sudo upravo potvrdio: izvršava se jednom, kad stigne odgovor. Vraća tekst ishoda.
+function izvrsiNarudzbu(
+  prilog: Extract<Prilog, { tip: 'create_order' }>,
+  s: StanjeVrednost,
+  otvoriKorpu: () => void,
+): string {
+  const biljka = s.biljke.find((b) => b.id === prilog.biljkaId)
+  if (!biljka || !s.aktivni) return 'Rezervacija nije dodata: niste prijavljeni.'
+  const d = proveriDodavanje(s.rezervacije, s.aktivni.korisnickoIme, biljka.id, prilog.kolicina)
+  if (!d.moze) {
+    return `Rezervacija nije dodata: ${biljka.naziv} već imate × ${d.postojeca}, a ukupno može najviše 99.`
+  }
+  s.rezervisi(biljka.id, prilog.kolicina, prilog.preuzimanje, '')
+  const tekst = tekstDodavanja(biljka.naziv, d)
+  s.obavesti(tekst, { tekst: 'Otvori korpu', na: otvoriKorpu })
+  return `${tekst}. Stavka je u korpi sa statusom „rezervisano”.`
+}
+
+export function AgentProvider({ children }: { children: ReactNode }) {
+  const stanjeApp = useStanje()
+  const navigate = useNavigate()
+  const [otvoren, postaviOtvoren] = useState(false)
+  const [poruke, postaviPoruke] = useState<PorukaAgenta[]>([])
+  const [stanjeAgenta, postaviStanjeAgenta] = useState<StanjeAgenta>(POCETNO_STANJE)
+  const [ceka, postaviCeka] = useState(false)
+  const [podesavanja, postaviPodesavanjaStanje] = useState(ucitajOllamu)
+
+  // Funkcije ispod su stabilne (useCallback), pa najnovije vrednosti čitaju preko ref-ova.
+  const najnovije = useRef({ stanjeApp, navigate, podesavanja })
+  najnovije.current = { stanjeApp, navigate, podesavanja }
+  const stanjeRef = useRef(stanjeAgenta) // stanje razgovora, uvek najnovije (i usred asinhronog poziva)
+  const cekaRef = useRef(false) // zaštita od slanja dok se čeka odgovor
+  const brojac = useRef(0) // id-jevi poruka
+  const upozorenoRef = useRef(false) // upozorenje Ollame se prikazuje samo jednom
+  const cekaPrijavuRef = useRef(false) // poslednji odgovor je tražio prijavu: posle nje nastavljamo sami
+  const otvorio = useRef<HTMLElement | null>(null) // element koji je otvorio panel
+  const epohaRef = useRef(stanjeApp.demoEpoha)
+
+  const dodaj = useCallback((nove: Omit<PorukaAgenta, 'id'>[]) => {
+    const sa = nove.map((p) => ({ ...p, id: ++brojac.current }))
+    postaviPoruke((stare) => [...stare, ...sa])
+  }, [])
+
+  const otvori = useCallback(() => {
+    if (!document.getElementById(PANEL_ID)?.contains(document.activeElement)) {
+      otvorio.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    }
+    postaviOtvoren(true)
+  }, [])
+
+  // Zatvaranje: ako je fokus u panelu, vraća se na element koji ga je otvorio (ili na dugme sudo ako ga više nema).
+  const zatvori = useCallback(() => {
+    if (document.getElementById(PANEL_ID)?.contains(document.activeElement)) {
+      const el = otvorio.current
+      const cilj = el && el.isConnected ? el : document.getElementById(SUDO_DUGME_ID)
+      cilj?.focus()
+    }
+    postaviOtvoren(false)
+  }, [])
+
+  // Prvo otvaranje (i otvaranje posle „Vrati demo podatke”) prikazuje pozdrav.
+  useEffect(() => {
+    if (otvoren && poruke.length === 0) {
+      const p = pozdrav()
+      dodaj([{ od: 'sudo', tekst: p.tekst, odgovor: p }])
+    }
+  }, [otvoren, poruke.length, dodaj])
+
+  // „Vrati demo podatke” menja demoEpoha: razgovor počinje ispočetka (Ruling R10).
+  useEffect(() => {
+    if (epohaRef.current === stanjeApp.demoEpoha) return
+    epohaRef.current = stanjeApp.demoEpoha
+    stanjeRef.current = POCETNO_STANJE
+    postaviStanjeAgenta(POCETNO_STANJE)
+    postaviPoruke([])
+    cekaRef.current = false
+    postaviCeka(false)
+    upozorenoRef.current = false
+    cekaPrijavuRef.current = false
+  }, [stanjeApp.demoEpoha])
+
+  const posalji = useCallback(
+    async (tekst: string) => {
+      if (cekaRef.current) return
+      cekaRef.current = true
+      cekaPrijavuRef.current = false
+      const epoha = epohaRef.current
+      dodaj([{ od: 'korisnik', tekst: tekst.trim() === '' ? '(prazan unos)' : tekst }])
+      postaviCeka(true)
+
+      const { stanjeApp: s, podesavanja: pod } = najnovije.current
+      let ishod: Ishod
+      try {
+        ishod = await ChatService.handleUserInput(tekst, {
+          stanje: stanjeRef.current,
+          biljke: s.biljke,
+          prijavljen: s.aktivni !== null,
+          ime: s.aktivni?.ime,
+          ollama: pod.ukljuceno ? { adresa: pod.adresa.trim(), model: pod.model.trim() } : undefined,
+        })
+      } catch {
+        // Ne bi trebalo da se desi (ChatService hvata greške Ollame), ali panel ne sme da ostane zaključan.
+        ishod = { stanje: stanjeRef.current, odgovori: [{ tekst: 'Došlo je do greške. Pokušajte ponovo.', brzi: ['nazad', 'ispočetka'] }] }
+      }
+      if (epohaRef.current !== epoha) return // za to vreme su vraćeni demo podaci: odgovor se odbacuje
+
+      const nove: Omit<PorukaAgenta, 'id'>[] = []
+      if (ishod.upozorenje && !upozorenoRef.current) {
+        upozorenoRef.current = true
+        nove.push({ od: 'sistem', tekst: ishod.upozorenje })
+      }
+      // Stanje aplikacije se čita OVDE, posle await-a, da rezervacija vidi najnovije podatke.
+      const sada = najnovije.current
+      for (const odgovor of ishod.odgovori) {
+        let tekstPoruke = odgovor.tekst
+        if (odgovor.prilog?.tip === 'create_order') {
+          // Rezervacija se izvršava tačno ovde, jednom po prilogu: ne u renderovanju i ne u efektu.
+          tekstPoruke = izvrsiNarudzbu(odgovor.prilog, sada.stanjeApp, () => sada.navigate('/korpa'))
+        }
+        if (odgovor.prilog?.tip === 'login_required') cekaPrijavuRef.current = true
+        nove.push({ od: 'sudo', tekst: tekstPoruke, odgovor })
+      }
+      stanjeRef.current = ishod.stanje
+      postaviStanjeAgenta(ishod.stanje)
+      dodaj(nove)
+      cekaRef.current = false
+      postaviCeka(false)
+    },
+    [dodaj],
+  )
+
+  // Ruling R22: posle prijave sudo sam nastavlja od potvrde. Efekt se pokreće tek posle renderovanja
+  // u kom je aktivni korisnik već postavljen, pa rezervisi() (preko ref-a) vidi pravog korisnika.
+  // Zastavica cekaPrijavuRef se gasi pre slanja, pa se potvrda šalje tačno jednom.
+  // Efekat živi u provajderu, iznad ruta: radi na kojoj god stranici korisnik da završi posle prijave.
+  const aktivniIme = stanjeApp.aktivni?.korisnickoIme ?? null
+  useEffect(() => {
+    if (aktivniIme === null || !cekaPrijavuRef.current) return
+    cekaPrijavuRef.current = false
+    if (stanjeRef.current.korak !== 'nar_potvrda') return
+    dodaj([{ od: 'sistem', tekst: 'Prijavljeni ste. Nastavljam od potvrde.' }])
+    void posalji('da')
+  }, [aktivniIme, posalji, dodaj])
+
+  const postaviPodesavanja = useCallback((p: OllamaPodesavanja) => {
+    postaviPodesavanjaStanje(p)
+    sacuvajOllamu(p)
+  }, [])
+
+  const vrednost = useMemo<AgentVrednost>(
+    () => ({ otvoren, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja }),
+    [otvoren, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja],
+  )
+
+  return <AgentKontekst.Provider value={vrednost}>{children}</AgentKontekst.Provider>
+}
+
+export function useAgent(): AgentVrednost {
+  const v = useContext(AgentKontekst)
+  if (v === null) throw new Error('useAgent se mora koristiti unutar <AgentProvider>.')
+  return v
+}
+/* REFLEKSIJA (autor, 50–100 reči): */

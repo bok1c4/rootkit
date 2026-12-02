@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije. Zadatak 9: „Pitaj sudo” otvara panel agenta.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -14,11 +14,13 @@ import Merac from '../components/Merac.tsx'
 import Ocena from '../components/Ocena.tsx'
 import { biljkaPoId, brojOcena, prosecnaOcena, rangCene, TEKST_SVETLA, TEKST_VODE } from '../services/PlantService.ts'
 import { formatCene, formatDatuma } from '../services/format.ts'
+import { useAgent } from '../stanje/Agent.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 export default function BiljkaStrana() {
   const { id } = useParams()
   const { biljke } = useStanje()
+  const { otvori } = useAgent()
   const [dijalogOtvoren, postaviDijalog] = useState(false)
 
   // Samo cifre su ispravan id; „abc” i „1x” su isto što i nepostojeći.
@@ -84,8 +86,7 @@ export default function BiljkaStrana() {
             <button type="button" onClick={() => postaviDijalog(true)}>
               Rezerviši
             </button>
-            {/* Zadatak 9 povezuje ovo dugme sa panelom agenta (otvara sudo). Do tada nema funkciju. */}
-            <button type="button" className="sporedno" onClick={() => {}}>
+            <button type="button" className="sporedno" onClick={otvori}>
               Pitaj sudo
             </button>
           </div>

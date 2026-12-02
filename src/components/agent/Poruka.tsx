@@ -1,0 +1,88 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { Link } from 'react-router-dom'
+import type { Biljka } from '../../models/modeli.ts'
+import { blokBiljke, redoviBiljke } from '../../services/agent/korak.ts'
+import type { PorukaAgenta } from '../../stanje/Agent.tsx'
+
+interface Props {
+  poruka: PorukaAgenta
+  poslednja: boolean // brzi odgovori se prikazuju samo ispod poslednje poruke
+  onemoguceno: boolean // dok se čeka odgovor
+  naBrzi: (tekst: string) => void
+}
+
+const PREFIKS = { korisnik: '$', sudo: 'sudo>', sistem: '#' }
+const CITAC = { korisnik: 'Vi: ', sudo: 'sudo: ', sistem: 'Sistem: ' }
+
+// Tekst odgovora sa biljkama je „uvod + blokovi biljaka”. Blokove crtaju kartice, pa se ovde ostavlja samo uvod.
+function uvod(tekst: string, biljke: Biljka[]): string {
+  const blokovi = biljke.map(blokBiljke).join('\n\n')
+  return tekst.endsWith(blokovi) ? tekst.slice(0, tekst.length - blokovi.length).trimEnd() : tekst
+}
+
+function Kartica({ biljka }: { biljka: Biljka }) {
+  const [naziv, ...ostalo] = redoviBiljke(biljka)
+  return (
+    <li className="agent-kartica">
+      <b>{naziv}</b>
+      {ostalo.map((red) => (
+        <div key={red}>{red}</div>
+      ))}
+      <Link to={`/biljka/${biljka.id}`}>
+        otvori biljku<span className="samo-citac">: {naziv}</span>
+      </Link>
+    </li>
+  )
+}
+
+export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props) {
+  const prilog = poruka.odgovor?.prilog
+  const tekst = prilog?.tip === 'plant_list' ? uvod(poruka.tekst, prilog.biljke) : poruka.tekst
+  const brzi = poslednja ? poruka.odgovor?.brzi : undefined
+
+  return (
+    <div className={`agent-poruka agent-${poruka.od}`}>
+      <p className="agent-tekst">
+        <span className="agent-prefiks" aria-hidden="true">
+          {PREFIKS[poruka.od]}{' '}
+        </span>
+        <span className="samo-citac">{CITAC[poruka.od]}</span>
+        {tekst}
+      </p>
+      {prilog?.tip === 'plant_list' && (
+        <ul className="agent-kartice">
+          {prilog.biljke.map((b) => (
+            <Kartica key={b.id} biljka={b} />
+          ))}
+        </ul>
+      )}
+      {prilog?.tip === 'create_order' && (
+        <p className="agent-veza">
+          <Link to="/korpa">Otvori korpu</Link>
+        </p>
+      )}
+      {prilog?.tip === 'login_required' && (
+        <p className="agent-veza">
+          <Link to="/prijava">Prijavi se</Link>
+        </p>
+      )}
+      {brzi && brzi.length > 0 && (
+        <div className="agent-brzi">
+          {brzi.map((b) => (
+            <button key={b} type="button" className="sporedno" disabled={onemoguceno} onClick={() => naBrzi(b)}>
+              {b}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+/* REFLEKSIJA (autor, 50–100 reči): */

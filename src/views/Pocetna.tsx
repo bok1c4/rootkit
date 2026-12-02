@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom početnom stranicom.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom početnom stranicom. Zadatak 9: „Pitaj sudo” otvara panel agenta.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -12,6 +12,7 @@ import DijalogRezervacije from '../components/DijalogRezervacije.tsx'
 import KarticaBiljke from '../components/KarticaBiljke.tsx'
 import type { Biljka } from '../models/modeli.ts'
 import { brojOcena, prosecnaOcena } from '../services/PlantService.ts'
+import { useAgent } from '../stanje/Agent.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 // Tri najbolje ocenjene: po prosečnoj oceni, pa po broju ocena.
@@ -23,6 +24,7 @@ function najbolje(biljke: Biljka[]): Biljka[] {
 
 export default function Pocetna() {
   const { biljke } = useStanje()
+  const { otvori } = useAgent()
   const [zaRezervaciju, postaviZaRezervaciju] = useState<Biljka | null>(null)
   const izdvojene = useMemo(() => najbolje(biljke), [biljke])
 
@@ -40,8 +42,7 @@ export default function Pocetna() {
           <Link to="/katalog" className="dugme">
             Pregledaj katalog
           </Link>
-          {/* Zadatak 9 povezuje ovo dugme sa panelom agenta (otvara sudo). Do tada nema funkciju. */}
-          <button type="button" className="sporedno" onClick={() => {}}>
+          <button type="button" className="sporedno" onClick={otvori}>
             Pitaj sudo
           </button>
         </div>

@@ -2,7 +2,7 @@
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ).
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -49,8 +49,9 @@ function sazetakRecenzije(b: Biljka): string {
   return `„${skrati(najnovija.tekst, 60)}”`
 }
 
-// Jedan blok teksta po biljci: naziv, opis, tip, ciljna grupa, datum, cena sa rangom, ocena.
-function blokBiljke(b: Biljka): string {
+// Redovi teksta o biljci: naziv, opis, tip, ciljna grupa, datum, cena sa rangom, ocena (i poslednja recenzija).
+// Koristi ih i panel agenta, da kartica biljke prikaže iste podatke kao tekst odgovora.
+export function redoviBiljke(b: Biljka): string[] {
   return [
     b.naziv,
     kratakOpis(b.opis),
@@ -60,7 +61,12 @@ function blokBiljke(b: Biljka): string {
     `Cena: ${formatCene(b.cena)} (${rangCene(b.cena)} rang)`,
     `Ocena: ${tekstOcene(b)}`,
     ...(b.recenzije.length > 0 ? [`Poslednja recenzija: ${sazetakRecenzije(b)}`] : []),
-  ].join('\n')
+  ]
+}
+
+// Jedan blok teksta po biljci.
+export function blokBiljke(b: Biljka): string {
+  return redoviBiljke(b).join('\n')
 }
 
 // ---------- pitanje i brzi odgovori za svaki korak ----------

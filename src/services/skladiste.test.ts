@@ -1,15 +1,15 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { afterEach, expect, test, vi } from 'vitest'
 import { DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
 import type { Korisnik } from '../models/modeli.ts'
-import { KLJUCEVI, sacuvaj, ucitaj, vratiDemoPodatke } from './skladiste.ts'
+import { KLJUC_OLLAMA, OLLAMA_PODRAZUMEVANO, KLJUCEVI, sacuvaj, sacuvajOllamu, ucitaj, ucitajOllamu, vratiDemoPodatke } from './skladiste.ts'
 
 // Mali localStorage u memoriji.
 function napraviMagacin(pocetno: Record<string, string> = {}) {
@@ -135,6 +135,55 @@ test('vratiDemoPodatke briše sve ključeve', () => {
   vratiDemoPodatke()
   expect(Object.keys(magacin.podaci)).toEqual([])
   expect(ucitaj()).toEqual(demo)
+})
+
+test('ucitajOllamu: prazan magacin daje isključenu Ollamu, podrazumevanu adresu i prazan model', () => {
+  vi.stubGlobal('localStorage', napraviMagacin())
+  expect(ucitajOllamu()).toEqual(OLLAMA_PODRAZUMEVANO)
+  expect(OLLAMA_PODRAZUMEVANO).toEqual({ ukljuceno: false, adresa: 'http://localhost:11434', model: '' })
+})
+
+test('sacuvajOllamu pa ucitajOllamu vraća ista podešavanja, pod ključem rootkit_ollama', () => {
+  const magacin = napraviMagacin()
+  vi.stubGlobal('localStorage', magacin)
+  const p = { ukljuceno: true, adresa: 'http://localhost:9999', model: 'llama3' }
+  sacuvajOllamu(p)
+  expect(KLJUC_OLLAMA).toBe('rootkit_ollama')
+  expect(KLJUC_OLLAMA in magacin.podaci).toBe(true)
+  expect(ucitajOllamu()).toEqual(p)
+})
+
+test('ucitajOllamu: pokvaren ili pogrešnog oblika zapis daje podrazumevana podešavanja', () => {
+  ;['{pokvareno', '[1]', '"tekst"', '{"ukljuceno":"da","adresa":"x","model":"y"}', '{"ukljuceno":true,"adresa":5,"model":"y"}'].forEach((tekst) => {
+    vi.stubGlobal('localStorage', napraviMagacin({ [KLJUC_OLLAMA]: tekst }))
+    expect(ucitajOllamu()).toEqual(OLLAMA_PODRAZUMEVANO)
+  })
+})
+
+test('ucitajOllamu: uključena Ollama bez modela se učitava kao isključena', () => {
+  vi.stubGlobal('localStorage', napraviMagacin({ [KLJUC_OLLAMA]: '{"ukljuceno":true,"adresa":"http://a","model":"  "}' }))
+  expect(ucitajOllamu()).toEqual({ ukljuceno: false, adresa: 'http://a', model: '  ' })
+})
+
+test('Ollama podešavanja ne bacaju grešku kad localStorage nije dostupan i ne brišu se sa demo podacima', () => {
+  const magacin = napraviMagacin()
+  vi.stubGlobal('localStorage', magacin)
+  sacuvajOllamu({ ukljuceno: false, adresa: 'http://a', model: 'm' })
+  vratiDemoPodatke()
+  expect(ucitajOllamu().model).toBe('m')
+  vi.stubGlobal('localStorage', {
+    getItem: () => {
+      throw new Error('blokirano')
+    },
+    setItem: () => {
+      throw new Error('blokirano')
+    },
+    removeItem: () => {
+      throw new Error('blokirano')
+    },
+  })
+  expect(ucitajOllamu()).toEqual(OLLAMA_PODRAZUMEVANO)
+  expect(() => sacuvajOllamu(OLLAMA_PODRAZUMEVANO)).not.toThrow()
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */
