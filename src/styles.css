@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -499,4 +499,274 @@ table.spec td:first-child {
   background: var(--acc);
   border-color: var(--acc);
 }
+/* ---- Zadatak 5: kartice, katalog, filteri, stranica biljke, dijalog rezervacije ---- */
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--acc);
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.greska,
+.upozorenje {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border: 1px solid #8b1e1e;
+  border-radius: var(--r2);
+  background: #fde8e8;
+  color: #8b1e1e;
+  font-weight: 600;
+}
+
+.polje {
+  margin-bottom: 14px;
+}
+
+fieldset.grupa {
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+
+fieldset.grupa legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+fieldset.grupa > label:not(.red) {
+  display: block;
+  margin: 6px 0 4px;
+}
+
+.red {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  font-weight: 400;
+}
+
+.dva {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dva label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.putanja {
+  margin-bottom: 12px;
+  color: var(--mute);
+}
+
+/* kartica biljke */
+.mreza-kartica {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.kartica {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.kartica-slika {
+  display: block;
+}
+
+.kartica-sifra {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+
+.kartica-naziv {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+.kartica-naziv a {
+  color: var(--ink);
+}
+
+.oznake,
+.oznake-red {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartica-cena {
+  font-size: 16px;
+}
+
+.kartica-dugmad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.dugme {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.dugme:not(.sporedno) {
+  color: var(--acc-ink);
+}
+
+/* katalog */
+.katalog {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.filteri {
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.filteri h2 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.aktivni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.oznaka-dugme {
+  padding: 3px 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  font-weight: 600;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.broj-rezultata {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.prazno {
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--panel);
+  border: 1px dashed var(--mute);
+  border-radius: var(--r);
+}
+
+@media (max-width: 1000px) {
+  .katalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* stranica biljke */
+.glava-biljke {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.glava-biljke .crtez {
+  max-width: 240px;
+}
+
+.kupi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.cena {
+  font-size: 22px;
+  margin-right: 6px;
+}
+
+.recenzije {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recenzija {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+
+@media (max-width: 700px) {
+  .glava-biljke {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* početna */
+.uvod {
+  max-width: 760px;
+  margin-bottom: 8px;
+}
+
+.uvod h1 {
+  font-size: 30px;
+}
+
+.uvod-dugmad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* dijalog rezervacije */
+.dijalog-rezervacije {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.dijalog-rezervacije textarea {
+  resize: vertical;
+}
+
 /* REFLEKSIJA (autor, 50–100 reči): */

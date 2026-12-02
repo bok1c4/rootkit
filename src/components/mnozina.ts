@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Dodato u Zadatku 5: mnozinaBiljaka.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -23,5 +23,9 @@ export function mnozinaOcena(n: number): string {
 // Cela fraza za zaglavlje: „1 rezervisana stavka”, „3 rezervisane stavke”, „5 rezervisanih stavki”.
 export function mnozinaStavki(n: number): string {
   return `${n} ${oblik(n, 'rezervisana stavka', 'rezervisane stavke', 'rezervisanih stavki')}`
+}
+// „1 biljka”, „2 biljke”, „5 biljaka”, „11 biljaka”, „21 biljka”.
+export function mnozinaBiljaka(n: number): string {
+  return `${n} ${oblik(n, 'biljka', 'biljke', 'biljaka')}`
 }
 /* REFLEKSIJA (autor, 50–100 reči): */

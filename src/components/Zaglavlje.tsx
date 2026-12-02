@@ -1,17 +1,28 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac).
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). U Zadatku 5 brza pretraga vodi na katalog.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { Link, NavLink } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useStanje } from '../stanje/Stanje.tsx'
+import { filterUAdresu } from '../services/filterUrl.ts'
 import { mnozinaStavki } from './mnozina.ts'
 
 export default function Zaglavlje() {
   const { aktivni, rezervacije } = useStanje()
+  const navigate = useNavigate()
+  const [pretraga, postaviPretragu] = useState('')
+
+  // Brza pretraga: Enter vodi na katalog sa nazivom u adresi.
+  function pretrazi(e: FormEvent) {
+    e.preventDefault()
+    const upit = filterUAdresu({ naziv: pretraga.trim() })
+    navigate(upit ? `/katalog?${upit}` : '/katalog')
+  }
   // broj „rezervisanih” stavki prijavljenog korisnika
   const uKorpi = aktivni
     ? rezervacije.filter((r) => r.korisnickoIme === aktivni.korisnickoIme && r.status === 'rezervisano').length
@@ -25,13 +36,15 @@ export default function Zaglavlje() {
       <form
         className="brza-pretraga"
         role="search"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={pretrazi}
       >
         <label htmlFor="brza-pretraga">Brza pretraga po nazivu</label>
         <input
           id="brza-pretraga"
           type="search"
           placeholder="Pretraži biljke po nazivu…"
+          value={pretraga}
+          onChange={(e) => postaviPretragu(e.target.value)}
         />
       </form>
       <nav aria-label="Glavna navigacija">

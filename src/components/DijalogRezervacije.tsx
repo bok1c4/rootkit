@@ -1,0 +1,166 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import type { Biljka, Preuzimanje } from '../models/modeli.ts'
+import { useStanje } from '../stanje/Stanje.tsx'
+
+interface Props {
+  biljka: Biljka
+  naZatvori: () => void
+}
+
+// Količina: ceo broj od 1 do 99. Vraća poruku o grešci ili null.
+function proveriKolicinu(tekst: string): string | null {
+  const n = Number(tekst)
+  if (tekst.trim() === '' || !Number.isInteger(n) || n < 1 || n > 99) return 'Unesite ceo broj od 1 do 99.'
+  return null
+}
+
+// Roditelj je montira kad korisnik klikne „Rezerviši” i skida je kad pozove naZatvori.
+export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
+  const { aktivni, rezervacije, rezervisi, obavesti } = useStanje()
+  const navigate = useNavigate()
+  const ref = useRef<HTMLDialogElement>(null)
+  const naslovId = useId()
+  const kolicinaId = useId()
+  const kolicinaGreskaId = useId()
+  const adresaId = useId()
+  const napomenaId = useId()
+
+  const [kolicina, postaviKolicinu] = useState('1')
+  const [preuzimanje, postaviPreuzimanje] = useState<Preuzimanje>('dostava')
+  const [napomena, postaviNapomenu] = useState('')
+  const [zbirGreska, postaviZbirGresku] = useState<string | null>(null)
+
+  // Ista biljka već u korpi kao „rezervisano”: rezervacija će samo povećati količinu.
+  const postojeca = aktivni
+    ? rezervacije.find((r) => r.korisnickoIme === aktivni.korisnickoIme && r.biljkaId === biljka.id && r.status === 'rezervisano')
+    : undefined
+
+  useEffect(() => {
+    const dijalog = ref.current
+    if (!dijalog) return
+    const otvorio = document.activeElement as HTMLElement | null // fokus se vraća na dugme koje je otvorilo dijalog
+    if (!dijalog.open) dijalog.showModal()
+    return () => {
+      dijalog.close()
+      otvorio?.focus()
+    }
+  }, [])
+
+  const greskaKolicine = proveriKolicinu(kolicina) ?? zbirGreska
+
+  function potvrdi() {
+    if (proveriKolicinu(kolicina) !== null) return
+    const k = Number(kolicina)
+
+    if (!aktivni) {
+      // Gost: za sada samo na prijavu. Zadatak 6 ovde, pre navigate, dodaje zapamti(...) rezervacije
+      // i povratak na ovu stranicu posle prijave.
+      naZatvori()
+      navigate('/prijava')
+      return
+    }
+
+    if (postojeca && postojeca.kolicina + k > 99) {
+      postaviZbirGresku(`U korpi već imate ${postojeca.kolicina}; ukupno može najviše 99. Unesite najviše ${99 - postojeca.kolicina}.`)
+      return
+    }
+
+    rezervisi(biljka.id, k, preuzimanje, napomena.trim())
+    naZatvori()
+    const tekst = postojeca
+      ? `Količina povećana: ${biljka.naziv} × ${postojeca.kolicina + k} u korpi`
+      : `Rezervisano: ${biljka.naziv} × ${k}`
+    obavesti(tekst, { tekst: 'Otvori korpu', na: () => navigate('/korpa') })
+  }
+
+  function naSlanje(e: FormEvent) {
+    e.preventDefault()
+    potvrdi()
+  }
+
+  return (
+    <dialog
+      ref={ref}
+      className="potvrda dijalog-rezervacije"
+      aria-labelledby={naslovId}
+      onCancel={(e) => {
+        e.preventDefault() // Escape je isto što i „Odustani”
+        naZatvori()
+      }}
+    >
+      <form onSubmit={naSlanje} noValidate>
+        <h2 id={naslovId}>Rezervacija: {biljka.naziv}</h2>
+
+        <div className="polje">
+          <label htmlFor={kolicinaId}>Količina</label>
+          <input
+            id={kolicinaId}
+            type="number"
+            min={1}
+            max={99}
+            step={1}
+            value={kolicina}
+            onChange={(e) => {
+              postaviKolicinu(e.target.value)
+              postaviZbirGresku(null)
+            }}
+            aria-invalid={greskaKolicine !== null}
+            aria-describedby={greskaKolicine ? kolicinaGreskaId : undefined}
+          />
+          {greskaKolicine && (
+            <p id={kolicinaGreskaId} className="greska" role="alert">
+              {greskaKolicine}
+            </p>
+          )}
+        </div>
+
+        {postojeca && (
+          <p className="mute">
+            Ova biljka je već u korpi (× {postojeca.kolicina}). Količina će se povećati; način preuzimanja i napomena ostaju kao u korpi.
+          </p>
+        )}
+
+        <fieldset className="polje grupa" aria-describedby={adresaId}>
+          <legend>Preuzimanje</legend>
+          <label className="red">
+            <input type="radio" name="preuzimanje" value="dostava" checked={preuzimanje === 'dostava'} onChange={() => postaviPreuzimanje('dostava')} />
+            Dostava
+          </label>
+          <label className="red">
+            <input type="radio" name="preuzimanje" value="licno" checked={preuzimanje === 'licno'} onChange={() => postaviPreuzimanje('licno')} />
+            Lično preuzimanje
+          </label>
+          <p id={adresaId} className="mute">
+            {preuzimanje === 'licno'
+              ? 'Biljku preuzimate lično u prodavnici.'
+              : aktivni
+                ? `Adresa za dostavu (iz profila): ${aktivni.adresa}`
+                : 'Adresa za dostavu se uzima iz profila posle prijave.'}
+          </p>
+        </fieldset>
+
+        <div className="polje">
+          <label htmlFor={napomenaId}>Napomena (nije obavezna)</label>
+          <textarea id={napomenaId} rows={3} value={napomena} onChange={(e) => postaviNapomenu(e.target.value)} />
+        </div>
+
+        <div className="potvrda-dugmad">
+          <button type="button" className="sporedno" onClick={naZatvori}>
+            Odustani
+          </button>
+          <button type="submit">Rezerviši</button>
+        </div>
+      </form>
+    </dialog>
+  )
+}
+/* REFLEKSIJA (autor, 50–100 reči): */
