@@ -68,4 +68,11 @@ export default function Registracija() {
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Stranica za registraciju koristi FormaKorisnika sa praznim korisnikom i odmah prijavljuje novog
+ * korisnika. AI ju je napisao u Zadatku 6; pregled je našao da se namera gubi bez router state-a,
+ * pa se razlog čita iz zapamćene namere, a objašnjenje je u rečima registracije. Treba da razumem
+ * da naSlanje vraća objekat grešaka (prazan znači uspeh) i da povratak i rezervaciju radi
+ * useNastavak. Pre odbrane proveriti ko dodeljuje prvi id novom korisniku i šta validacija radi sa
+ * zauzetim imenom.
+ */

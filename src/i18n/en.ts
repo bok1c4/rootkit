@@ -424,4 +424,10 @@ export const en: Recnik = {
   },
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovo je engleski rečnik interfejsa, prevod rečnika iz sr.ts. AI ga je preveo u Zadatku 12, a u
+ * drugom završnom pregledu ispravljeni su navodnici za recenziju u korpi i rang cene se svuda piše
+ * „low/mid/high range”. Treba da razumem da je ovaj objekat tipiziran kao Recnik iz srpskog
+ * rečnika, pa prevod ne može da izostavi ključ, i zašto je množina ručna funkcija kolicinski. Pre
+ * odbrane treba da pređem ekrane na engleskom i potražim tekst koji je ostao na srpskom.
+ */

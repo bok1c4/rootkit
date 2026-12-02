@@ -128,4 +128,11 @@ test('demo podaci', () => {
   })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovi testovi štite validaciju korisnika, registraciju, prijavu i izmenu profila. AI ih je napisao
+ * u Zadatku 3, posle pregleda dodao testove za trim i zabranu izmene korisničkog imena, a u Zadatku
+ * 12 ih prilagodio ključevima grešaka. Vredi objasniti test da validirajKorisnika vraća ključeve
+ * grešaka, a ne rečenice, jer se tek u interfejsu prevode. Treba da razumem toEqual nad praznim
+ * objektom kao znak da nema grešaka. Pre odbrane želim da proverim zašto je korisničko ime
+ * nepromenljivo (R19) i šta bi se pokvarilo.
+ */

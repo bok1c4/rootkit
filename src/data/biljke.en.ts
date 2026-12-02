@@ -145,4 +145,10 @@ export const BILJKE_EN: Record<number, PrevodBiljke> = {
   },
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovde su engleski tekstovi biljaka (naziv, opis, sadnja, nega, recenzije) po id-u biljke. AI
+ * izvršilac ih je preveo iz biljke.ts u Zadatku 12, a pregledač nije uočio greške. Treba da razumem
+ * da se prevode samo tekstovi, a sve ostalo (cena, tipovi, autor, datum, ocena) ostaje iz srpskih
+ * podataka, pa recenzije moraju ići istim redosledom kao u biljke.ts. Pre odbrane treba da pročitam
+ * prevode i uverim se da se slažu sa srpskim opisima.
+ */

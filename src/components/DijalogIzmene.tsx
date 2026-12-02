@@ -98,4 +98,11 @@ export default function DijalogIzmene({ rezervacija, biljka, naZatvori }: Props)
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Dijalog omogućava izmenu rezervisane stavke: količine, načina preuzimanja i napomene. AI ga je
+ * napisao u Zadatku 7, a posle pregleda su modalno ponašanje i izbor preuzimanja izdvojeni u
+ * useModalniDijalog i PoljePreuzimanja. Treba da objasnim kako količina ostaje tekst u stanju dok
+ * proveriKolicinu ne vrati null, i kako aria-invalid i aria-describedby povezuju polje sa porukom o
+ * grešci. Pre odbrane da proverim da li bih znao da dodam novo polje u ovaj dijalog, uključujući i
+ * tekst u rečniku.
+ */

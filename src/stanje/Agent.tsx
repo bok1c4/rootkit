@@ -261,4 +261,10 @@ export function useAgent(): AgentVrednost {
   if (v === null) throw new Error('useAgent se mora koristiti unutar <AgentProvider>.')
   return v
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovo je drugi React kontekst, iznad ruta, pa razgovor sa sudo agentom preživljava promenu
+ * stranice. AI ga je napisao u Zadatku 9; kasnije je ispravljeno da se fokus vraća na dugme sudo,
+ * da se pozdrav ne udvostručuje u StrictMode-u i da se potvrda posle prijave šalje tačno jednom
+ * preko cekaPrijavuRef. Treba da razumem zašto agent ne pravi rezervaciju, nego je izvrsiNarudzbu
+ * izvršava jednom. Ref se još piše tokom renderovanja, što treba da proverim i objasnim.
+ */

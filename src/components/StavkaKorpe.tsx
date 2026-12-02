@@ -227,4 +227,10 @@ export default function StavkaKorpe({ rezervacija: r, biljka, naFokus }: Props) 
     </li>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Komponenta prikazuje jednu stavku korpe sa dugmadima koji zavise od statusa. AI ju je napisao u
+ * Zadatku 7; pregled je našao da se ocena nije prikazivala za neocenjene stavke i da fokus pada na
+ * body, što je ispravljeno, a „Poništi” vraća baš ovu stavku. Treba da razumem koji dijalog otvara
+ * promenljiva otvoreno i kako ref cekaFokusOcene vraća fokus na red ocene. Pre odbrane proveriti
+ * sitnu neispravljenu stvar: zastavica ostaje postavljena posle otkazane ocene.
+ */

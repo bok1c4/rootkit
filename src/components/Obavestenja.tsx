@@ -69,4 +69,11 @@ export default function Obavestenja() {
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Komponenta prikazuje obaveštenja (toast) koja nestaju posle 6 sekundi. AI ju je napisao u Zadatku
+ * 4; posle pregleda tajmer staje dok je obaveštenje pod mišem ili fokusom, da bi korisnik tastature
+ * stigao do „Poništi”. Treba da razumem useEffect sa cleanup funkcijom: svaka promena pauze briše
+ * stari setTimeout i pokreće novi. Kontejner sa role="status" je uvek u stranici da čitač ekrana
+ * primeti nove poruke. Pre odbrane da proverim kako bih promenio trajanje (TRAJANJE_MS) i objasnim
+ * ograničenje jezika starih poruka.
+ */

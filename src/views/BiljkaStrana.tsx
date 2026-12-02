@@ -175,4 +175,10 @@ export default function BiljkaStrana() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Stranica prikazuje jednu biljku: crtež, ocenu, cenu, specifikaciju kao tabelu, uputstvo i
+ * recenzije, uz rezervaciju i dugme „Pitaj sudo”. AI ju je zamenio pravom stranicom u Zadatku 5, a
+ * u Zadatku 7 naslovi su h2, a nazivi redova th. Treba da razumem proveru id-a regularnim izrazom
+ * /^\d+$/ i prikaz „nije pronađeno” za nepostojeće. Recenzije se sortiraju od najnovije kopijom
+ * niza. Pre odbrane da proverim zašto key recenzije sadrži više polja.
+ */

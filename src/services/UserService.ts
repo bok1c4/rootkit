@@ -93,4 +93,10 @@ export function izmeniProfil(korisnici: Korisnik[], korisnickoIme: string, izmen
   return { ok: true, korisnici: korisnici.map((k) => (k.korisnickoIme === korisnickoIme ? ocisti(izmene) : k)) }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovde su čiste funkcije za korisnike: validacija, registracija, prijava i izmena profila. Pregled
+ * je našao da se korisničko ime čuvalo sa razmacima i da izmena imena u profilu kvari vezu sa
+ * rezervacijama, pa se polja čiste i ime se ne menja. Treba da razumem da validirajKorisnika vraća
+ * ključeve grešaka, a ne rečenice, pa rečnik bira jezik. Poznato je da email „a@@b.c” i telefon
+ * „+++++123456” prolaze proveru, što treba da popravim ili obrazložim.
+ */

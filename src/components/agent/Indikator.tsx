@@ -30,4 +30,10 @@ export default function Indikator({ stanje, ollama, naslov }: { stanje: StanjeIn
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovo je mali SVG znak pored dugmeta sudo koji pokazuje stanje agenta: spreman, razmišlja ili nova
+ * poruka. AI izvršilac ga je napravio u Zadatku 11, a u pregledu u pregledaču se pokazalo da je
+ * jedva vidljiv unutar dugmeta, pa je izdvojen kao veći znak sa title. Treba da razumem zašto je
+ * ceo znak aria-hidden: stanje čitaču ekrana saopštava tekst u dugmetu, a ne boja. Stanja
+ * „razmišlja” i „nova poruka” nisu viđena u pregledaču, pa ih treba proveriti ručno.
+ */

@@ -22,4 +22,10 @@ describe('crteži biljaka', () => {
     expect(new Set(oblici).size).toBe(BILJKE.length)
   })
 })
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovaj test čuva pravilo da svaka biljka iz kataloga ima svoj SVG crtež. AI ga je dodao u završnim
+ * ispravkama, kao zaštitu da nova biljka ne ostane bez slike. Treba da razumem drugi test: pravi
+ * Set od naziva oblika i proverava da je njegova veličina jednaka broju biljaka, pa dve biljke ne
+ * smeju da dele isti crtež. Za razliku od prve provere, ova koristi toBe sa brojem. Pre odbrane
+ * želim da probam šta se desi ako u katalog dodam biljku bez crteža i da vidim koja poruka pada.
+ */

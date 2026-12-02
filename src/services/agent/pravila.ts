@@ -253,4 +253,10 @@ export function prepoznajPravilima(poruka: string, stanje: StanjeAgenta, biljke:
   return NERAZUMLJIVO
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovde su pravila koja iz teksta prepoznaju nameru, bez mreže i bez modela. AI ih je napisao u
+ * Zadatku 8; pregled je našao da „za sobu bez sunca” nije prepoznato i da „kup” pogađa „kupus”, pa
+ * se reči porede cele ili po osnovi. U Zadatku 13 dodat je engleski, a godina je datum samo od 2020
+ * do 2035. Treba da razumem prepoznajPravilima i izvuciFilter korak po korak. Sam broj „2000” je
+ * nerazumevanje, što treba da znam da objasnim.
+ */

@@ -114,4 +114,10 @@ export const agentEn: AgentRecnik = {
   ollamaGreska: 'Ollama did not respond properly; continuing with the built-in rules.',
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovo je engleski rečnik tekstova koje sudo piše, parnjak srpskom rečniku. AI ga je napravio u
+ * Zadatku 13, a u drugom završnom pregledu cena u odgovoru počela je da uzima ceo naziv ranga iz
+ * glavnog rečnika („mid range”). Treba da razumem zašto je tip AgentRecnik: TypeScript ne
+ * dozvoljava da engleskom rečniku fali neki ključ iz srpskog. Tekstovi sa parametrima su funkcije.
+ * Pre odbrane treba da probam agenta na engleskom i uporedim odgovore sa srpskim.
+ */

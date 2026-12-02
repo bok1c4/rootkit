@@ -45,4 +45,11 @@ export function useJezik(): JezikVrednost {
   return v
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovaj kontekst čuva izabrani jezik (srpski ili engleski), pamti ga u localStorage-u i postavlja
+ * lang atribut dokumenta. AI ga je napisao u Zadatku 12. Treba da razumem obrazac konteksta:
+ * createContext, Provider sa useMemo vrednošću, i hook useJezik koji baca grešku van providera.
+ * Stabilna promeni funkcija (useCallback) sprečava nepotrebno renderovanje potrošača. Pre odbrane
+ * da proverim namerno ograničenje: već prikazana obaveštenja i stare poruke agenta zadržavaju jezik
+ * na kom su nastali, što je opisano u ODBRANA.md, odeljak 11.
+ */

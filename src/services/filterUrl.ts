@@ -129,4 +129,10 @@ export function aktivniFilteri(f: Filter, jezik: Jezik = 'sr'): AktivniFilter[] 
   return lista
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovaj fajl pretvara Filter u adresu i nazad, a pretraga u katalogu zato živi u URL-u. AI ga je
+ * napisao u Zadatku 5, a u Zadatku 7 su odbačene negativne cene, necela ocena i duplikati tipova, a
+ * obrnutiOpsezi je izdvojen sa testom. Treba da razumem filterIzAdrese: svaka neispravna vrednost
+ * se tiho ignoriše, pa ručno kucana adresa ne ruši stranicu. Zato dugme Nazad vraća prethodnu
+ * pretragu. Pre odbrane treba da probam nekoliko pokvarenih adresa.
+ */

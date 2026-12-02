@@ -117,4 +117,11 @@ export default function Katalog() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Katalog prikazuje rezultate pretrage sa filterima, aktivnim oznakama i porukom kad nema
+ * rezultata. AI ga je zamenio pravim katalogom u Zadatku 5; posle pregleda je obrnutiOpsezi
+ * premešten u services/filterUrl.ts, jer logika nije imala test. Treba da razumem da je filter u
+ * adresi: filterIzAdrese čita URL, filtrirajBiljke daje rezultat, a primeni() ažurira parametre, pa
+ * „nazad” vraća prethodnu pretragu. Pre odbrane da proverim kako bih dodao novi kriterijum, što
+ * ODBRANA.md opisuje.
+ */

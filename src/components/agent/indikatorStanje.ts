@@ -24,4 +24,10 @@ export function tekstStanja(stanje: StanjeIndikatora, ollama: boolean, jezik: Je
   return ollama ? `${t[stanje]}, ${t.ollama}` : t[stanje]
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovaj fajl određuje stanje indikatora agenta i tekst koji ga opisuje. AI ga je napisao u Zadatku
+ * 11, a u Zadatku 12 je tekstStanja počeo da prima jezik i uzima reči iz rečnika. Treba da razumem
+ * da je stanjeIndikatora čista funkcija: razmišljanje ima prednost, a nova poruka postoji samo dok
+ * je panel zatvoren. Tekst za čitač ekrana postoji zato što se stanje ne sme prenositi samo bojom.
+ * Pre odbrane treba da proverim da li je tekstStanja pokriven testom.
+ */

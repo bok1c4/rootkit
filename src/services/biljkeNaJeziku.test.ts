@@ -60,4 +60,11 @@ test('engleski opisi su stvarno engleski (bez srpskih slova)', () => {
   }
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovi testovi štite prevod kataloga: srpske biljke ostaju netaknute, a svaka engleska ima neprazne
+ * tekstove i isti broj recenzija. AI ih je napisao u Zadatku 12 uz srpsku i englesku verziju. Vredi
+ * objasniti test da su engleski opisi stvarno engleski, bez srpskih slova sa dijakriticima, jer
+ * hvata zaboravljen neprevedeni tekst. Treba da razumem da pretraga po nazivu gleda tekstove
+ * izabranog jezika. Pre odbrane želim da proverim ograničenje iz dokumentacije: slobodne reči iz
+ * opisa i recenzija porede se samo sa tekstom na jeziku interfejsa.
+ */

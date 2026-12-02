@@ -40,4 +40,10 @@ export function sviNazivi(b: Biljka): string[] {
   return [...new Set([b.naziv, srpski, engleski].filter((n) => n !== undefined))]
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+ * Ovaj fajl vraća biljke sa tekstovima na izabranom jeziku i sve nazive jedne biljke. AI ga je
+ * napisao u Zadatku 12, a u Zadatku 13 dodao sviNazivi da agent prepozna biljku na oba jezika.
+ * Treba da razumem da za srpski vraća izvorne podatke, a za engleski kopira biljku operatorom
+ * spread i menja samo tekstove, pa originalni niz ostaje nepromenjen. Recenzije se uparuju po
+ * indeksu, što pada ako redosled u prevodu nije isti. Pre odbrane treba to da proverim.
+ */
