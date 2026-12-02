@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika. Zadatak 11: ucitaj vraća sva četiri demo korisnika; sessionStorage ključ za zatvoren panel sudo. Ispravka 1: stari sačuvani podaci se dopunjuju demo nalozima koji nedostaju. Zadatak 12: ucitajJezik i sacuvajJezik (ključ rootkit_jezik, van KLJUCEVI).
- * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve.
+ * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve; Zadatak 11 (pregled): stariji sačuvani podaci nisu imali nove demo naloge; ispravljeno dopunom u ucitaj() (R36).
  */
 
 import { DEMO_KORISNICI, DEMO_REZERVACIJE } from '../data/demo.ts'

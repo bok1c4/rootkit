@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju). Ispravka 1: Escape zatvara panel samo kad je fokus u panelu. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: Zadatak 11: pri podrazumevano otvorenom panelu pozdrav se pojavljivao dvaput u StrictMode-u i Escape je zatvarao panel sa cele stranice; ispravljeno (pozdrav jednom; Escape samo kad je fokus u panelu, R36).
  */
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'

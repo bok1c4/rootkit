@@ -44,7 +44,7 @@ The agent panel is open by default and an indicator next to the "sudo" button sh
 | `docs/snimci/19-sudo-narucivanje.png` | Agent at the confirmation step of an order. |
 | `docs/snimci/en/01-home.png` | Home page, English version. |
 | `docs/snimci/en/02-catalogue-filters.png` | Catalogue in English with three active filters. |
-| `docs/snimci/en/03-sudo-search.png` | The agent answering "indoor under 1000" in English. |
+| `docs/snimci/22-sudo-en.png` (same image as `docs/snimci/en/03-sudo-search.png`) | The agent answering "indoor under 1000" in English. |
 | `docs/snimci/` | All 22 Serbian-documentation screenshots (the last two show the English version). |
 | `Dokumentacija.pdf` | 23-page PDF in Serbian: a title page and one screen per page with a description of its function. |
 

@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/42-zadatak11-izvrsilac.md (grana razvoj)
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika; pregleda ga AI pregledač.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
@@ -49,3 +49,5 @@ test('ocena postoji samo u pristiglim rezervacijama, a jedna je ocenjena kod mar
   ocenjene.forEach((r) => expect(r.status).toBe('pristiglo'))
   expect(ocenjene.some((r) => r.korisnickoIme === 'marko' || r.korisnickoIme === 'jelena')).toBe(true)
 })
+
+/* REFLEKSIJA (autor, 50–100 reči): */

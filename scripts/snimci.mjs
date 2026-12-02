@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md (grana razvoj)
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto. Zadatak 14: tekstovi dugmadi i polja dolaze iz rečnika interfejsa (src/i18n, Node 26 čita .ts direktno), pa skripta radi na oba jezika; dodati snimci na engleskom (21, 22 i docs/snimci/en/) i provera čiste konzole (Runtime.consoleAPICalled, Runtime.exceptionThrown, Log.entryAdded) na svim stranicama oba jezika.
  * (4) Uočena ograničenja ili greške: skripta zavisi od ključeva rečnika (ako se ključ preimenuje, treba je ažurirati), od Node-a koji čita .ts fajlove i od putanje do instaliranog Chrome-a.
  */
@@ -251,10 +251,9 @@ async function pokreni() {
       await cekaj(500)
     }
 
-    const A_poruka = () => T().agent.poruka
     // Razgovor sa agentom: kuca poruku u polje i šalje.
     async function kazi(tekst) {
-      await upisi(A_poruka(), tekst)
+      await upisi(T().agent.poruka, tekst)
       await klikni(T().agent.posalji, 'button')
       for (let i = 0; i < 30; i++) {
         const radi = await ev(`return !!document.querySelector('.agent-ceka')`)
@@ -266,6 +265,18 @@ async function pokreni() {
 
     // Oznaka tipa „sobna” na jeziku snimaka (srpski: sobna, engleski: indoor).
     const sobna = () => T().oznakeTipova.sobna
+
+    // Negativna kontrola slušača konzole (jednom): namerna greška na praznoj stranici mora biti uhvaćena, pa se zanemaruje.
+    {
+      kontekst = 'kontrola'
+      await idi('/')
+      const pre = greske.length
+      await ev(`console.error('kontrola'); return true`)
+      await cekaj(300)
+      if (greske.length === pre) throw new Error('Slušač konzole nije uhvatio namernu grešku: provera konzole ne bi bila pouzdana.')
+      greske.length = pre
+      console.log('  kontrola slušača konzole: namerna greška je uhvaćena i zanemarena')
+    }
 
     console.log('Snimam (srpski)…')
 

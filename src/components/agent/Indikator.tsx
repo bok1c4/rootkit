@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md (grana razvoj)
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika; pregleda ga AI pregledač. Ispravka 1: samostalan znak ispred dugmeta, veći, sa title.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: Zadatak 11 (provera u pregledaču): indikator je bio jedva vidljiv i unutar dugmeta; ispravljeno: odvojena ikona pored dugmeta sa vidljivim bojama (R36). Stanja „razmišlja” i „nova poruka” nisu viđena u pregledaču, pokrivena su testovima.
  */
 
 import type { StanjeIndikatora } from './indikatorStanje.ts'
