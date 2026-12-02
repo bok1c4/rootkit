@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke: testovi raspodele ocena i tipa „sezonska”. Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke: testovi raspodele ocena i tipa „sezonska”. Zadatak 14: test za filtrirajBiljke.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: slab test tekstova nivoa i nepotpuni testovi kataloga; pooštreno u Zadatku 3.
  */
 
@@ -16,6 +16,7 @@ import {
   biljkaPoId,
   brojOcena,
   filtriraj,
+  filtrirajBiljke,
   prosecnaOcena,
   rangCene,
   sveCiljneGrupe,
@@ -101,6 +102,13 @@ test('prava lista: najmanja prosečna ocena zaista sužava izbor', () => {
 test('tip „sezonska” postoji, „sezona” ne', () => {
   expect(sviTipovi(BILJKE)).toContain('sezonska')
   expect(sviTipovi(BILJKE)).not.toContain('sezona')
+})
+
+test('filtrirajBiljke: naziv se traži na srpskom i engleskom, ostali kriterijumi kao u filtriraj', () => {
+  expect(filtrirajBiljke([A, B, C], { naziv: 'snake' }).map((b) => b.id)).toEqual([1])
+  expect(filtrirajBiljke([A, B, C], { naziv: 'sansevi' }).map((b) => b.id)).toEqual([1])
+  expect(filtrirajBiljke([A, B, C], { naziv: 'snake', cenaDo: 100 })).toEqual([])
+  expect(filtrirajBiljke([A, B, C], {})).toEqual(filtriraj([A, B, C], {}))
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

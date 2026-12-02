@@ -1,14 +1,15 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama. Zadatak 12: TEKST_SVETLA i TEKST_VODE prebačeni u rečnike; sitne ispravke: uklonjeni su i ti izvozi (agent ih ne koristi). Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama. Zadatak 12: TEKST_SVETLA i TEKST_VODE prebačeni u rečnike; sitne ispravke: uklonjeni su i ti izvozi (agent ih ne koristi). Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService. Zadatak 14: filtrirajBiljke (filter imena na oba jezika) premešten iz korak.ts, sa testom.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: tipovi su se poredili bez normalizuj, localeCompare je koristio 'sr', a u funkcijama su stajali operatori „!”; ispravljeno u Zadatku 3.
  */
 
 import type { Biljka, Filter } from '../models/modeli.ts'
 import { BILJKE } from '../data/biljke.ts'
 import { normalizuj } from './tekst.ts'
+import { sviNazivi } from './biljkeNaJeziku.ts'
 
 export { BILJKE }
 
@@ -60,6 +61,15 @@ export function filtriraj(biljke: Biljka[], f: Filter): Biljka[] {
     }
     return true
   })
+}
+
+// Isto što i filtriraj, samo se naziv traži u nazivu biljke na oba jezika: razgovor sa agentom može da pređe sa
+// jednog jezika na drugi, a filter „naziv lavanda” mora da važi i kad su biljke na engleskom.
+export function filtrirajBiljke(biljke: Biljka[], filter: Filter): Biljka[] {
+  const { naziv, ...ostalo } = filter
+  const pogodci = filtriraj(biljke, ostalo)
+  if (!naziv) return pogodci
+  return pogodci.filter((b) => sviNazivi(b).some((n) => sadrzi(n, naziv)))
 }
 
 // Jedinstvene vrednosti, po abecedi (srpski redosled slova).

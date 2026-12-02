@@ -1,19 +1,17 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta. Završne ispravke: BRZI_KRITERIJUMI je izvezen i koristi „recenzija poklon”; pozdrav usred naručivanja nudi brze odgovore tekućeg koraka; „nazad” iz izbora biljke vraća ranije pogotke pretrage; obrnuti opseg cene ili datuma dobija objašnjenje. Posle prijave nastavlja se samo kad je prijava tražena pri potvrdi (nastavi). Zadatak 11: odgovor „Pomoć” pominje prečicu Ctrl+K. Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService. Zadatak 13: svi tekstovi idu iz rečnika agenta (agent.sr.ts/agent.en.ts); sledeciKorak, pozdrav, redoviBiljke i blokBiljke primaju jezik kao poslednji opcioni parametar; naziv u filteru se traži na oba jezika; ocena u tekstu biljke koristi isti rečnik kao interfejs (celi brojevi „4,0 / 5”).
- * (4) Uočena ograničenja ili greške: pregled Zadatka 8: sudo nije mogao da kaže ime korisnika, kriterijumi pretrage su se tiho sabirali bez prikaza, a „nazad” je brisao celu pretragu; ispravljeno (R26); sitno, nije ispravljeno: korak.ts uvozi pomoćnike za množinu iz src/components, odricanje u početku i pretrazi samo odgovara „U redu.”, pokaziPretragu ima pozicione parametre.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta. Završne ispravke: BRZI_KRITERIJUMI je izvezen i koristi „recenzija poklon”; pozdrav usred naručivanja nudi brze odgovore tekućeg koraka; „nazad” iz izbora biljke vraća ranije pogotke pretrage; obrnuti opseg cene ili datuma dobija objašnjenje. Posle prijave nastavlja se samo kad je prijava tražena pri potvrdi (nastavi). Zadatak 11: odgovor „Pomoć” pominje prečicu Ctrl+K. Zadatak 13: mnozina.ts se uvozi iz src/services. Zadatak 13: svi tekstovi idu iz rečnika agenta (agent.sr.ts/agent.en.ts); sledeciKorak, pozdrav, redoviBiljke i blokBiljke primaju jezik kao poslednji opcioni parametar; naziv u filteru se traži na oba jezika; ocena u tekstu biljke koristi isti rečnik kao interfejs (celi brojevi „4,0 / 5”). Zadatak 14: filtrirajBiljke premešten u PlantService.ts; nazadIIspocetka je izvezen i koristi ga i Agent.tsx.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 8: sudo nije mogao da kaže ime korisnika, kriterijumi pretrage su se tiho sabirali bez prikaza, a „nazad” je brisao celu pretragu; ispravljeno (R26); sitno, nije ispravljeno: odricanje u početku i pretrazi samo odgovara „U redu.”, pokaziPretragu ima pozicione parametre. Ispravljeno kasnije: pomoćnici za množinu su u src/services (Zadatak 13). Poznato: nepotpuni filter reči u oba jezika („back”, „name”) može da se poklopi sa običnim rečima (Zadatak 13, nije ispravljeno).
  */
 
 import type { Biljka, Filter, Preuzimanje } from '../../models/modeli.ts'
 import type { Namera, Odgovor, StanjeAgenta } from '../../models/agent.ts'
 import { agentRecnici, oznakaGrupe, oznakaTipa, recnici, type Jezik } from '../../i18n/index.ts'
-import { biljkaPoId, brojOcena, filtriraj, prosecnaOcena, rangCene } from '../PlantService.ts'
-import { sviNazivi } from '../biljkeNaJeziku.ts'
+import { biljkaPoId, brojOcena, filtrirajBiljke, prosecnaOcena, rangCene } from '../PlantService.ts'
 import { formatCene, formatDatuma, skrati } from '../format.ts'
 import { obrnutiOpsezi } from '../filterUrl.ts'
-import { normalizuj } from '../tekst.ts'
 
 // Svi tekstovi koje sudo piše su u rečnicima agenta (i18n/agent.sr.ts i agent.en.ts); svaka funkcija ovde
 // prima jezik kao poslednji parametar (podrazumevano srpski) i uzima rečnik tog jezika.
@@ -29,7 +27,7 @@ export function brziKriterijumi(jezik: Jezik = 'sr'): string[] {
 }
 export const BRZI_KRITERIJUMI = brziKriterijumi('sr')
 
-function nazadIIspocetka(jezik: Jezik): string[] {
+export function nazadIIspocetka(jezik: Jezik): string[] {
   const { nazad, ispocetka } = agentRecnici[jezik].brzi
   return [nazad, ispocetka]
 }
@@ -154,15 +152,6 @@ function bezPromene(stanje: StanjeAgenta, biljke: Biljka[], jezik: Jezik, uvod: 
 }
 
 // ---------- pretraga ----------
-
-// Isto što i filtriraj, samo se naziv traži u nazivu biljke na oba jezika: razgovor može da pređe sa jednog jezika
-// na drugi, a filter „naziv lavanda” mora da važi i kad su biljke na engleskom.
-function filtrirajBiljke(biljke: Biljka[], filter: Filter): Biljka[] {
-  const { naziv, ...ostalo } = filter
-  const pogodci = filtriraj(biljke, ostalo)
-  if (!naziv) return pogodci
-  return pogodci.filter((b) => sviNazivi(b).some((n) => normalizuj(n).includes(normalizuj(naziv))))
-}
 
 function oznakaKriterijuma(kljuc: keyof Filter, jezik: Jezik): string {
   const k = agentRecnici[jezik].kriterijum
