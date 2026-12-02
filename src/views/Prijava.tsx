@@ -1,9 +1,21 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: prazno korisničko ime ili lozinka dobijaju svoje poruke uz polje. Zadatak 11: okvir „Demo nalozi” sa četiri naloga. Ispravka 1: nalozi i opis korpe se čitaju iz stanja aplikacije. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
- * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a i da greška prijave nije označena (aria-invalid, fokus); ispravljeno; pregled Zadatka 11: lista demo naloga bila je iz statičkih podataka pa su stariji sačuvani podaci prikazivali naloge koji ne mogu da se prijave; ispravljeno (lista iz stanja, R36).
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md,
+ *     ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md,
+ *     ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md,
+ *     ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI
+ *     pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router
+ *     state-a. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: prazno
+ *     korisničko ime ili lozinka dobijaju svoje poruke uz polje. Zadatak 11: okvir „Demo nalozi” sa
+ *     četiri naloga. Ispravka 1: nalozi i opis korpe se čitaju iz stanja aplikacije. Zadatak 12: UI
+ *     tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu
+ *     bez router state-a i da greška prijave nije označena (aria-invalid, fokus); ispravljeno;
+ *     pregled Zadatka 11: lista demo naloga bila je iz statičkih podataka pa su stariji sačuvani
+ *     podaci prikazivali naloge koji ne mogu da se prijave; ispravljeno (lista iz stanja, R36).
  */
 
 import { useId, useRef, useState, type FormEvent } from 'react'

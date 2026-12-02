@@ -1,9 +1,16 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: koristi broj iz services/filterUrl.ts umesto svoje kopije. Završne ispravke: kućice, izbor i datumi se primenjuju odmah (tekst i cena na „Primeni”/Enter), datumi jedan ispod drugog, primer u nagoveštaju je „poklon”. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 5: duplirana pomoćna funkcija za broj; ispravljeno u Zadatku 7.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md,
+ *     ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI
+ *     pregledač. Zadatak 7: koristi broj iz services/filterUrl.ts umesto svoje kopije. Završne
+ *     ispravke: kućice, izbor i datumi se primenjuju odmah (tekst i cena na „Primeni”/Enter),
+ *     datumi jedan ispod drugog, primer u nagoveštaju je „poklon”. Zadatak 12: UI tekstovi
+ *     prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 5: duplirana pomoćna funkcija za broj;
+ *     ispravljeno u Zadatku 7.
  */
 
 import { useId, useState, type FormEvent } from 'react'

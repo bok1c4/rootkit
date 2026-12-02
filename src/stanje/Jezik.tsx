@@ -1,9 +1,13 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija); pregleda ga AI pregledač. Drugi završni pregled: ažuriran opis ograničenja (4).
- * (4) Uočena ograničenja ili greške: već prikazana obaveštenja i stare poruke agenta zadržavaju jezik na kome su nastali kad se jezik promeni (namerno ograničenje, opisano u ODBRANA.md, odeljak 11).
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
+ *     pregleda ga AI pregledač. Drugi završni pregled: ažuriran opis ograničenja (4).
+ * (4) Uočena ograničenja ili greške: već prikazana obaveštenja i stare poruke agenta zadržavaju
+ *     jezik na kome su nastali kad se jezik promeni (namerno ograničenje, opisano u ODBRANA.md,
+ *     odeljak 11).
  */
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'

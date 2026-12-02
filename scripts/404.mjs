@@ -1,8 +1,12 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u ispravkama posle drugog završnog pregleda (Ruling R39); pregleda je AI pregledač. Posle `vite build` kopira dist/index.html u dist/404.html, da GitHub Pages za dubinske linkove (npr. /rootkit/biljka/3) isporuči aplikaciju umesto prazne greške 404.
+ * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u ispravkama posle drugog završnog
+ *     pregleda (Ruling R39); pregleda je AI pregledač. Posle `vite build` kopira dist/index.html u
+ *     dist/404.html, da GitHub Pages za dubinske linkove (npr. /rootkit/biljka/3) isporuči
+ *     aplikaciju umesto prazne greške 404.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 

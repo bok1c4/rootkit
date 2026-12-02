@@ -1,9 +1,17 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6: dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7: proveriKolicinu izdvojen iz DijalogRezervacije. Zadatak 12: proveriKolicinu vraća ključ greške, tekstDodavanja prima jezik.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u dijalogu i u povratku posle prijave; izdvojeno i testirano.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md,
+ *     ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md,
+ *     ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI
+ *     pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6:
+ *     dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7:
+ *     proveriKolicinu izdvojen iz DijalogRezervacije. Zadatak 12: proveriKolicinu vraća ključ
+ *     greške, tekstDodavanja prima jezik.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u
+ *     dijalogu i u povratku posle prijave; izdvojeno i testirano.
  */
 
 import { recnici, type Jezik } from '../i18n/index.ts'

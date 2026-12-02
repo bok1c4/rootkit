@@ -1,8 +1,11 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/48-zadatak13-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: svi tekstovi koje sudo piše (iz korak.ts i ChatService.ts) sabrani u rečnik; srpske rečenice su iste kao ranije. Engleski parnjak je agent.en.ts, istog tipa. Pregleda ga AI pregledač.
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: svi tekstovi koje sudo piše
+ *     (iz korak.ts i ChatService.ts) sabrani u rečnik; srpske rečenice su iste kao ranije. Engleski
+ *     parnjak je agent.en.ts, istog tipa. Pregleda ga AI pregledač.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 

@@ -1,9 +1,19 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi završni pregled: filtrira se sa filtrirajBiljke, pa naziv u adresi (?naziv=) pogađa biljku na oba jezika.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 5: logika obrnutih opsega bila je u prikazu i bez testa; premeštena u services/filterUrl.ts u Zadatku 7.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md,
+ *     ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md,
+ *     ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI
+ *     pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam
+ *     kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred
+ *     rezultata. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI
+ *     tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi završni
+ *     pregled: filtrira se sa filtrirajBiljke, pa naziv u adresi (?naziv=) pogađa biljku na oba
+ *     jezika.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 5: logika obrnutih opsega bila je u prikazu i
+ *     bez testa; premeštena u services/filterUrl.ts u Zadatku 7.
  */
 
 import { useMemo, useState } from 'react'

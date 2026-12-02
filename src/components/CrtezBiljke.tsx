@@ -1,9 +1,14 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/40-zavrsni-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. U završnim ispravkama svaka biljka dobija svoj crtež (mapa id → oblik umesto id % 6), dodati su novi oblici, tulipani se crtaju u vazi.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 4: mreža se gradi petljama na vrhu modula, a crtež loze (Aloja vera) prelazi preko saksije; sitno, nije ispravljeno. Završni pregled: crtež se birao sa id % 6 pa biljke nisu ličile na sebe; ispravljeno.
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI
+ *     pregledač. U završnim ispravkama svaka biljka dobija svoj crtež (mapa id → oblik umesto id %
+ *     6), dodati su novi oblici, tulipani se crtaju u vazi.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 4: mreža se gradi petljama na vrhu modula, a
+ *     crtež loze (Aloja vera) prelazi preko saksije; sitno, nije ispravljeno. Završni pregled:
+ *     crtež se birao sa id % 6 pa biljke nisu ličile na sebe; ispravljeno.
  */
 
 // Milimetarski papir: linije na svakih 10 jedinica u polju 150 × 190.

@@ -1,9 +1,15 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/23-zadatak7-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 (ispravka posle pregleda: izdvojeno iz ponovljenog koda dijaloga); pregleda ga AI pregledač. Završne ispravke: polje se može onemogućiti (onemoguceno, opisId). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
- * (4) Uočena ograničenja ili greške: pregled je našao da se isti kod za modalni dijalog i preuzimanje ponavlja u više fajlova; izdvojeno.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/23-zadatak7-ispravka1.md, ai-log/40-zavrsni-ispravke.md,
+ *     ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 (ispravka posle pregleda:
+ *     izdvojeno iz ponovljenog koda dijaloga); pregleda ga AI pregledač. Završne ispravke: polje se
+ *     može onemogućiti (onemoguceno, opisId). Zadatak 12: UI tekstovi prebačeni u rečnik
+ *     (useJezik/t), prikaz na srpskom i engleskom.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se isti kod za modalni dijalog i
+ *     preuzimanje ponavlja u više fajlova; izdvojeno.
  */
 
 import { useId } from 'react'

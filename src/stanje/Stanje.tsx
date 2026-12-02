@@ -1,9 +1,17 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto. Završne ispravke: odjava briše zapamćenu nameru prijave. Zadatak 12: biljke se prevode (biljkeNaJeziku) po izabranom jeziku; greška profila je ključ.
- * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md,
+ *     ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer
+ *     izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo);
+ *     pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto.
+ *     Završne ispravke: odjava briše zapamćenu nameru prijave. Zadatak 12: biljke se prevode
+ *     (biljkeNaJeziku) po izabranom jeziku; greška profila je ključ.
+ * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne
+ *     identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije
+ *     testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
  */
 
 
