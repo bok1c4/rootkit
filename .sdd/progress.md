@@ -142,3 +142,7 @@ Models: implementers and task reviewers `sonnet`; final review `fable` (Fable 5.
 - Task 11: fix round 1/5 (5 addressed, 0 open; commits fdc5f26..e643ff2)
 - Task 11: minor (deferred → Zadatak 12 dispatch): `indikatorStanje.test.ts` lacks the REFLEKSIJA line; `Agent.tsx` disclosure item (4) outdated; `opisKorpe` grammar („2 pristiglo”) — redone with i18n anyway.
 - Task 11: complete (commits 1a063f4..e643ff2, review clean after 1 fix round)
+- Task 12 controller browser check (1280): EN switch → html lang=en, page titles EN; on /, /katalog, /biljka/1, /korpa (→ sign in), /prijava, /registracija no Serbian UI words found by a regex sweep; plant page EN (Lavender (Lavandula), spec, care); EN search „snake” → 1 plant, „bees”+garden → 1 with EN chips; reversed range message EN; back to SR → lang sr-Latn, „snake” → 0. FOUND: `spec.temperatura`/`visina` strings stay Serbian in EN for 3 plants („od -15 do 35 °C”, „od -10 do 35 °C”, „30 cm (vitice do 2 m)”).
+- Task 12: review — spec ✅, quality Approved, 0 Critical/Important.
+- Task 12: minor (carried into Zadatak 13 dispatch): `spec.temperatura`/`visina` Serbian strings in EN (3 plants, controller); `TEKST_SVETLA/VODE` re-exports in PlantService unused outside tests; `mnozina.ts` lives in components but i18n imports it (move to services); `index.html` lang="sr" vs runtime sr-Latn. Deferred: queued toasts and old agent messages stay in the old language after a switch (note in ODBRANA, Zadatak 14).
+- Task 12: complete (commits 429a485..8c4b9f1, review clean)
