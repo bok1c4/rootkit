@@ -1,0 +1,22 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import './styles.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
+)
+/* REFLEKSIJA (autor, 50–100 reči): */
