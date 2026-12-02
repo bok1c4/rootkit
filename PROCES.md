@@ -1,6 +1,6 @@
 # Rootkit: kako je projekat napravljen
 
-Ovaj dokument opisuje proces izrade: ko je šta radio, kako je tekao jedan zadatak, koje su odluke donete i koliko je toga bilo. Brojke su izmerene iz repozitorijuma (`git log`, folder `ai-log/`) i iz dnevnika rada (`.sdd/progress.md`), a ne procenjene. Stanje: 2. 12. 2026, na commit-u `cabda86` grane `razvoj` (commit koji osvežava ovaj dokument nije uračunat). Obuhvaćena su oba završna pregleda; ponovni pregled ispravki posle drugog završnog pregleda (upit 57) još traje.
+Ovaj dokument opisuje proces izrade: ko je šta radio, kako je tekao jedan zadatak, koje su odluke donete i koliko je toga bilo. Brojke su izmerene iz repozitorijuma (`git log`, folder `ai-log/`) i iz dnevnika rada (`.sdd/progress.md`), a ne procenjene. Stanje: 2. 12. 2026, na commit-u `cabda86` grane `razvoj` (commit koji osvežava ovaj dokument nije uračunat). Obuhvaćena su oba završna pregleda i ponovni pregled ispravki posle drugog (upit 57).
 
 Gde se šta nalazi: celu istoriju i procesne fajlove ima samo grana `razvoj`. Grana `main` ima samo proizvod (kod, dokumentaciju, snimke, PDF, `README.md`, `AI-KORISCENJE.md` i ovaj dokument), pa putanje poput `ai-log/…` i `.sdd/…` u nastavku postoje samo na grani `razvoj`. Prijava korišćenja AI po sporazumu predmeta je u `AI-KORISCENJE.md`; ovaj dokument je dopuna koja objašnjava tok rada.
 
@@ -51,7 +51,7 @@ Tokom završnog pregleda (2. 12. 2026) autor je tražio: više demo korisnika, s
 
 ## 6. Grane
 
-`razvoj` je cela stvarna istorija: 62 commit-a do commit-a `cabda86`, svi od 2. 12. 2026 (`git log`), sa procesnim fajlovima. Po odluci R33 iz `razvoj` se na kraju izvodi `main` bez procesnih fajlova (`.sdd/`, `ai-log/`, `PLAN.md`, `DIZAJN.md`, `ODBRANA.md`, `PORTFOLIO.md`, `mockup-izgled.html`), po jedan commit po izdanju, čija poruka imenuje commit sa `razvoj`. U trenutku pisanja ovog dokumenta `main` još nije napravljen. Nijedna grana se ne objavljuje; pravljenje repozitorijuma i GitHub Pages čekaju izričito autorovo odobrenje (R37).
+`razvoj` je cela stvarna istorija: 62 commit-a do commit-a `cabda86`, svi od 2. 12. 2026 (`git log`), sa procesnim fajlovima. Po odluci R33 iz `razvoj` se na kraju izvodi `main` bez procesnih fajlova (`.sdd/`, `ai-log/`, `PLAN.md`, `DIZAJN.md`, `ODBRANA.md`, `PORTFOLIO.md`, `mockup-izgled.html`), po jedan commit po izdanju, čija poruka imenuje commit sa `razvoj`. Prvi commit grane `main` napravljen je 2. 12. 2026 iz grane `razvoj` posle čistog ponovnog pregleda (upit 57); njegova poruka imenuje izvorni commit. Nijedna grana se ne objavljuje; pravljenje repozitorijuma i GitHub Pages čekaju izričito autorovo odobrenje (R37).
 
 ## 7. Brojke
 
