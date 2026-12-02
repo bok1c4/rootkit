@@ -119,5 +119,10 @@ export default function Zaglavlje() {
   )
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Zaglavlje sadrži logo, brzu pretragu, navigaciju sa brojem stavki u korpi, prekidač jezika i dugme „sudo” sa indikatorom. AI ga je pravio kroz više zadataka; indikator je pomeren ispred dugmeta posle provere u pregledaču. Treba da razumem brzu pretragu: Enter gradi adresu preko filterUAdresu i vodi na katalog. Dugme koristi aria-expanded i aria-controls za panel agenta. Pre odbrane da proverim šta znači broj u značci (samo „rezervisane” stavke prijavljenog korisnika) i odakle dolazi Ctrl+K.
+ * Zaglavlje sadrži logo, brzu pretragu, navigaciju sa brojem stavki u korpi, prekidač jezika i
+ * dugme „sudo” sa indikatorom. AI ga je pravio kroz više zadataka; indikator je pomeren ispred
+ * dugmeta posle provere u pregledaču. Treba da razumem brzu pretragu: Enter gradi adresu preko
+ * filterUAdresu i vodi na katalog. Dugme koristi aria-expanded i aria-controls za panel agenta. Pre
+ * odbrane da proverim šta znači broj u značci (samo „rezervisane” stavke prijavljenog korisnika) i
+ * odakle dolazi Ctrl+K.
  */

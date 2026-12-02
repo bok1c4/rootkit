@@ -111,5 +111,9 @@ export default function Korpa() {
   )
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Korpa prikazuje rezervacije prijavljenog korisnika u tri grupe (rezervisano, pristiglo, otkazano) i ukupan iznos. AI ju je napravio u Zadatku 7; pregled je našao da fokus posle akcije pada na body, pa sada ide na naslov grupe, a posle brisanja poslednje stavke na h1. Treba da razumem stanje fokusGrupa i refove na naslove, koje useEffect fokusira. Naslovi imaju tabIndex -1 da bi mogli da prime fokus. Pre odbrane da proverim zašto ukupno() sabira samo „rezervisano”.
+ * Korpa prikazuje rezervacije prijavljenog korisnika u tri grupe (rezervisano, pristiglo, otkazano)
+ * i ukupan iznos. AI ju je napravio u Zadatku 7; pregled je našao da fokus posle akcije pada na
+ * body, pa sada ide na naslov grupe, a posle brisanja poslednje stavke na h1. Treba da razumem
+ * stanje fokusGrupa i refove na naslove, koje useEffect fokusira. Naslovi imaju tabIndex -1 da bi
+ * mogli da prime fokus. Pre odbrane da proverim zašto ukupno() sabira samo „rezervisano”.
  */

@@ -286,5 +286,10 @@ test('obrnut opseg cene: odgovor objašnjava da je opseg obrnut', () => {
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite dijalog agenta sudo, funkciju sledeciKorak: pretragu, tok naručivanja (biljka, količina, preuzimanje, potvrda), „nazad” i prijavu gosta. AI ih je napisao u Zadatku 8, prvo testove pa kod, a pregled je dodao slučajeve za „nazad”, pozdrav usred naručivanja i obrnut opseg. Treba da razumem stanje kao mali automat: isti ulaz u drugom koraku daje drugi ishod. Vredi objasniti test da svaki odgovor ima brzi odgovor. Pre odbrane želim da proverim da sledeciKorak nikad sam ne pravi rezervaciju.
+ * Ovi testovi štite dijalog agenta sudo, funkciju sledeciKorak: pretragu, tok naručivanja (biljka,
+ * količina, preuzimanje, potvrda), „nazad” i prijavu gosta. AI ih je napisao u Zadatku 8, prvo
+ * testove pa kod, a pregled je dodao slučajeve za „nazad”, pozdrav usred naručivanja i obrnut
+ * opseg. Treba da razumem stanje kao mali automat: isti ulaz u drugom koraku daje drugi ishod.
+ * Vredi objasniti test da svaki odgovor ima brzi odgovor. Pre odbrane želim da proverim da
+ * sledeciKorak nikad sam ne pravi rezervaciju.
  */

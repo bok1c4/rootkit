@@ -67,5 +67,9 @@ export default function Pocetna() {
   )
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Početna stranica ima uvod, dugme ka katalogu, „Pitaj sudo” i tri najbolje ocenjene biljke. AI ju je zamenio pravom početnom stranicom u Zadatku 5, bez uočenih grešaka. Treba da razumem funkciju najbolje(): kopija niza se sortira po prosečnoj oceni, pa po broju ocena, a slice(0, 3) uzima prve tri; kopija je bitna jer sort menja niz. Rezultat je u useMemo. Pre odbrane da proverim kako bih promenio broj izdvojenih biljaka ili kriterijum.
+ * Početna stranica ima uvod, dugme ka katalogu, „Pitaj sudo” i tri najbolje ocenjene biljke. AI ju
+ * je zamenio pravom početnom stranicom u Zadatku 5, bez uočenih grešaka. Treba da razumem funkciju
+ * najbolje(): kopija niza se sortira po prosečnoj oceni, pa po broju ocena, a slice(0, 3) uzima
+ * prve tri; kopija je bitna jer sort menja niz. Rezultat je u useMemo. Pre odbrane da proverim kako
+ * bih promenio broj izdvojenih biljaka ili kriterijum.
  */

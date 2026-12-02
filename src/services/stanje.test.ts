@@ -95,5 +95,10 @@ test('registracija prijavljuje novog korisnika (sa sačuvanim, očišćenim imen
   expect(reducer(s, { tip: 'registracija', korisnik: { ...ana, korisnickoIme: demo } })).toBe(s)
 })
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite reducer: čistu funkciju koja od stanja i događaja pravi novo stanje. AI ih je napisao posle pregleda u ispravci Zadatka 4, a u završnim ispravkama dodao dva uzastopna brisanja i „Poništi”. Vredi objasniti test da brisanje pa vratiObrisano vraća stavku na isto mesto, a drugi poziv ne pravi duplikat, jer se tada vraća isto stanje. Treba da razumem toBe nad referencom: nepromenjeno stanje je isti objekat. Pre odbrane želim da proverim zašto tuđa rezervacija ostaje netaknuta.
+ * Ovi testovi štite reducer: čistu funkciju koja od stanja i događaja pravi novo stanje. AI ih je
+ * napisao posle pregleda u ispravci Zadatka 4, a u završnim ispravkama dodao dva uzastopna brisanja
+ * i „Poništi”. Vredi objasniti test da brisanje pa vratiObrisano vraća stavku na isto mesto, a
+ * drugi poziv ne pravi duplikat, jer se tada vraća isto stanje. Treba da razumem toBe nad
+ * referencom: nepromenjeno stanje je isti objekat. Pre odbrane želim da proverim zašto tuđa
+ * rezervacija ostaje netaknuta.
  */

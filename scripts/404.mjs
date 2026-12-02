@@ -18,5 +18,10 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 copyFileSync(join(dist, 'index.html'), join(dist, '404.html'))
 console.log('dist/404.html napravljen (GitHub Pages SPA rezerva)')
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ova skripta posle gradnje kopira dist/index.html u dist/404.html. Tako GitHub Pages, za dubinski link poput /rootkit/biljka/3, isporuči aplikaciju umesto prazne greške 404, a React Router onda sam prikaže stranicu. AI ju je napisao u ispravkama posle drugog završnog pregleda (R39). Treba da razumem zašto je to potrebno: aplikacija ima samo jednu pravu HTML stranicu, a rute postoje samo u pregledaču. Pre odbrane želim da proverim kako je skripta vezana za npm run build i da li radi pod pravom adresom.
+ * Ova skripta posle gradnje kopira dist/index.html u dist/404.html. Tako GitHub Pages, za dubinski
+ * link poput /rootkit/biljka/3, isporuči aplikaciju umesto prazne greške 404, a React Router onda
+ * sam prikaže stranicu. AI ju je napisao u ispravkama posle drugog završnog pregleda (R39). Treba
+ * da razumem zašto je to potrebno: aplikacija ima samo jednu pravu HTML stranicu, a rute postoje
+ * samo u pregledaču. Pre odbrane želim da proverim kako je skripta vezana za npm run build i da li
+ * radi pod pravom adresom.
  */

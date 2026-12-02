@@ -21,5 +21,9 @@ export function normalizuj(s: string): string {
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ova jedna funkcija, normalizuj, pretvara tekst u mala slova bez dijakritika i viška razmaka, pa pretraga nalazi „sansevierija” i „Šansevierija” isto. AI ju je napisao u Zadatku 2, a u pregledu je regularni izraz sa doslovnim kombinujućim znacima zamenjen escape sekvencama. Treba da razumem zašto se „đ” menja posebno: normalize('NFD') ga ne razlaže. Pre odbrane treba da probam „č”, „ć” i „đ” u pretrazi.
+ * Ova jedna funkcija, normalizuj, pretvara tekst u mala slova bez dijakritika i viška razmaka, pa
+ * pretraga nalazi „sansevierija” i „Šansevierija” isto. AI ju je napisao u Zadatku 2, a u pregledu
+ * je regularni izraz sa doslovnim kombinujućim znacima zamenjen escape sekvencama. Treba da razumem
+ * zašto se „đ” menja posebno: normalize('NFD') ga ne razlaže. Pre odbrane treba da probam „č”, „ć”
+ * i „đ” u pretrazi.
  */

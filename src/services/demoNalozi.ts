@@ -42,5 +42,9 @@ export function opisKorpe(rezervacije: Rezervacija[], korisnickoIme: string, jez
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovde su funkcije koje dopunjuju stare sačuvane podatke demo nalozima koji nedostaju i prave opis korpe naloga. AI ga je napisao u Zadatku 11 iz zahteva kontrolora, a u Zadatku 12 opisKorpe prima jezik, dok padeže i množinu rešava rečnik. Treba da razumem dopuniDemoNalozima: dodaju se samo nalozi koji ne postoje, da se namerno obrisana rezervacija ne vrati. Obe funkcije su čiste i vraćaju nove nizove. Pre odbrane treba da znam gde se zove iz skladiste.ts.
+ * Ovde su funkcije koje dopunjuju stare sačuvane podatke demo nalozima koji nedostaju i prave opis
+ * korpe naloga. AI ga je napisao u Zadatku 11 iz zahteva kontrolora, a u Zadatku 12 opisKorpe prima
+ * jezik, dok padeže i množinu rešava rečnik. Treba da razumem dopuniDemoNalozima: dodaju se samo
+ * nalozi koji ne postoje, da se namerno obrisana rezervacija ne vrati. Obe funkcije su čiste i
+ * vraćaju nove nizove. Pre odbrane treba da znam gde se zove iz skladiste.ts.
  */

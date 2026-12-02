@@ -106,5 +106,9 @@ export function reducer(s: Podaci, d: Dogadjaj): Podaci {
   }
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovde je reducer aplikacije: čista funkcija koja prima stanje i događaj i vraća novo stanje. AI ga je izdvojio iz Stanje.tsx posle pregleda, da bi mogao da se testira, a „Poništi” vraća baš svoju obrisanu stavku jer događaj nosi rezervaciju i mesto. Treba da razumem switch po tip i jeMoja: korisnik menja samo svoje rezervacije, a nevažeći događaj vraća isto stanje s. Id i datum stižu u događaju da reducer ostane čist.
+ * Ovde je reducer aplikacije: čista funkcija koja prima stanje i događaj i vraća novo stanje. AI ga
+ * je izdvojio iz Stanje.tsx posle pregleda, da bi mogao da se testira, a „Poništi” vraća baš svoju
+ * obrisanu stavku jer događaj nosi rezervaciju i mesto. Treba da razumem switch po tip i jeMoja:
+ * korisnik menja samo svoje rezervacije, a nevažeći događaj vraća isto stanje s. Id i datum stižu u
+ * događaju da reducer ostane čist.
  */

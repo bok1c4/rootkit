@@ -51,5 +51,10 @@ test('skrati: kratak tekst ostaje, dugačak se seče na kraju reči i dobija tri
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u Zadatku 5, u Zadatku 7 dodao skrati, a u Zadatku 12 englesku verziju. Vredi objasniti test da se neispravan zapis datuma vraća nepromenjen, a ne baca grešku, i test da skrati seče na kraju reči i dodaje tri tačke. Treba da razumem da srpski ima tačku za hiljade i mesec bez vodeće nule, a engleski zarez i mesec rečima. Pre odbrane želim da proverim kako se ponaša cena sa tačno 1000 dinara.
+ * Ovi testovi štite funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u
+ * Zadatku 5, u Zadatku 7 dodao skrati, a u Zadatku 12 englesku verziju. Vredi objasniti test da se
+ * neispravan zapis datuma vraća nepromenjen, a ne baca grešku, i test da skrati seče na kraju reči
+ * i dodaje tri tačke. Treba da razumem da srpski ima tačku za hiljade i mesec bez vodeće nule, a
+ * engleski zarez i mesec rečima. Pre odbrane želim da proverim kako se ponaša cena sa tačno 1000
+ * dinara.
  */

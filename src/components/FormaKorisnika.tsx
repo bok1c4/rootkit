@@ -163,5 +163,10 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Zajednički obrazac za registraciju i izmenu profila. AI ga je napisao u Zadatku 6; kasnije su tekstovi prebačeni u rečnik. Treba da razumem da validirajKorisnika() vraća ključeve grešaka, a da se poruka prikazuje tek za polja koja su napuštena (onBlur) ili posle slanja, i da fokus ide na prvo neispravno polje po nizu REDOSLED. Korisničko ime je samo za čitanje u profilu (R19). Pre odbrane proveriti da li mogu da objasnim razliku između lokalnih grešaka i grešaka koje vrati služba.
+ * Zajednički obrazac za registraciju i izmenu profila. AI ga je napisao u Zadatku 6; kasnije su
+ * tekstovi prebačeni u rečnik. Treba da razumem da validirajKorisnika() vraća ključeve grešaka, a
+ * da se poruka prikazuje tek za polja koja su napuštena (onBlur) ili posle slanja, i da fokus ide
+ * na prvo neispravno polje po nizu REDOSLED. Korisničko ime je samo za čitanje u profilu (R19). Pre
+ * odbrane proveriti da li mogu da objasnim razliku između lokalnih grešaka i grešaka koje vrati
+ * služba.
  */

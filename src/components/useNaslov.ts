@@ -17,5 +17,9 @@ export function useNaslov(naslov: string): void {
   }, [naslov])
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Hook postavlja naslov kartice pregledača u obliku „Katalog — Rootkit” i koristi ga svaka stranica. AI ga je dodao u ispravci Zadatka 10 posle pregleda, bez uočenih ograničenja. Treba da razumem da je postavljanje document.title sporedni efekat, pa ide u useEffect, a niz zavisnosti [naslov] ga pokreće samo kad se naslov promeni. Naslov je bitan za korisnike čitača ekrana. Pre odbrane da proverim kako se naslov menja pri promeni jezika, jer se tekst uzima iz rečnika.
+ * Hook postavlja naslov kartice pregledača u obliku „Katalog — Rootkit” i koristi ga svaka
+ * stranica. AI ga je dodao u ispravci Zadatka 10 posle pregleda, bez uočenih ograničenja. Treba da
+ * razumem da je postavljanje document.title sporedni efekat, pa ide u useEffect, a niz zavisnosti
+ * [naslov] ga pokreće samo kad se naslov promeni. Naslov je bitan za korisnike čitača ekrana. Pre
+ * odbrane da proverim kako se naslov menja pri promeni jezika, jer se tekst uzima iz rečnika.
  */

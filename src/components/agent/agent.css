@@ -190,5 +190,9 @@
   color: var(--acc);
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovaj CSS daje panelu agenta izgled terminala (pravac A iz mockupa) sa sopstvenim promenljivim bojama koje važe samo unutar panela. AI je napisao stilove u Zadatku 9, a u pregledu je našao da panel ispod 1200 px prekriva sadržaj, pa je širina ispravljena. Treba da razumem kako promenljive deklarisane na .agent-panel (pozadina, tekst, akcenat) zamenjuju one iz glavne teme samo za decu panela. Pre odbrane treba da proverim na 900 px da nema preklapanja ni horizontalnog skrola.
+ * Ovaj CSS daje panelu agenta izgled terminala (pravac A iz mockupa) sa sopstvenim promenljivim
+ * bojama koje važe samo unutar panela. AI je napisao stilove u Zadatku 9, a u pregledu je našao da
+ * panel ispod 1200 px prekriva sadržaj, pa je širina ispravljena. Treba da razumem kako promenljive
+ * deklarisane na .agent-panel (pozadina, tekst, akcenat) zamenjuju one iz glavne teme samo za decu
+ * panela. Pre odbrane treba da proverim na 900 px da nema preklapanja ni horizontalnog skrola.
  */

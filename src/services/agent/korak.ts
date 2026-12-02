@@ -447,5 +447,9 @@ export function sledeciKorak(
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovo je dijaloški korak agenta: sledeciKorak prima stanje, nameru i biljke i vraća novo stanje i odgovore, a nikad sam ne pravi rezervaciju. AI ga je napisao u Zadatku 8; ispravljeni su ime korisnika, prikaz „Tražim: …” i „nazad” koji uklanja samo poslednji kriterijum. Treba da razumem mašinu stanja od pocetak do nar_potvrda. Poznato je da opšte reči „back” i „name” mogu da se poklope sa običnim rečima, što treba proveriti pre odbrane.
+ * Ovo je dijaloški korak agenta: sledeciKorak prima stanje, nameru i biljke i vraća novo stanje i
+ * odgovore, a nikad sam ne pravi rezervaciju. AI ga je napisao u Zadatku 8; ispravljeni su ime
+ * korisnika, prikaz „Tražim: …” i „nazad” koji uklanja samo poslednji kriterijum. Treba da razumem
+ * mašinu stanja od pocetak do nar_potvrda. Poznato je da opšte reči „back” i „name” mogu da se
+ * poklope sa običnim rečima, što treba proveriti pre odbrane.
  */

@@ -35,5 +35,9 @@ export function useModalniDijalog(naOdustani: () => void) {
   return { ref, naCancel }
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovaj hook je zajednički za sve dijaloge: pri montiranju poziva showModal(), pri skidanju zatvara dijalog i vraća fokus na element koji ga je otvorio. Pregled je našao da se isti kod ponavlja u više fajlova, pa ga je AI izdvojio. Treba da razumem funkciju čišćenja u useEffect-u i zašto se document.activeElement pamti pre otvaranja. Događaj cancel (Escape) dobija preventDefault, pa roditelj odlučuje šta se dešava. Pre odbrane da proverim zašto je niz zavisnosti prazan.
+ * Ovaj hook je zajednički za sve dijaloge: pri montiranju poziva showModal(), pri skidanju zatvara
+ * dijalog i vraća fokus na element koji ga je otvorio. Pregled je našao da se isti kod ponavlja u
+ * više fajlova, pa ga je AI izdvojio. Treba da razumem funkciju čišćenja u useEffect-u i zašto se
+ * document.activeElement pamti pre otvaranja. Događaj cancel (Escape) dobija preventDefault, pa
+ * roditelj odlučuje šta se dešava. Pre odbrane da proverim zašto je niz zavisnosti prazan.
  */

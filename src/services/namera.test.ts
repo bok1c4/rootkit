@@ -100,5 +100,10 @@ test('obrisi uklanja zapamćenu nameru (odjava, odustajanje od prijave) i ne bac
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite pamćenje namere gosta u sessionStorage: šta je hteo da uradi pre prijave i da se posle prijave izvrši tačno jednom. AI ih je napisao u Zadatku 6, a posle pregleda dodao razlog, procitaj i količinu van opsega, pa obrisi. Vredi objasniti kako mali sessionStorage u memoriji zamenjuje pravi preko vi.stubGlobal, jer testovi rade u node okruženju. Treba da razumem test da pokvaren sadržaj daje null. Pre odbrane želim da proverim zašto uzmi briše zapis posle čitanja.
+ * Ovi testovi štite pamćenje namere gosta u sessionStorage: šta je hteo da uradi pre prijave i da
+ * se posle prijave izvrši tačno jednom. AI ih je napisao u Zadatku 6, a posle pregleda dodao
+ * razlog, procitaj i količinu van opsega, pa obrisi. Vredi objasniti kako mali sessionStorage u
+ * memoriji zamenjuje pravi preko vi.stubGlobal, jer testovi rade u node okruženju. Treba da razumem
+ * test da pokvaren sadržaj daje null. Pre odbrane želim da proverim zašto uzmi briše zapis posle
+ * čitanja.
  */

@@ -43,5 +43,9 @@ export default function Podnozje() {
   )
 }
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Podnožje prikazuje napomenu o prototipu i dugme „Vrati demo podatke”. AI ga je napisao u Zadatku 1, a u Zadatku 4 dodata je potvrda pred brisanje. Treba da razumem da komponenta čuva samo stanje pita, i da se Potvrda montira tek kad je pitanje postavljeno, pa se dijalog otvara pri montiranju. Potvrda poziva vratiDemo() koje briše podatke iz localStorage-a. Pre odbrane da proverim šta se tačno gubi pri vraćanju (korisnici, korpa, recenzije) i kako to utiče na agenta.
+ * Podnožje prikazuje napomenu o prototipu i dugme „Vrati demo podatke”. AI ga je napisao u Zadatku
+ * 1, a u Zadatku 4 dodata je potvrda pred brisanje. Treba da razumem da komponenta čuva samo stanje
+ * pita, i da se Potvrda montira tek kad je pitanje postavljeno, pa se dijalog otvara pri
+ * montiranju. Potvrda poziva vratiDemo() koje briše podatke iz localStorage-a. Pre odbrane da
+ * proverim šta se tačno gubi pri vraćanju (korisnici, korpa, recenzije) i kako to utiče na agenta.
  */

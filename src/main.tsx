@@ -30,5 +30,10 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovo je ulazna tačka React aplikacije: renderuje App u div#root unutar StrictMode-a i omotava ga provajderima. AI ga je napisao u prvom zadatku, u Zadatku 12 dodao JezikProvider iznad StanjeProvider-a, a posle drugog pregleda BrowserRouter dobija basename iz import.meta.env.BASE_URL. Treba da razumem redosled omotača: unutrašnji provajder može da koristi kontekst spoljašnjeg, pa Stanje može da čita jezik. Pre odbrane želim da proverim zašto je basename potreban pod /rootkit/ i kako se razlikuje u razvoju.
+ * Ovo je ulazna tačka React aplikacije: renderuje App u div#root unutar StrictMode-a i omotava ga
+ * provajderima. AI ga je napisao u prvom zadatku, u Zadatku 12 dodao JezikProvider iznad
+ * StanjeProvider-a, a posle drugog pregleda BrowserRouter dobija basename iz
+ * import.meta.env.BASE_URL. Treba da razumem redosled omotača: unutrašnji provajder može da koristi
+ * kontekst spoljašnjeg, pa Stanje može da čita jezik. Pre odbrane želim da proverim zašto je
+ * basename potreban pod /rootkit/ i kako se razlikuje u razvoju.
  */

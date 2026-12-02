@@ -118,5 +118,10 @@ test('filtrirajBiljke: naziv se traži na srpskom i engleskom, ostali kriterijum
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite poslovna pravila nad biljkama: filtriraj sa jednim uslovom po kriterijumu, prosečnu ocenu, rang cene i tekstove nivoa na oba jezika. AI ih je napisao u Zadatku 2, a posle pregleda pooštrio slab test tekstova i kataloga, pa dodao raspodelu ocena i tip „sezonska”. Vredi objasniti test da se kriterijumi sabiraju: biljka mora da prođe sve aktivne uslove. Treba da razumem toBe za brojeve i toEqual za nizove. Pre odbrane želim da proverim granice ranga cene, 1000 i 2500.
+ * Ovi testovi štite poslovna pravila nad biljkama: filtriraj sa jednim uslovom po kriterijumu,
+ * prosečnu ocenu, rang cene i tekstove nivoa na oba jezika. AI ih je napisao u Zadatku 2, a posle
+ * pregleda pooštrio slab test tekstova i kataloga, pa dodao raspodelu ocena i tip „sezonska”. Vredi
+ * objasniti test da se kriterijumi sabiraju: biljka mora da prođe sve aktivne uslove. Treba da
+ * razumem toBe za brojeve i toEqual za nizove. Pre odbrane želim da proverim granice ranga cene,
+ * 1000 i 2500.
  */

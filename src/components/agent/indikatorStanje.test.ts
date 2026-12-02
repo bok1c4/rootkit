@@ -34,5 +34,10 @@ test('tekst stanja: engleski', () => {
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovaj test štiti čiste funkcije koje biraju stanje indikatora uz dugme sudo i njegov tekst. AI ga je napisao u Zadatku 11, a u Zadatku 12 dodao engleski. Prvi test pokazuje redosled prednosti: razmišljanje pobeđuje novu poruku, a nova poruka pobeđuje spreman; to je slučaj vredan objašnjenja jer su dva uslova istovremeno tačna. Treba da razumem toBe, koji poredi tačnu vrednost. Pre odbrane želim da proverim da li tekst za engleski pokriva sva tri stanja, a ne samo dva od njih.
+ * Ovaj test štiti čiste funkcije koje biraju stanje indikatora uz dugme sudo i njegov tekst. AI ga
+ * je napisao u Zadatku 11, a u Zadatku 12 dodao engleski. Prvi test pokazuje redosled prednosti:
+ * razmišljanje pobeđuje novu poruku, a nova poruka pobeđuje spreman; to je slučaj vredan
+ * objašnjenja jer su dva uslova istovremeno tačna. Treba da razumem toBe, koji poredi tačnu
+ * vrednost. Pre odbrane želim da proverim da li tekst za engleski pokriva sva tri stanja, a ne samo
+ * dva od njih.
  */

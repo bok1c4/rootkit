@@ -87,5 +87,9 @@ export default function Profil() {
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Profil prikazuje podatke prijavljenog korisnika i omogućava izmenu preko FormaKorisnika, uz odjavu. AI ga je napisao u Zadatku 6, bez uočenih ograničenja. Treba da razumem redosled u odjaviSe(): prvo navigate('/'), pa odjava(), da Zasticeno ne bi vratio na prijavu. Korisničko ime je samo za čitanje (R19), jer njime se vezuju rezervacije. Lozinka se prikazuje kao tačkice. Pre odbrane da proverim da li bih znao da dodam novo polje profila kroz model, validaciju i prikaz.
+ * Profil prikazuje podatke prijavljenog korisnika i omogućava izmenu preko FormaKorisnika, uz
+ * odjavu. AI ga je napisao u Zadatku 6, bez uočenih ograničenja. Treba da razumem redosled u
+ * odjaviSe(): prvo navigate('/'), pa odjava(), da Zasticeno ne bi vratio na prijavu. Korisničko ime
+ * je samo za čitanje (R19), jer njime se vezuju rezervacije. Lozinka se prikazuje kao tačkice. Pre
+ * odbrane da proverim da li bih znao da dodam novo polje profila kroz model, validaciju i prikaz.
  */

@@ -138,5 +138,9 @@ export const DEMO_REZERVACIJE: Rezervacija[] = [
 ]
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovaj fajl sadrži demo korisnike i njihove rezervacije, među kojima je i nalog demo / demo123. AI ga je napisao u Zadatku 3, u Zadatku 11 dodao tri korisnika, a u drugom završnom pregledu rezervaciji marko-2 je uklonjena recenzija da bi se mogla oceniti na odbrani. Treba da razumem koji status rezervacije dozvoljava koju radnju (izmena, brisanje, ocenjivanje). Pre odbrane treba da prođem svaki demo nalog i proverim da prikazi korpe odgovaraju ovim podacima.
+ * Ovaj fajl sadrži demo korisnike i njihove rezervacije, među kojima je i nalog demo / demo123. AI
+ * ga je napisao u Zadatku 3, u Zadatku 11 dodao tri korisnika, a u drugom završnom pregledu
+ * rezervaciji marko-2 je uklonjena recenzija da bi se mogla oceniti na odbrani. Treba da razumem
+ * koji status rezervacije dozvoljava koju radnju (izmena, brisanje, ocenjivanje). Pre odbrane treba
+ * da prođem svaki demo nalog i proverim da prikazi korpe odgovaraju ovim podacima.
  */

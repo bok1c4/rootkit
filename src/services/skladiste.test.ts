@@ -297,5 +297,10 @@ test('jezik: bez localStorage-a ne baca grešku', () => {
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovi testovi štite čuvanje u localStorage: učitavanje, pogrešan oblik zapisa, vraćanje demo podataka i podešavanja Ollame. AI ih je napisao u Zadatku 3, a posle pregleda dodao pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Vredi objasniti test da pokvaren ključ ne briše ostale, jer korisnik ne sme da izgubi rezervacije zbog jednog loše upisanog zapisa. Treba da razumem lažni localStorage preko vi.stubGlobal. Pre odbrane želim da proverim šta se desi kad localStorage uopšte nije dostupan.
+ * Ovi testovi štite čuvanje u localStorage: učitavanje, pogrešan oblik zapisa, vraćanje demo
+ * podataka i podešavanja Ollame. AI ih je napisao u Zadatku 3, a posle pregleda dodao pogrešan
+ * oblik elemenata i nepostojećeg aktivnog korisnika. Vredi objasniti test da pokvaren ključ ne
+ * briše ostale, jer korisnik ne sme da izgubi rezervacije zbog jednog loše upisanog zapisa. Treba
+ * da razumem lažni localStorage preko vi.stubGlobal. Pre odbrane želim da proverim šta se desi kad
+ * localStorage uopšte nije dostupan.
  */

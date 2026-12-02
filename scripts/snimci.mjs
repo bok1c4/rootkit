@@ -489,5 +489,10 @@ pokreni().catch((e) => {
   process.exit(1)
 })
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ova skripta pravi snimke ekrana za dokumentaciju: gradi aplikaciju, pokreće vite preview i Chrome bez prozora, pa ga vodi preko DevTools protokola, bez dodatnih paketa. AI ju je napisao u Zadatku 10, a posle proširio na engleski jezik i proveru čiste konzole. Treba da razumem kako se naredbe šalju kroz WebSocket i kako se tekstovi dugmadi traže u istim rečnicima kao u aplikaciji. Ograničenje iz bloka: skripta zavisi od ključeva rečnika i od instaliranog Chrome-a. Pre odbrane treba da znam da je ne moram ponovo pokretati.
+ * Ova skripta pravi snimke ekrana za dokumentaciju: gradi aplikaciju, pokreće vite preview i Chrome
+ * bez prozora, pa ga vodi preko DevTools protokola, bez dodatnih paketa. AI ju je napisao u Zadatku
+ * 10, a posle proširio na engleski jezik i proveru čiste konzole. Treba da razumem kako se naredbe
+ * šalju kroz WebSocket i kako se tekstovi dugmadi traže u istim rečnicima kao u aplikaciji.
+ * Ograničenje iz bloka: skripta zavisi od ključeva rečnika i od instaliranog Chrome-a. Pre odbrane
+ * treba da znam da je ne moram ponovo pokretati.
  */

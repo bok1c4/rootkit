@@ -56,5 +56,9 @@ async function handleUserInput(poruka: string, okolina: Okolina): Promise<Ishod>
 export const ChatService = { handleUserInput }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-ChatService.handleUserInput je ulaz agenta: poruka prolazi kroz prepoznavanje namere, a zatim kroz sledeći korak razgovora. AI je ispravio da ime korisnika stigne do agenta i da Ollama ne sme da potvrdi rezervaciju, zada količinu ili preuzimanje. Treba da razumem redosled: prvo pravila, a Ollama samo kad pravila vrate nlu_fallback, uz try/catch koji pravi upozorenje umesto rušenja. Pre odbrane treba da objasnim zašto model nikad ne sme da potvrdi.
+ * ChatService.handleUserInput je ulaz agenta: poruka prolazi kroz prepoznavanje namere, a zatim
+ * kroz sledeći korak razgovora. AI je ispravio da ime korisnika stigne do agenta i da Ollama ne sme
+ * da potvrdi rezervaciju, zada količinu ili preuzimanje. Treba da razumem redosled: prvo pravila, a
+ * Ollama samo kad pravila vrate nlu_fallback, uz try/catch koji pravi upozorenje umesto rušenja.
+ * Pre odbrane treba da objasnim zašto model nikad ne sme da potvrdi.
  */

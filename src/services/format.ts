@@ -37,5 +37,9 @@ export function skrati(tekst: string, najvise: number): string {
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovde su tri male čiste funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u Zadatku 5, a skrati je dodato u Zadatku 7, dok u Zadatku 12 prvi par prima jezik. Treba da razumem regularni izraz u formatCene, koji ubacuje razdvajač hiljada ručno, da ne zavisi od jezičkih podataka pregledača. formatDatuma vraća ulaz nepromenjen ako nije oblika YYYY-MM-DD. Pre odbrane treba da proverim kako skrati radi kad nema nijednog razmaka.
+ * Ovde su tri male čiste funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u
+ * Zadatku 5, a skrati je dodato u Zadatku 7, dok u Zadatku 12 prvi par prima jezik. Treba da
+ * razumem regularni izraz u formatCene, koji ubacuje razdvajač hiljada ručno, da ne zavisi od
+ * jezičkih podataka pregledača. formatDatuma vraća ulaz nepromenjen ako nije oblika YYYY-MM-DD. Pre
+ * odbrane treba da proverim kako skrati radi kad nema nijednog razmaka.
  */

@@ -233,5 +233,9 @@ export const BILJKE: Biljka[] = [
 ]
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Ovo je katalog od 12 biljaka, svaka predstavljena kao hardverska komponenta, sa specifikacijom i recenzijama. AI ih je generisao, a opisi i recenzije su izmišljeni za prototip. U Zadatku 3 ispravljena je nega Havortije i Tulipana i recenzija Mamilarije, a kasnije ocene i tekstovi nekoliko recenzija. Treba da razumem tip Biljka i kako nivoi svetla i vode (1 do 5) hrane filtere i merače. Moram da proverim da su svi podaci dosledni i da se mogu opravdati kao izmišljeni.
+ * Ovo je katalog od 12 biljaka, svaka predstavljena kao hardverska komponenta, sa specifikacijom i
+ * recenzijama. AI ih je generisao, a opisi i recenzije su izmišljeni za prototip. U Zadatku 3
+ * ispravljena je nega Havortije i Tulipana i recenzija Mamilarije, a kasnije ocene i tekstovi
+ * nekoliko recenzija. Treba da razumem tip Biljka i kako nivoi svetla i vode (1 do 5) hrane filtere
+ * i merače. Moram da proverim da su svi podaci dosledni i da se mogu opravdati kao izmišljeni.
  */

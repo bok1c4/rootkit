@@ -56,5 +56,10 @@ export function useNastavak(podrazumevano: string) {
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
-Hook koriste Prijava i Registracija: čim postoji prijavljen korisnik, izvršava zapamćenu rezervaciju gosta i vraća ga na stranicu sa koje je krenuo. AI ga je napisao u Zadatku 6; pregled je našao da se rezervacija gubi kad nema router state-a, pa se namera sada čuva u sessionStorage. Treba da razumem zašto se izvršava u efektu i zašto ref obradjeno štiti od dvostrukog izvršavanja u StrictMode-u. Pre odbrane proveriti neispravljeno: stara namera bi se izvršila i pri mnogo kasnijoj prijavi.
+ * Hook koriste Prijava i Registracija: čim postoji prijavljen korisnik, izvršava zapamćenu
+ * rezervaciju gosta i vraća ga na stranicu sa koje je krenuo. AI ga je napisao u Zadatku 6; pregled
+ * je našao da se rezervacija gubi kad nema router state-a, pa se namera sada čuva u sessionStorage.
+ * Treba da razumem zašto se izvršava u efektu i zašto ref obradjeno štiti od dvostrukog izvršavanja
+ * u StrictMode-u. Pre odbrane proveriti neispravljeno: stara namera bi se izvršila i pri mnogo
+ * kasnijoj prijavi.
  */
