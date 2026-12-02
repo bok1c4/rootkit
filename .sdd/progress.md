@@ -117,3 +117,6 @@ Models: implementers and task reviewers `sonnet`; final review `fable` (Fable 5.
 - Task 10 controller check: Dokumentacija.pdf 21 pages (title + 20), pypdf image count per page [0,1×20], page text in Serbian with diacritics (pdftotext -enc UTF-8); looked at screenshots 03 and 19 — correct states; the catalog date „Do” input overflows its fieldset at 1280 (visible in screenshots 02/03/19) → final fix wave + regenerate screenshots/PDF.
 - Task 10: review — Needs fixes: 2 Important (date input overflow left unfixed and baked into screenshots/PDF; AI-KORISCENJE states a final review that has not happened yet), Minors.
 - Ruling R29: app-code fixes found by the Zadatak 10 walk-through (date input overflow, profile buttons, per-page document.title) are in scope for the Zadatak 10 fix round, followed by regenerating screenshots and PDF — the brief says a failing item „se ispravlja” — cost if wrong: none.
+- Task 10: fix round 1/5 (3 addressed, 0 open; commits 63e785e..22705d3)
+- Task 10: minor (deferred → final review list): date placeholder slightly clipped („dd/mm/yyy”) in the narrow filter column; `useNaslov` not restored on unmount (harmless).
+- Task 10: complete (commits aee5430..22705d3, review clean after 1 fix round)
