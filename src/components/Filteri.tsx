@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: koristi broj iz services/filterUrl.ts umesto svoje kopije.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useId, useState, type FormEvent } from 'react'
 import type { Filter } from '../models/modeli.ts'
+import { broj } from '../services/filterUrl.ts'
 
 interface Props {
   filter: Filter // ono što je trenutno u adresi
@@ -45,13 +46,6 @@ function izFiltera(f: Filter): Nacrt {
   }
 }
 
-// Prazno polje ili „nije broj” znači „nije zadato”.
-function brojIliNista(tekst: string): number | undefined {
-  if (tekst.trim() === '') return undefined
-  const n = Number(tekst)
-  return Number.isFinite(n) ? n : undefined
-}
-
 function uFilter(n: Nacrt): Filter {
   const f: Filter = {}
   if (n.naziv.trim()) f.naziv = n.naziv.trim()
@@ -60,11 +54,11 @@ function uFilter(n: Nacrt): Filter {
   if (n.ciljnaGrupa) f.ciljnaGrupa = n.ciljnaGrupa
   if (n.datumOd) f.datumOd = n.datumOd
   if (n.datumDo) f.datumDo = n.datumDo
-  const cenaOd = brojIliNista(n.cenaOd)
+  const cenaOd = broj(n.cenaOd)
   if (cenaOd !== undefined) f.cenaOd = cenaOd
-  const cenaDo = brojIliNista(n.cenaDo)
+  const cenaDo = broj(n.cenaDo)
   if (cenaDo !== undefined) f.cenaDo = cenaDo
-  const minOcena = brojIliNista(n.minOcena)
+  const minOcena = broj(n.minOcena)
   if (minOcena !== undefined) f.minOcena = minOcena
   if (n.tekstRecenzije.trim()) f.tekstRecenzije = n.tekstRecenzije.trim()
   return f

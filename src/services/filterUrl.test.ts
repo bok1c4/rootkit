@@ -1,14 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: testovi za negativne cene, necelu ocenu, duplikate tipova, broj i obrnute opsege.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { describe, expect, it } from 'vitest'
 import type { Filter } from '../models/modeli.ts'
-import { aktivniFilteri, filterIzAdrese, filterUAdresu } from './filterUrl.ts'
+import { aktivniFilteri, broj, filterIzAdrese, filterUAdresu, obrnutiOpsezi } from './filterUrl.ts'
 
 describe('filterUrl', () => {
   it('filter prolazi kroz adresu i vraća se isti', () => {
@@ -54,6 +54,55 @@ describe('filterUrl', () => {
   it('datumi koji nisu YYYY-MM-DD otpadaju', () => {
     expect(filterIzAdrese('datumOd=2026-1-5&datumDo=jucer')).toEqual({})
     expect(filterIzAdrese('datumOd=2026-01-05&datumDo=2026-02-30x')).toEqual({ datumOd: '2026-01-05' })
+  })
+
+  it('negativne cene otpadaju, nula ostaje', () => {
+    expect(filterIzAdrese('cenaOd=-5&cenaDo=-1')).toEqual({})
+    expect(filterIzAdrese('cenaOd=0&cenaDo=100')).toEqual({ cenaOd: 0, cenaDo: 100 })
+  })
+
+  it('necela ocena otpada', () => {
+    expect(filterIzAdrese('minOcena=3.5')).toEqual({})
+    expect(filterIzAdrese('minOcena=4')).toEqual({ minOcena: 4 })
+  })
+
+  it('ponovljen tip se uzima jednom', () => {
+    expect(filterIzAdrese('tip=sobna&tip=sobna&tip=tropsko')).toEqual({ tipovi: ['sobna', 'tropsko'] })
+  })
+})
+
+describe('broj', () => {
+  it('prazan tekst i „abc” nisu brojevi', () => {
+    expect(broj(null)).toBeUndefined()
+    expect(broj('  ')).toBeUndefined()
+    expect(broj('abc')).toBeUndefined()
+    expect(broj('12')).toBe(12)
+  })
+})
+
+describe('obrnutiOpsezi', () => {
+  it('cena od veća od do daje poruku', () => {
+    const p = obrnutiOpsezi({ cenaOd: 2000, cenaDo: 500 })
+    expect(p).toHaveLength(1)
+    expect(p[0]).toContain('Opseg cene je obrnut')
+    expect(p[0]).toContain('2.000 RSD')
+  })
+
+  it('datum od posle do daje poruku', () => {
+    const p = obrnutiOpsezi({ datumOd: '2026-05-01', datumDo: '2026-01-01' })
+    expect(p).toHaveLength(1)
+    expect(p[0]).toContain('Opseg datuma je obrnut')
+    expect(p[0]).toContain('1. 5. 2026.')
+  })
+
+  it('oba obrnuta daju dve poruke', () => {
+    expect(obrnutiOpsezi({ cenaOd: 2, cenaDo: 1, datumOd: '2026-05-01', datumDo: '2026-01-01' })).toHaveLength(2)
+  })
+
+  it('jednake granice, jedna granica i prazan filter nisu obrnuti', () => {
+    expect(obrnutiOpsezi({ cenaOd: 500, cenaDo: 500, datumOd: '2026-01-01', datumDo: '2026-01-01' })).toEqual([])
+    expect(obrnutiOpsezi({ cenaOd: 500 })).toEqual([])
+    expect(obrnutiOpsezi({})).toEqual([])
   })
 })
 

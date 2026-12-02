@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: izvezen broj, dodat obrnutiOpsezi iz Katalog.tsx, odbačene negativne cene, necela ocena i duplikati tipova.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -29,7 +29,7 @@ export function filterUAdresu(f: Filter): string {
 }
 
 // Broj iz teksta; prazan tekst i „abc” nisu brojevi.
-function broj(tekst: string | null): number | undefined {
+export function broj(tekst: string | null): number | undefined {
   if (tekst === null || tekst.trim() === '') return undefined
   const n = Number(tekst)
   return Number.isFinite(n) ? n : undefined
@@ -49,7 +49,7 @@ export function filterIzAdrese(upit: string): Filter {
   if (naziv) f.naziv = naziv
   const opis = p.get('opis')
   if (opis) f.opis = opis
-  const tipovi = p.getAll('tip').filter((t) => t !== '')
+  const tipovi = [...new Set(p.getAll('tip').filter((t) => t !== ''))]
   if (tipovi.length > 0) f.tipovi = tipovi
   const grupa = p.get('grupa')
   if (grupa) f.ciljnaGrupa = grupa
@@ -60,15 +60,31 @@ export function filterIzAdrese(upit: string): Filter {
   if (datumDo) f.datumDo = datumDo
 
   const cenaOd = broj(p.get('cenaOd'))
-  if (cenaOd !== undefined) f.cenaOd = cenaOd
+  if (cenaOd !== undefined && cenaOd >= 0) f.cenaOd = cenaOd
   const cenaDo = broj(p.get('cenaDo'))
-  if (cenaDo !== undefined) f.cenaDo = cenaDo
+  if (cenaDo !== undefined && cenaDo >= 0) f.cenaDo = cenaDo
   const minOcena = broj(p.get('minOcena'))
-  if (minOcena !== undefined && minOcena >= 1 && minOcena <= 5) f.minOcena = minOcena
+  if (minOcena !== undefined && Number.isInteger(minOcena) && minOcena >= 1 && minOcena <= 5) f.minOcena = minOcena
 
   const recenzija = p.get('recenzija')
   if (recenzija) f.tekstRecenzije = recenzija
   return f
+}
+
+// Poruke za opsege koji su okrenuti naopako („od” veće od „do”). Jednake granice nisu obrnute.
+export function obrnutiOpsezi(f: Filter): string[] {
+  const poruke: string[] = []
+  if (f.cenaOd !== undefined && f.cenaDo !== undefined && f.cenaOd > f.cenaDo) {
+    poruke.push(
+      `Opseg cene je obrnut: „od” (${formatCene(f.cenaOd)}) je veće od „do” (${formatCene(f.cenaDo)}). Zamenite te dve vrednosti ili ispravite jednu od njih.`,
+    )
+  }
+  if (f.datumOd && f.datumDo && f.datumOd > f.datumDo) {
+    poruke.push(
+      `Opseg datuma je obrnut: „od” (${formatDatuma(f.datumOd)}) je posle „do” (${formatDatuma(f.datumDo)}). Zamenite ta dva datuma ili ispravite jedan od njih.`,
+    )
+  }
+  return poruke
 }
 
 // Jedna oznaka aktivnog filtera: tekst za prikaz i filter koji ostaje kad se ona ukloni.

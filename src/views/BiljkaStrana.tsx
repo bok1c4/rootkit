@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -92,37 +92,37 @@ export default function BiljkaStrana() {
         </div>
       </div>
 
-      <h3>Specifikacija</h3>
+      <h2>Specifikacija</h2>
       <table className="spec">
         <tbody>
           <tr>
-            <td>Svetlo</td>
+            <th scope="row">Svetlo</th>
             <td>
               <Merac naziv="Svetlo" nivo={biljka.spec.svetlo} tekst={TEKST_SVETLA[biljka.spec.svetlo]} />
             </td>
           </tr>
           <tr>
-            <td>Zalivanje</td>
+            <th scope="row">Zalivanje</th>
             <td>
               <Merac naziv="Zalivanje" nivo={biljka.spec.voda} tekst={TEKST_VODE[biljka.spec.voda]} />
             </td>
           </tr>
           <tr>
-            <td>Temperatura</td>
+            <th scope="row">Temperatura</th>
             <td>{biljka.spec.temperatura}</td>
           </tr>
           <tr>
-            <td>Visina</td>
+            <th scope="row">Visina</th>
             <td>{biljka.spec.visina}</td>
           </tr>
           <tr>
-            <td>Datum proizvodnje</td>
+            <th scope="row">Datum proizvodnje</th>
             <td>{formatDatuma(biljka.datumProizvodnje)}</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>Uputstvo za održavanje</h3>
+      <h2>Uputstvo za održavanje</h2>
       <p>
         <b>Sadnja.</b> {biljka.sadnja}
       </p>
@@ -135,7 +135,7 @@ export default function BiljkaStrana() {
         ))}
       </ol>
 
-      <h3>Recenzije kupaca</h3>
+      <h2>Recenzije kupaca</h2>
       <p>
         <Ocena vrednost={prosecnaOcena(biljka)} broj={brojOcena(biljka)} />
       </p>

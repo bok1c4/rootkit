@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -252,7 +252,7 @@ td {
   overflow-wrap: anywhere;
 }
 
-table.spec td:first-child {
+table.spec th[scope='row'] {
   color: var(--mute);
   width: 40%;
   border-right: 1px solid var(--line);

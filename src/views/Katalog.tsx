@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -14,25 +14,8 @@ import KarticaBiljke from '../components/KarticaBiljke.tsx'
 import { mnozinaBiljaka } from '../components/mnozina.ts'
 import type { Biljka, Filter } from '../models/modeli.ts'
 import { filtriraj, sveCiljneGrupe, sviTipovi } from '../services/PlantService.ts'
-import { aktivniFilteri, filterIzAdrese, filterUAdresu } from '../services/filterUrl.ts'
-import { formatCene, formatDatuma } from '../services/format.ts'
+import { aktivniFilteri, filterIzAdrese, filterUAdresu, obrnutiOpsezi } from '../services/filterUrl.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
-
-// Poruke za opsege koji su okrenuti naopako („od” veće od „do”).
-function obrnutiOpsezi(f: Filter): string[] {
-  const poruke: string[] = []
-  if (f.cenaOd !== undefined && f.cenaDo !== undefined && f.cenaOd > f.cenaDo) {
-    poruke.push(
-      `Opseg cene je obrnut: „od” (${formatCene(f.cenaOd)}) je veće od „do” (${formatCene(f.cenaDo)}). Zamenite te dve vrednosti ili ispravite jednu od njih.`,
-    )
-  }
-  if (f.datumOd && f.datumDo && f.datumOd > f.datumDo) {
-    poruke.push(
-      `Opseg datuma je obrnut: „od” (${formatDatuma(f.datumOd)}) je posle „do” (${formatDatuma(f.datumDo)}). Zamenite ta dva datuma ili ispravite jedan od njih.`,
-    )
-  }
-  return poruke
-}
 
 export default function Katalog() {
   const { biljke } = useStanje()
@@ -84,6 +67,7 @@ export default function Katalog() {
             </div>
           )}
 
+          <h2 className="samo-citac">Rezultati pretrage</h2>
           <p className="broj-rezultata" role="status">
             Pronađeno: {mnozinaBiljaka(rezultat.length)}
           </p>
