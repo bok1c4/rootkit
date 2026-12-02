@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije. Zadatak 9: „Pitaj sudo” otvara panel agenta. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */

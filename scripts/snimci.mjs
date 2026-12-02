@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto.
  * (4) Uočena ograničenja ili greške: skripta zavisi od teksta dugmadi i oznaka u interfejsu (ako se tekst promeni, treba je ažurirati) i od putanje do instaliranog Chrome-a.
  */

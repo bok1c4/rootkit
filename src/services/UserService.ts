@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: polja se čuvaju očišćena od razmaka, prijava trimuje korisničko ime, korisničko ime se ne može menjati u profilu. Zadatak 12: validacija vraća ključeve grešaka, a ne rečenice.
  * (4) Uočena ograničenja ili greške: pregled je našao da se korisničko ime čuvalo sa razmacima ("ana " se registruje, a "ana" ne može da se prijavi) i da je izmena imena u profilu kvarila vezu sa rezervacijama; ispravljeno; sitno, nije ispravljeno: email „a@@b.c” i telefon „+++++123456” prolaze proveru.
  */

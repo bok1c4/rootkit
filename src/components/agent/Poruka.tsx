@@ -1,7 +1,7 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: „Otvori korpu” samo kad je rezervacija uspela; „Prijavi se” pamti trenutnu stranicu. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Zadatak 13: kartica i uvod koriste jezik poruke, pa stara poruka ostaje na jeziku na kome je napisana. Zadatak 14: omotač poruke ima lang jezika poruke, a tekst linka „otvori biljku” je iz rečnika tog jezika.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: posle prijave iz panela korisnik je završavao na /profil, a „Otvori korpu” se prikazivao i kad rezervacija nije uspela; ispravljeno; sitno, nije ispravljeno: uvod() izdvaja blokove biljaka poređenjem teksta (krhko, bez testa).
  */
