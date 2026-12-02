@@ -1,16 +1,20 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: razlog se čuva u zapamćenoj nameri (ne u router state-u), dodat procitaj(), stroža provera količine.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a i da se nečitljiva količina prihvata; ispravljeno.
  */
 
 import type { Preuzimanje } from '../models/modeli.ts'
 
+// Zašto je gost poslat na prijavu (određuje objašnjenje na stranici prijave).
+export type Razlog = 'rezervacija' | 'korpa' | 'profil'
+
 // Šta gost želi da uradi pre prijave: gde da se vrati i, ako je kliknuo „Rezerviši”, šta da rezerviše.
 export type Zapamceno = {
   putanja: string
+  razlog?: Razlog
   rezervacija?: { biljkaId: number; kolicina: number; preuzimanje: Preuzimanje; napomena: string }
 }
 
@@ -29,13 +33,16 @@ function jeZapamceno(x: unknown): x is Zapamceno {
   if (typeof x !== 'object' || x === null) return false
   const o = x as Record<string, unknown>
   if (typeof o.putanja !== 'string') return false
+  if (o.razlog !== undefined && o.razlog !== 'rezervacija' && o.razlog !== 'korpa' && o.razlog !== 'profil') return false
   if (o.rezervacija === undefined) return true
   const r = o.rezervacija as Record<string, unknown> | null
   return (
     typeof r === 'object' &&
     r !== null &&
     typeof r.biljkaId === 'number' &&
-    typeof r.kolicina === 'number' &&
+    Number.isInteger(r.kolicina) &&
+    (r.kolicina as number) >= 1 &&
+    (r.kolicina as number) <= 99 &&
     (r.preuzimanje === 'dostava' || r.preuzimanje === 'licno') &&
     typeof r.napomena === 'string'
   )
@@ -47,6 +54,18 @@ export function uzmi(): Zapamceno | null {
   try {
     const tekst = sessionStorage.getItem(KLJUC)
     sessionStorage.removeItem(KLJUC)
+    if (tekst === null) return null
+    const x: unknown = JSON.parse(tekst)
+    return jeZapamceno(x) ? x : null
+  } catch {
+    return null
+  }
+}
+
+// Samo čita nameru (ne briše je); stranica prijave tako prikazuje objašnjenje i posle osvežavanja.
+export function procitaj(): Zapamceno | null {
+  try {
+    const tekst = sessionStorage.getItem(KLJUC)
     if (tekst === null) return null
     const x: unknown = JSON.parse(tekst)
     return jeZapamceno(x) ? x : null

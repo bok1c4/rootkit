@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id. Zadatak 6: testovi za proveriDodavanje i tekstDodavanja.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -14,7 +14,9 @@ import {
   oceni,
   otkazi,
   oznaciPristiglo,
+  proveriDodavanje,
   rezervisi,
+  tekstDodavanja,
   ukupno,
 } from './rezervacije.ts'
 
@@ -93,6 +95,26 @@ test('ukupno: samo rezervisane stavke tog korisnika', () => {
   const mix = [...rezervisi(r1, { ...u, biljkaId: 2, kolicina: 1 }, 'r3', '2026-12-03'), { ...p[0], id: 'r4' }]
   expect(ukupno(mix, 'ana', [A, B])).toBe(2 * 1290 + 890)
   expect(ukupno(mix, 'marko', [A, B])).toBe(0)
+})
+
+test('proveriDodavanje: nova stavka, povećanje i granica 99', () => {
+  expect(proveriDodavanje([], 'ana', 1, 2)).toEqual({ moze: true, povecava: false, postojeca: 0, ukupno: 2 })
+  expect(proveriDodavanje(r1, 'ana', 1, 3)).toEqual({ moze: true, povecava: true, postojeca: 2, ukupno: 5 })
+  expect(proveriDodavanje(r1, 'ana', 1, 97)).toMatchObject({ moze: true, ukupno: 99 })
+  expect(proveriDodavanje(r1, 'ana', 1, 98)).toMatchObject({ moze: false, povecava: true, ukupno: 100 })
+  expect(proveriDodavanje(r1, 'ana', 1, 0).moze).toBe(false)
+  expect(proveriDodavanje(r1, 'ana', 1, 1.5).moze).toBe(false)
+})
+
+test('proveriDodavanje: tuđa stavka ili druga biljka ne računa', () => {
+  expect(proveriDodavanje(r1, 'marko', 1, 1)).toMatchObject({ povecava: false, postojeca: 0 })
+  expect(proveriDodavanje(r1, 'ana', 2, 1)).toMatchObject({ povecava: false, postojeca: 0 })
+  expect(proveriDodavanje(oznaciPristiglo(r1, 'r1'), 'ana', 1, 1).povecava).toBe(false)
+})
+
+test('tekstDodavanja: nova stavka i povećanje', () => {
+  expect(tekstDodavanja('Kaktus', { povecava: false, ukupno: 2 })).toBe('Rezervisano: Kaktus × 2')
+  expect(tekstDodavanja('Kaktus', { povecava: true, ukupno: 5 })).toBe('Količina povećana: Kaktus × 5 u korpi')
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

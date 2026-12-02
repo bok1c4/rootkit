@@ -1,28 +1,29 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a i da greška prijave nije označena (aria-invalid, fokus); ispravljeno.
  */
 
-import { useId, useState, type FormEvent } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { OBJASNJENJA, razlogIzState, useNastavak } from '../components/useNastavak.ts'
+import { useId, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { OBJASNJENJA, useNastavak } from '../components/useNastavak.ts'
+import { procitaj } from '../services/namera.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 export default function Prijava() {
   const { prijava, obavesti } = useStanje()
-  const location = useLocation()
   const id = useId()
   const [ime, postaviIme] = useState('')
   const [lozinka, postaviLozinku] = useState('')
   const [greska, postaviGresku] = useState(false)
+  const lozinkaPolje = useRef<HTMLInputElement>(null)
+  // Objašnjenje se čita iz zapamćene namere (procitaj ne briše), pa radi i posle osvežavanja i kad gost stigne na prijavu bilo kojim linkom.
+  const [razlog] = useState(() => procitaj()?.razlog)
 
   // Posle uspešne prijave (i ako je korisnik već prijavljen) vodi nazad na zapamćenu stranicu; podrazumevano na profil.
   useNastavak('/profil')
-
-  const razlog = razlogIzState(location.state)
 
   function posalji(e: FormEvent) {
     e.preventDefault()
@@ -32,6 +33,7 @@ export default function Prijava() {
     } else {
       postaviGresku(true)
       postaviLozinku('') // ime ostaje, briše se samo lozinka
+      lozinkaPolje.current?.focus() // fokus ide na lozinku, spremnu za novi pokušaj
     }
   }
 
@@ -59,18 +61,28 @@ export default function Prijava() {
 
       <form onSubmit={posalji} noValidate>
         {greska && (
-          <p className="greska" role="alert">
+          <p id={`${id}-greska`} className="greska" role="alert">
             Pogrešno korisničko ime ili lozinka
           </p>
         )}
         <div className="polje">
           <label htmlFor={`${id}-ime`}>Korisničko ime</label>
-          <input id={`${id}-ime`} type="text" autoComplete="username" value={ime} onChange={(e) => postaviIme(e.target.value)} />
+          <input
+            id={`${id}-ime`}
+            type="text"
+            autoComplete="username"
+            value={ime}
+            onChange={(e) => postaviIme(e.target.value)}
+            aria-invalid={greska}
+            aria-describedby={greska ? `${id}-greska` : undefined}
+          />
         </div>
         <div className="polje">
           <label htmlFor={`${id}-lozinka`}>Lozinka</label>
           <input
             id={`${id}-lozinka`}
+            ref={lozinkaPolje}
+            aria-invalid={greska}
             type="password"
             autoComplete="current-password"
             value={lozinka}
@@ -82,7 +94,7 @@ export default function Prijava() {
 
       <p>
         Nemate nalog?{' '}
-        <Link to="/registracija" state={location.state}>
+        <Link to="/registracija">
           Registrujte se
         </Link>
       </p>

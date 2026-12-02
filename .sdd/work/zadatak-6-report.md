@@ -31,3 +31,11 @@ Test Files 10 passed (10); Tests 64 passed (64).
 - Dodat je fajl `useNastavak.ts` koji nije na listi iz zadatka (deli ga Prijava i Registracija).
 - Prijava ne stavlja fokus na prvo polje pri grešci (samo `role="alert"` poruka).
 - Pri prijavi koja nosi rezervaciju prikazuju se dva obaveštenja („Prijavljeni ste.” i „Rezervisano: …”).
+
+## Ispravka 1 (ai-log/17-zadatak6-ispravka1.md)
+1. `Zapamceno` dobija `razlog` ('rezervacija' | 'korpa' | 'profil'); `namera.ts` dobija `procitaj()` (čita bez brisanja). Prijava i Registracija prikazuju objašnjenje iz sessionStorage-a, router state se više ne koristi, a `useNastavak` ne uslovljava nameru ničim: `uzmi()` je jedina kapija (jednom). Gost koji na prijavu stigne preko zaglavlja ili linka bez state-a više ne gubi rezervaciju.
+2. `Zasticeno`: ref `bioPrijavljen`; ako je korisnik bio prijavljen kad je stranica otvorena, pa postane null (odjava), ne pamti nameru i ne preusmerava. Odjava sa /profil sada završava na `/` sa „Odjavljeni ste.” i bez zapamćene namere (opisano komentarom u kodu).
+3. `rezervacije.ts`: čiste funkcije `proveriDodavanje(sve, korisnickoIme, biljkaId, kolicina)` i `tekstDodavanja`; koriste ih `DijalogRezervacije` i `useNastavak`. `jeZapamceno` odbija količinu koja nije ceo broj 1–99 (i nepoznat razlog). Novi testovi u `rezervacije.test.ts` i `namera.test.ts`.
+4. `Prijava.tsx`: pri grešci oba polja imaju `aria-invalid="true"`, lozinka dobija fokus.
+
+Pokrenuto: `npm test` (Test Files 10 passed (10); Tests 68 passed (68); obuhvata namera.test.ts i rezervacije.test.ts) i `npm run build` (tsc -b && vite build, "built in 92ms", bez grešaka). Ponašanje u pregledaču (odjava, link bez state-a) nije proveravano; to radi kontroler.

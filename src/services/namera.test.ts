@@ -1,13 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za razlog, procitaj i količinu van opsega.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { uzmi, zapamti, type Zapamceno } from './namera.ts'
+import { procitaj, uzmi, zapamti, type Zapamceno } from './namera.ts'
 
 // Mali sessionStorage u memoriji.
 function napraviMagacin() {
@@ -57,7 +57,7 @@ test('pokvaren sadržaj daje null i briše se', () => {
 
 test('pogrešan oblik sadržaja daje null', () => {
   const kljuc = (zapamti(z), Object.keys(magacin.podaci)[0])
-  for (const lose of ['42', 'null', '{"putanja":5}', '{"putanja":"/korpa","rezervacija":{"biljkaId":"x"}}', '{"putanja":"/korpa","rezervacija":{"biljkaId":1,"kolicina":1,"preuzimanje":"posta","napomena":""}}']) {
+  for (const lose of ['42', 'null', '{"putanja":5}', '{"putanja":"/korpa","rezervacija":{"biljkaId":"x"}}', '{"putanja":"/korpa","razlog":"nesto"}', '{"putanja":"/korpa","rezervacija":{"biljkaId":1,"kolicina":2.5,"preuzimanje":"licno","napomena":""}}', '{"putanja":"/korpa","rezervacija":{"biljkaId":1,"kolicina":0,"preuzimanje":"licno","napomena":""}}', '{"putanja":"/korpa","rezervacija":{"biljkaId":1,"kolicina":100,"preuzimanje":"licno","napomena":""}}', '{"putanja":"/korpa","rezervacija":{"biljkaId":1,"kolicina":1,"preuzimanje":"posta","napomena":""}}']) {
     magacin.podaci[kljuc] = lose
     expect(uzmi()).toBeNull()
   }
@@ -67,6 +67,14 @@ test('bez sessionStorage-a ništa ne puca', () => {
   vi.stubGlobal('sessionStorage', undefined)
   expect(() => zapamti(z)).not.toThrow()
   expect(uzmi()).toBeNull()
+})
+
+test('razlog se čuva, a procitaj ne briše', () => {
+  zapamti({ ...z, razlog: 'rezervacija' })
+  expect(procitaj()?.razlog).toBe('rezervacija')
+  expect(procitaj()).toEqual({ ...z, razlog: 'rezervacija' })
+  expect(uzmi()).toEqual({ ...z, razlog: 'rezervacija' })
+  expect(procitaj()).toBeNull()
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

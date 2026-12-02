@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu. Ispravka posle pregleda: razlog u zapamćenoj nameri, pravilo dodavanja iz rezervacije.ts.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -10,6 +10,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { Biljka, Preuzimanje } from '../models/modeli.ts'
 import { zapamti } from '../services/namera.ts'
+import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 interface Props {
@@ -42,9 +43,8 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
   const [zbirGreska, postaviZbirGresku] = useState<string | null>(null)
 
   // Ista biljka već u korpi kao „rezervisano”: rezervacija će samo povećati količinu.
-  const postojeca = aktivni
-    ? rezervacije.find((r) => r.korisnickoIme === aktivni.korisnickoIme && r.biljkaId === biljka.id && r.status === 'rezervisano')
-    : undefined
+  const trenutno = aktivni ? proveriDodavanje(rezervacije, aktivni.korisnickoIme, biljka.id, 1) : null
+  const postojeca = trenutno?.povecava ? trenutno.postojeca : null
 
   useEffect(() => {
     const dijalog = ref.current
@@ -67,23 +67,23 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
       // Gost: pamtimo stranicu i popunjenu rezervaciju, pa na prijavu. Rezervaciju izvršava useNastavak posle prijave.
       zapamti({
         putanja: location.pathname + location.search,
+        razlog: 'rezervacija',
         rezervacija: { biljkaId: biljka.id, kolicina: k, preuzimanje, napomena: napomena.trim() },
       })
       naZatvori()
-      navigate('/prijava', { state: { razlog: 'rezervacija' } })
+      navigate('/prijava')
       return
     }
 
-    if (postojeca && postojeca.kolicina + k > 99) {
-      postaviZbirGresku(`U korpi već imate ${postojeca.kolicina}; ukupno može najviše 99. Unesite najviše ${99 - postojeca.kolicina}.`)
+    const d = proveriDodavanje(rezervacije, aktivni.korisnickoIme, biljka.id, k)
+    if (!d.moze) {
+      postaviZbirGresku(`U korpi već imate ${d.postojeca}; ukupno može najviše 99. Unesite najviše ${99 - d.postojeca}.`)
       return
     }
 
     rezervisi(biljka.id, k, preuzimanje, napomena.trim())
     naZatvori()
-    const tekst = postojeca
-      ? `Količina povećana: ${biljka.naziv} × ${postojeca.kolicina + k} u korpi`
-      : `Rezervisano: ${biljka.naziv} × ${k}`
+    const tekst = tekstDodavanja(biljka.naziv, d)
     obavesti(tekst, { tekst: 'Otvori korpu', na: () => navigate('/korpa') })
   }
 
@@ -130,7 +130,7 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
 
         {postojeca && (
           <p className="mute">
-            Ova biljka je već u korpi (× {postojeca.kolicina}). Količina će se povećati; način preuzimanja i napomena ostaju kao u korpi.
+            Ova biljka je već u korpi (× {postojeca}). Količina će se povećati; način preuzimanja i napomena ostaju kao u korpi.
           </p>
         )}
 
