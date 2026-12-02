@@ -1,14 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda. Završne ispravke: testovi za godinu kao datumsku granicu, obrnut opseg i da svaki brzi kriterijum daje pogotke.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { expect, test } from 'vitest'
 import { prepoznajPravilima } from './pravila.ts'
-import { POCETNO_STANJE } from './korak.ts'
+import { BRZI_KRITERIJUMI, POCETNO_STANJE, sledeciKorak } from './korak.ts'
 import { BILJKE } from '../../data/biljke.ts'
 import { A, B, C } from '../probneBiljke.ts'
 import type { StanjeAgenta } from '../../models/agent.ts'
@@ -121,6 +121,28 @@ test('„kupus” i „kupatilo” nisu naručivanje; „kupi” jeste', () => {
   expect(p('kupatilo')).toEqual({ intent: 'nlu_fallback' })
   expect(p('kupi kaktus')).toEqual({ intent: 'order', biljkaId: 3 })
   expect(p('želim da kupim lavandu')).toEqual({ intent: 'order', biljkaId: 2 })
+})
+
+test('„od 2025” i „do 2026” su datumske granice, ne cena; „od 500 do 2000” ostaje cena', () => {
+  expect(p('od 2025')).toEqual({ intent: 'search', filter: { datumOd: '2025-01-01' } })
+  expect(p('do 2026')).toEqual({ intent: 'search', filter: { datumDo: '2026-12-31' } })
+  expect(p('od 2025 do 2026')).toEqual({ intent: 'search', filter: { datumOd: '2025-01-01', datumDo: '2026-12-31' } })
+  expect(p('od 500 do 2000')).toEqual({ intent: 'search', filter: { cenaOd: 500, cenaDo: 2000 } })
+  expect(p('ispod 2026')).toEqual({ intent: 'search', filter: { cenaDo: 2026 } })
+})
+
+test('obrnut opseg cene se prepoznaje kao dve granice (objašnjenje daje agent)', () => {
+  expect(p('od 500 do 300')).toEqual({ intent: 'search', filter: { cenaOd: 500, cenaDo: 300 } })
+})
+
+test('svi brzi odgovori za kriterijume prepoznaju se kao pretraga i daju bar jedan pogodak', () => {
+  for (const b of BRZI_KRITERIJUMI) {
+    const namera = pk(b)
+    expect(namera.intent, b).toBe('search')
+    if (namera.intent !== 'search') continue
+    const r = sledeciKorak(POCETNO_STANJE, namera, BILJKE, true)
+    expect(r.stanje.pogoci.length, b).toBeGreaterThan(0)
+  }
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

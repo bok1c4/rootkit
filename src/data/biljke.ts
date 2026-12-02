@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom).
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom). U završnim ispravkama promenjene su ocene i tekstovi nekoliko recenzija (Zamioculcas, Tulipani, Orhideja, Lavanda) da prosečne ocene variraju, i tip „sezona” je preimenovan u „sezonska”.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: nega Havortije i Tulipana nije se slagala sa nivoom vode, a recenzija Mamilarije sa datumom; ispravljeno u Zadatku 3.
  */
 
@@ -40,8 +40,8 @@ export const BILJKE: Biljka[] = [
     cena: 2650,
     spec: { svetlo: 2, voda: 1, temperatura: '16–28 °C', visina: '60–90 cm' },
     recenzije: [
-      { autor: 'Marija K.', datum: '2025-12-20', ocena: 5, tekst: 'Veliki sjajan list, savršena za kancelariju sa neonskim svetlom.' },
-      { autor: 'Dragan V.', datum: '2026-02-03', ocena: 4, tekst: 'Malo skuplja, ali ne traži ništa. Vredi.' },
+      { autor: 'Marija K.', datum: '2025-12-20', ocena: 3, tekst: 'Veliki sjajan list, ali posle premeštanja u kancelariju sa neonskim svetlom je požuteo.' },
+      { autor: 'Dragan V.', datum: '2026-02-03', ocena: 3, tekst: 'Skuplja je nego što vredi, raste veoma sporo.' },
     ],
   },
   {
@@ -120,14 +120,14 @@ export const BILJKE: Biljka[] = [
     opis: 'Mirisni hladnjak za baštu: sivozeleni žbun sa ljubičastim cvetovima koji privlače pčele (običnim jezikom: baštenska biljka koja voli sunce i dobro se suši).',
     sadnja: 'Saditi na sunčano mesto sa propusnom zemljom, na razmaku od oko 40 cm.',
     nega: ['Zalivati umereno, samo u sušnim periodima.', 'Posle cvetanja orezati do trećine visine.'],
-    tipovi: ['baštenska', 'sezona'],
+    tipovi: ['baštenska', 'sezonska'],
     ciljneGrupe: ['iskusan', 'poklon'],
     datumProizvodnje: '2026-04-01',
     cena: 890,
     spec: { svetlo: 5, voda: 2, temperatura: 'od -15 do 35 °C', visina: '40–60 cm' },
     recenzije: [
-      { autor: 'Mirjana C.', datum: '2026-06-05', ocena: 5, tekst: 'Cela terasa miriše, pčele su stalno na njoj.' },
-      { autor: 'Dejan A.', datum: '2026-07-14', ocena: 4, tekst: 'Zahteva sunce, ali se isplati.' },
+      { autor: 'Mirjana C.', datum: '2026-06-05', ocena: 4, tekst: 'Cela terasa miriše, pčele su stalno na njoj.' },
+      { autor: 'Dejan A.', datum: '2026-07-14', ocena: 3, tekst: 'Zahteva mnogo sunca, na terasi sa senkom mi je uvenula.' },
     ],
   },
   {
@@ -137,7 +137,7 @@ export const BILJKE: Biljka[] = [
     opis: 'Zeleni zaštitni softver: žbun igličastog lišća jakog mirisa koji se koristi i u kuhinji (običnim jezikom: baštenska začinska biljka).',
     sadnja: 'Saditi na sunčano mesto u peskovitu zemlju; može i u veću saksiju na terasi.',
     nega: ['Zaliti kad se zemlja osuši, otprilike jednom nedeljno.', 'Redovno kratiti grančice, to ga čini gušćim.'],
-    tipovi: ['baštenska', 'sezona'],
+    tipovi: ['baštenska', 'sezonska'],
     ciljneGrupe: ['iskusan', 'poklon'],
     datumProizvodnje: '2026-03-02',
     cena: 1150,
@@ -172,14 +172,14 @@ export const BILJKE: Biljka[] = [
     opis: 'Privremeni uređaj: buket od deset sveže ubranih tulipana, bez korena i saksije (običnim jezikom: rezano cveće koje stoji u vazi desetak dana).',
     sadnja: 'Ne sadi se. Stabljike iseći pod kosim uglom i staviti u vazu sa hladnom vodom.',
     nega: ['Menjati vodu svakog dana.', 'Držati dalje od radijatora i sunca.', 'Odstraniti uvelo cveće.'],
-    tipovi: ['rezano cveće', 'sezona'],
+    tipovi: ['rezano cveće', 'sezonska'],
     ciljneGrupe: ['poklon'],
     datumProizvodnje: '2026-03-20',
     cena: 1490,
     spec: { svetlo: 3, voda: 5, temperatura: '10–20 °C', visina: '35–45 cm' },
     recenzije: [
-      { autor: 'Jovana R.', datum: '2026-03-25', ocena: 5, tekst: 'Divan buket, stigao svež i izdržao skoro dve nedelje.' },
-      { autor: 'Filip K.', datum: '2026-04-02', ocena: 4, tekst: 'Lep poklon za rođendan.' },
+      { autor: 'Jovana R.', datum: '2026-03-25', ocena: 4, tekst: 'Lep buket, stigao svež i izdržao skoro dve nedelje.' },
+      { autor: 'Filip K.', datum: '2026-04-02', ocena: 2, tekst: 'Kupljen kao poklon za rođendan, ali su uvenuli posle četiri dana.' },
     ],
   },
   {
@@ -196,7 +196,7 @@ export const BILJKE: Biljka[] = [
     spec: { svetlo: 3, voda: 3, temperatura: '18–27 °C', visina: '40–60 cm' },
     recenzije: [
       { autor: 'Biljana V.', datum: '2026-02-14', ocena: 5, tekst: 'Cveta već tri meseca, kolege se bunile što je stalno gledam.' },
-      { autor: 'Rade S.', datum: '2026-03-18', ocena: 4, tekst: 'Zahtevnija, ali sjajan poklon.' },
+      { autor: 'Rade S.', datum: '2026-03-18', ocena: 3, tekst: 'Zahtevnija nego što piše u opisu, cvetovi su mi opali posle mesec dana.' },
     ],
   },
   {

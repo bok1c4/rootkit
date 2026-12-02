@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke: testovi raspodele ocena i tipa „sezonska”.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: slab test tekstova nivoa i nepotpuni testovi kataloga; pooštreno u Zadatku 3.
  */
 
@@ -84,6 +84,22 @@ test('katalog', () => {
   const dozvoljene = ['početnik', 'kancelarija', 'soba bez sunca', 'iskusan', 'poklon']
   BILJKE.forEach((b) => b.ciljneGrupe.forEach((g) => expect(dozvoljene).toContain(g)))
   expect(new Set(BILJKE.map((b) => b.sifra)).size).toBe(12)
+})
+
+test('prava lista: najmanja prosečna ocena zaista sužava izbor', () => {
+  const sve = filtriraj(BILJKE, {})
+  const cetiri = filtriraj(BILJKE, { minOcena: 4 })
+  const tri = filtriraj(BILJKE, { minOcena: 3 })
+  expect(cetiri.length).toBeGreaterThan(0)
+  expect(cetiri.length).toBeLessThan(sve.length)
+  expect(tri.length).toBeGreaterThan(cetiri.length)
+  expect(BILJKE.filter((b) => prosecnaOcena(b) < 4).length).toBeGreaterThanOrEqual(3)
+  expect(BILJKE.some((b) => prosecnaOcena(b) < 3.5)).toBe(true)
+})
+
+test('tip „sezonska” postoji, „sezona” ne', () => {
+  expect(sviTipovi(BILJKE)).toContain('sezonska')
+  expect(sviTipovi(BILJKE)).not.toContain('sezona')
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

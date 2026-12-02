@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: koristi broj iz services/filterUrl.ts umesto svoje kopije.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: koristi broj iz services/filterUrl.ts umesto svoje kopije. Završne ispravke: kućice, izbor i datumi se primenjuju odmah (tekst i cena na „Primeni”/Enter), datumi jedan ispod drugog, primer u nagoveštaju je „poklon”.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: duplirana pomoćna funkcija za broj; ispravljeno u Zadatku 7.
  */
 
@@ -17,7 +17,8 @@ interface Props {
   naPrimeni: (f: Filter) => void
 }
 
-// Nacrt: ono što je u poljima, svi brojevi kao tekst. U adresu ide tek kad se klikne „Primeni” (ili Enter).
+// Nacrt: ono što je u poljima, svi brojevi kao tekst. Tekstualna polja idu u adresu tek na „Primeni” (ili Enter);
+// kućice, izbor i datumi se primenjuju odmah, da dugme ne mora da se traži ispod preloma.
 interface Nacrt {
   naziv: string
   opis: string
@@ -79,9 +80,16 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
     postaviNacrt((n) => ({ ...n, [kljuc]: vrednost }))
   }
 
+  // Isto što i postavi, ali odmah primenjuje ceo nacrt (jedna stavka u istoriji po promeni).
+  function postaviIPrimeni<K extends keyof Nacrt>(kljuc: K, vrednost: Nacrt[K]) {
+    const novi = { ...nacrt, [kljuc]: vrednost }
+    postaviNacrt(novi)
+    naPrimeni(uFilter(novi))
+  }
+
   function promeniTip(tip: string, izabran: boolean) {
     const ostali = nacrt.tipovi.filter((t) => t !== tip)
-    postavi('tipovi', izabran ? [...ostali, tip] : ostali)
+    postaviIPrimeni('tipovi', izabran ? [...ostali, tip] : ostali)
   }
 
   function naSlanje(e: FormEvent) {
@@ -121,7 +129,7 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
 
       <div className="polje">
         <label htmlFor={i('grupa')}>Ciljna grupa</label>
-        <select id={i('grupa')} value={nacrt.ciljnaGrupa} onChange={(e) => postavi('ciljnaGrupa', e.target.value)} aria-describedby={i('grupa-h')}>
+        <select id={i('grupa')} value={nacrt.ciljnaGrupa} onChange={(e) => postaviIPrimeni('ciljnaGrupa', e.target.value)} aria-describedby={i('grupa-h')}>
           <option value="">sve</option>
           {ciljneGrupe.map((g) => (
             <option key={g} value={g}>
@@ -134,14 +142,14 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
 
       <fieldset className="polje grupa" aria-describedby={i('datum-h')}>
         <legend>Datum proizvodnje</legend>
-        <div className="dva">
+        <div className="dva datumi">
           <div>
             <label htmlFor={i('datumOd')}>Od</label>
-            <input id={i('datumOd')} type="date" value={nacrt.datumOd} onChange={(e) => postavi('datumOd', e.target.value)} />
+            <input id={i('datumOd')} type="date" value={nacrt.datumOd} onChange={(e) => postaviIPrimeni('datumOd', e.target.value)} />
           </div>
           <div>
             <label htmlFor={i('datumDo')}>Do</label>
-            <input id={i('datumDo')} type="date" value={nacrt.datumDo} onChange={(e) => postavi('datumDo', e.target.value)} />
+            <input id={i('datumDo')} type="date" value={nacrt.datumDo} onChange={(e) => postaviIPrimeni('datumDo', e.target.value)} />
           </div>
         </div>
         <p id={i('datum-h')} className="hint">Biljke proizvedene u ovom razdoblju; može i samo jedna granica.</p>
@@ -165,7 +173,7 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
       <fieldset className="polje grupa" aria-describedby={i('rec-h')}>
         <legend>Recenzije</legend>
         <label htmlFor={i('minOcena')}>Najmanja prosečna ocena</label>
-        <select id={i('minOcena')} value={nacrt.minOcena} onChange={(e) => postavi('minOcena', e.target.value)}>
+        <select id={i('minOcena')} value={nacrt.minOcena} onChange={(e) => postaviIPrimeni('minOcena', e.target.value)}>
           <option value="">bilo koja</option>
           {[1, 2, 3, 4, 5].map((n) => (
             <option key={n} value={n}>
@@ -175,10 +183,11 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
         </select>
         <label htmlFor={i('tekstRecenzije')}>Tekst u recenzijama</label>
         <input id={i('tekstRecenzije')} type="text" value={nacrt.tekstRecenzije} onChange={(e) => postavi('tekstRecenzije', e.target.value)} />
-        <p id={i('rec-h')} className="hint">Prosečna ocena biljke i reč koju neka recenzija sadrži, na primer „kancelarija”.</p>
+        <p id={i('rec-h')} className="hint">Prosečna ocena biljke i reč koju neka recenzija sadrži, na primer „poklon”.</p>
       </fieldset>
 
       <button type="submit">Primeni</button>
+      <p className="hint">Tip, ciljna grupa, datum i ocena se primenjuju čim ih izaberete; za tekst i cenu pritisnite „Primeni” ili Enter.</p>
     </form>
   )
 }

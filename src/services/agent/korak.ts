@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta. Završne ispravke: BRZI_KRITERIJUMI je izvezen i koristi „recenzija poklon”; pozdrav usred naručivanja nudi brze odgovore tekućeg koraka; „nazad” iz izbora biljke vraća ranije pogotke pretrage; obrnuti opseg cene ili datuma dobija objašnjenje. Posle prijave nastavlja se samo kad je prijava tražena pri potvrdi (nastavi).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 8: sudo nije mogao da kaže ime korisnika, kriterijumi pretrage su se tiho sabirali bez prikaza, a „nazad” je brisao celu pretragu; ispravljeno (R26); sitno, nije ispravljeno: korak.ts uvozi pomoćnike za množinu iz src/components, odricanje u početku i pretrazi samo odgovara „U redu.”, pokaziPretragu ima pozicione parametre.
  */
 
@@ -11,6 +11,7 @@ import type { Namera, Odgovor, StanjeAgenta } from '../../models/agent.ts'
 import { mnozinaBiljakaAkuzativ, mnozinaOcena } from '../../components/mnozina.ts'
 import { biljkaPoId, brojOcena, filtriraj, prosecnaOcena, rangCene } from '../PlantService.ts'
 import { formatCene, formatDatuma, skrati } from '../format.ts'
+import { obrnutiOpsezi } from '../filterUrl.ts'
 
 type Rezultat = { stanje: StanjeAgenta; odgovori: Odgovor[] }
 
@@ -19,7 +20,7 @@ export const POCETNO_STANJE: StanjeAgenta = { korak: 'pocetak', filter: {}, pret
 const PO_STRANI = 3
 const NAZAD_I_ISPOCETKA = ['nazad', 'ispočetka']
 // Brzi odgovori za pitanje „po čemu tražim”: po jedan za svaki od sedam kriterijuma.
-const BRZI_KRITERIJUMI = ['za početnike', 'sobna', 'do 1000', 'ocena bar 4', '2026', 'opis zalivanje', 'recenzija kancelarija', 'naziv lavanda']
+export const BRZI_KRITERIJUMI = ['za početnike', 'sobna', 'do 1000', 'ocena bar 4', '2026', 'opis zalivanje', 'recenzija poklon', 'naziv lavanda']
 
 export function pozdrav(): Odgovor {
   return {
@@ -203,7 +204,8 @@ function opisiFilter(f: Filter): string {
 function pokaziPretragu(filter: Filter, prethodni: Filter[], biljke: Biljka[], uvod: string, poslednji?: keyof Filter, napomena = ''): Rezultat {
   const ids = filtriraj(biljke, filter).map((b) => b.id)
   const novo: StanjeAgenta = { korak: 'pretraga', filter, prethodniFilteri: prethodni, pogoci: ids, prikazano: Math.min(PO_STRANI, ids.length), nacrt: {} }
-  const aktivni = `${uvod}${opisiFilter(filter)}.${napomena}`
+  const obrnuto = obrnutiOpsezi(filter)
+  const aktivni = `${uvod}${opisiFilter(filter)}.${napomena}${obrnuto.length > 0 ? ` ${obrnuto.join(' ')}` : ''}`
   if (ids.length === 0) {
     const kljucevi = Object.keys(filter) as (keyof Filter)[]
     const oznaka = OZNAKE_KRITERIJUMA[poslednji ?? kljucevi[kljucevi.length - 1]]
@@ -288,7 +290,7 @@ function potvrdi(stanje: StanjeAgenta, biljke: Biljka[], prijavljen: boolean): R
       odgovori: [
         {
           tekst: 'Za rezervaciju morate da se prijavite. Posle prijave nastavljamo razgovor.',
-          prilog: { tip: 'login_required' },
+          prilog: { tip: 'login_required', nastavi: true },
           brzi: NAZAD_I_ISPOCETKA,
         },
       ],
@@ -329,6 +331,10 @@ function nazad(stanje: StanjeAgenta, biljke: Biljka[]): Rezultat {
       return pokaziPretragu(prethodni[prethodni.length - 1], prethodni.slice(0, -1), biljke, 'Tražim: ', undefined, ' Uklonio sam poslednji kriterijum.')
     }
     case 'nar_biljka':
+      // Ako je pre naručivanja bilo pretrage, vraćamo se na nju i ponovo prikazujemo pogotke.
+      if (Object.keys(stanje.filter).length > 0) {
+        return pokaziPretragu(stanje.filter, stanje.prethodniFilteri, biljke, 'Tražim: ')
+      }
       novo = POCETNO_STANJE
       break
     case 'pocetak':
@@ -371,7 +377,8 @@ export function sledeciKorak(
 ): Rezultat {
   switch (namera.intent) {
     case 'greet':
-      return { stanje, odgovori: [pozdrav()] }
+      // Pozdrav usred razgovora nudi brze odgovore tekućeg koraka (sa „nazad” i „ispočetka”).
+      return { stanje, odgovori: [{ ...pozdrav(), brzi: brziZaKorak(stanje, biljke) }] }
     case 'help':
       return { stanje, odgovori: [pomoc(stanje, biljke)] }
     case 'about_user':

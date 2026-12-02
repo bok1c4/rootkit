@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda; ispravka 2: „Tražim: …” posle „nazad”, bez duplog reda bez ocena.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda; ispravka 2: „Tražim: …” posle „nazad”, bez duplog reda bez ocena. Završne ispravke: testovi za pozdrav usred naručivanja, „nazad” iz izbora biljke i obrnut opseg. login_required iz potvrde nosi nastavi: true; „ko sam ja” ne.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -44,7 +44,7 @@ test('naručivanje: biljka, količina, preuzimanje, potvrda, gost, kraj, nazad, 
   n = k(n.stanje, { intent: 'pickup', preuzimanje: 'licno' })
   expect(n.stanje.korak).toBe('nar_potvrda')
   const gost = k(n.stanje, { intent: 'confirm' }, false)
-  expect(gost.odgovori.at(-1)!.prilog).toEqual({ tip: 'login_required' })
+  expect(gost.odgovori.at(-1)!.prilog).toEqual({ tip: 'login_required', nastavi: true })
   expect(gost.stanje).toEqual(n.stanje)
   const kraj = k(n.stanje, { intent: 'confirm' })
   expect(kraj.odgovori.at(-1)!.prilog).toEqual({ tip: 'create_order', biljkaId: 2, kolicina: 2, preuzimanje: 'licno' })
@@ -250,6 +250,33 @@ test('sažetak recenzije: najnovija recenzija u navodnicima, skraćena; bez ocen
   const kaktus = k(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'kaktus' } }).odgovori[0].tekst
   expect(kaktus).not.toContain('Poslednja recenzija')
   expect(kaktus.match(/još nema ocena/g)).toHaveLength(1)
+})
+
+test('pozdrav usred naručivanja nudi brze odgovore tekućeg koraka sa „nazad”', () => {
+  let n = k(POCETNO_STANJE, { intent: 'order', biljkaId: 2 })
+  n = k(n.stanje, { intent: 'quantity', kolicina: 2 })
+  const z = k(n.stanje, { intent: 'greet' })
+  expect(z.stanje).toEqual(n.stanje)
+  expect(z.odgovori[0].brzi).toContain('nazad')
+  expect(z.odgovori[0].brzi).toContain('ispočetka')
+})
+
+test('„nazad” iz izbora biljke vraća ranije pogotke pretrage; bez pretrage ide na početak', () => {
+  const s1 = k(POCETNO_STANJE, { intent: 'search', filter: { tipovi: ['sobna'] } })
+  const n = k(s1.stanje, { intent: 'order' })
+  expect(n.stanje.korak).toBe('nar_biljka')
+  const nazad = k(n.stanje, { intent: 'back' })
+  expect(nazad.stanje.korak).toBe('pretraga')
+  expect(nazad.stanje.pogoci).toEqual([1, 3])
+  expect(nazad.odgovori.at(-1)!.prilog).toMatchObject({ tip: 'plant_list' })
+  const bez = k(k(POCETNO_STANJE, { intent: 'order' }).stanje, { intent: 'back' })
+  expect(bez.stanje).toEqual(POCETNO_STANJE)
+})
+
+test('obrnut opseg cene: odgovor objašnjava da je opseg obrnut', () => {
+  const r = k(POCETNO_STANJE, { intent: 'search', filter: { cenaOd: 500, cenaDo: 300 } })
+  expect(r.stanje.pogoci).toEqual([])
+  expect(r.odgovori[0].tekst).toContain('Opseg cene je obrnut')
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

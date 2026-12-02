@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu. Završne ispravke: „od 2025” i „do 2026” su datumske granice, a ne cena; „od X do Y” se čita kao opseg.
  * (4) Uočena ograničenja ili greške: pregled je našao da „za sobu bez sunca” i „za iskusne” nisu prepoznati i da „kup” pogađa „kupus” i „kupatilo”; ispravljeno. Ispravka 2: zapis ovog bloka dopunjen.
  */
 
@@ -87,12 +87,30 @@ export function izvuciFilter(poruka: string, biljke: Biljka[]): Filter {
   if (naziv) filter.naziv = naziv[1]
   const ocena = uzmi(/\b(?:ocena|ocene|bar|najmanje)\s+(?:(?:ocena|bar|najmanje)\s+)?([1-5])\b/)
   if (ocena) filter.minOcena = Number(ocena[1])
-  const cenaDo = uzmi(/\b(?:do|ispod)\s+(\d+)\b/)
-  if (cenaDo) filter.cenaDo = Number(cenaDo[1])
-  const cenaOd = uzmi(/\b(?:od|preko|iznad)\s+(\d+)\b/)
-  if (cenaOd) filter.cenaOd = Number(cenaOd[1])
+  // Četvorocifren broj 2000–2099 posle „od” i „do” je godina (datumska granica), ne cena.
+  const jeGodina = (n: string) => /^20\d\d$/.test(n)
+  const raspon = uzmi(/\bod\s+(\d+)\s+do\s+(\d+)\b/)
+  if (raspon) {
+    if (jeGodina(raspon[1]) && jeGodina(raspon[2])) {
+      filter.datumOd = `${raspon[1]}-01-01`
+      filter.datumDo = `${raspon[2]}-12-31`
+    } else {
+      filter.cenaOd = Number(raspon[1])
+      filter.cenaDo = Number(raspon[2])
+    }
+  }
+  const doBroja = uzmi(/\b(do|ispod)\s+(\d+)\b/)
+  if (doBroja) {
+    if (doBroja[1] === 'do' && jeGodina(doBroja[2])) filter.datumDo = `${doBroja[2]}-12-31`
+    else filter.cenaDo = Number(doBroja[2])
+  }
+  const odBroja = uzmi(/\b(od|preko|iznad)\s+(\d+)\b/)
+  if (odBroja) {
+    if (odBroja[1] === 'od' && jeGodina(odBroja[2])) filter.datumOd = `${odBroja[2]}-01-01`
+    else filter.cenaOd = Number(odBroja[2])
+  }
   const godina = uzmi(/\b(20\d\d)\b/)
-  if (godina) {
+  if (godina && filter.datumOd === undefined && filter.datumDo === undefined) {
     filter.datumOd = `${godina[1]}-01-01`
     filter.datumDo = `${godina[1]}-12-31`
   }
