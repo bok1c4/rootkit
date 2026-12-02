@@ -57,3 +57,10 @@ Models: implementers and task reviewers `sonnet`; final review `fable` (Fable 5.
 - Ruling R18: the "(običnim jezikom: …)" sentence in every `opis` stays — spec demands a plain word beside every jargon term — cost if wrong: an `opis` search for "običnim" matches all plants (harmless).
 - Task 2: minor (carried into Zadatak 3 dispatch as small fixes): voda level vs nega text mismatch in Havortija and Tulipani; Mamilarija review date vs "procvetala u martu"; `tekst.ts` regex with literal combining chars → `̀-ͯ`; `tipovi` compared without `normalizuj` (agent in T8 passes catalog values, but normalize both sides anyway); weak TEKST test; catalog test missing checks (≥2 baštenska, ≥1 rezano cveće, all three price ranks, allowed ciljne grupe, unique šifre); `localeCompare('sr')` → `'sr-Latn'`; `!` assertions in closures.
 - Task 2: complete (commits cd5aa6f..233440c, review clean)
+- Task 3: review — Needs fixes: 2 Important (untrimmed username stored; profile rename orphans reservations and `aktivni`), 5 Minor.
+- Ruling R19: the username cannot be changed in the profile (it keys reservations and the active login); all other profile fields incl. password stay editable — cost if wrong: add a pure rename that migrates reservations and `aktivni`.
+- Ruling R20: Minor "elements of stored arrays are not shape-checked" is pulled into the fix round, because the plan's review focus #2 ("pokvaren ili prazan localStorage → bez bele strane") makes it load-bearing; same for `izmeni` copying arbitrary keys (cheap) and unknown `aktivni` → null — cost if wrong: a few extra lines.
+- Task 3: minor (deferred): email check accepts `a@@b.c`; phone accepts `+++++123456`; `sacuvaj` writes 4 keys non-atomically (prototype, acceptable).
+- Task 3: fix round 1/5 (4 addressed, 0 open; commits fb84686..72bbb59)
+- Task 3: minor (deferred): `jeSkupRecenzija` does not check numeric keys (values checked, no crash). Profile form (Zadatak 6) must show korisnickoIme read-only (R19).
+- Task 3: complete (commits 837556d..72bbb59, review clean after 1 fix round; includes Zadatak 2 minor fixes 12d9b7e)
