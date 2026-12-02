@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
  *     pregleda ga AI pregledač. Drugi završni pregled: ažuriran opis ograničenja (4).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: već prikazana obaveštenja i stare poruke agenta zadržavaju
  *     jezik na kome su nastali kad se jezik promeni (namerno ograničenje, opisano u ODBRANA.md,
  *     odeljak 11).
@@ -45,4 +46,11 @@ export function useJezik(): JezikVrednost {
   return v
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovaj kontekst čuva izabrani jezik (srpski ili engleski), pamti ga u localStorage-u i postavlja
+ * lang atribut dokumenta. AI ga je napisao u Zadatku 12. Treba da razumem obrazac konteksta:
+ * createContext, Provider sa useMemo vrednošću, i hook useJezik koji baca grešku van providera.
+ * Stabilna promeni funkcija (useCallback) sprečava nepotrebno renderovanje potrošača. Pre odbrane
+ * da proverim namerno ograničenje: već prikazana obaveštenja i stare poruke agenta zadržavaju jezik
+ * na kom su nastali, što je opisano u ODBRANA.md, odeljak 11.
+ */

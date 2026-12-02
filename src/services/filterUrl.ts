@@ -8,6 +8,7 @@
  *     pregledač. Zadatak 7: izvezen broj, dodat obrnutiOpsezi iz Katalog.tsx, odbačene negativne
  *     cene, necela ocena i duplikati tipova. Zadatak 12: aktivniFilteri i obrnutiOpsezi primaju
  *     opcioni jezik.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: negativne cene, necela ocena i duplirani
  *     tipovi iz adrese bili su prihvaćeni, a obrnutiOpsezi je bio u prikazu bez testa; ispravljeno
  *     u Zadatku 7.
@@ -129,4 +130,10 @@ export function aktivniFilteri(f: Filter, jezik: Jezik = 'sr'): AktivniFilter[] 
   return lista
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovaj fajl pretvara Filter u adresu i nazad, a pretraga u katalogu zato živi u URL-u. AI ga je
+ * napisao u Zadatku 5, a u Zadatku 7 su odbačene negativne cene, necela ocena i duplikati tipova, a
+ * obrnutiOpsezi je izdvojen sa testom. Treba da razumem filterIzAdrese: svaka neispravna vrednost
+ * se tiho ignoriše, pa ručno kucana adresa ne ruši stranicu. Zato dugme Nazad vraća prethodnu
+ * pretragu. Pre odbrane treba da probam nekoliko pokvarenih adresa.
+ */

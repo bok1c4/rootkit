@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija):
  *     engleski prevod rečnika iz sr.ts; pregleda ga AI pregledač. Drugi završni pregled: engleske
  *     navodnike za recenziju u korpi; rang cene se svuda piše „low/mid/high range”.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -424,4 +425,10 @@ export const en: Recnik = {
   },
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovo je engleski rečnik interfejsa, prevod rečnika iz sr.ts. AI ga je preveo u Zadatku 12, a u
+ * drugom završnom pregledu ispravljeni su navodnici za recenziju u korpi i rang cene se svuda piše
+ * „low/mid/high range”. Treba da razumem da je ovaj objekat tipiziran kao Recnik iz srpskog
+ * rečnika, pa prevod ne može da izostavi ključ, i zašto je množina ručna funkcija kolicinski. Pre
+ * odbrane treba da pređem ekrane na engleskom i potražim tekst koji je ostao na srpskom.
+ */

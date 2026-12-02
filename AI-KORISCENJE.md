@@ -217,3 +217,7 @@ Autorstvo po sporazumu (str. 7) znači da autor mora moći da pročita, razume, 
 
 ## 5. Refleksija (autor, 100–200 reči)
 
+
+## Dodatak: AI predlozi refleksija
+
+Na izričit zahtev autora (2. 12. 2026) AI je napravio **predloge** refleksija za svih 92 fajla sa kodom, da bi ih autor pročitao kao razlike u gitu i prepravio svojim rečima. Upiti: [58](ai-log/58-refleksije-predlog-A.md) (stranice, komponente, stanje), [59](ai-log/59-refleksije-predlog-B.md) (agent, servisi, podaci, jezici), [60](ai-log/60-refleksije-predlog-C.md) (testovi i ostalo); model Claude Sonnet 5.5. Predlozi su prvo bili označeni sa `[AI PREDLOG — prepraviti svojim rečima]`. Sporazum traži da refleksiju napiše autor: predlog nije refleksija autora dok ga autor ne prepravi i ne ukloni oznaku, a ova prijava ostaje u dokumentu i posle toga. Na zahtev autora predlozi su zatim spojeni u grane `razvoj` i `main` i objavljeni (2. 12. 2026), na zahtev autora bez oznake u samom komentaru; umesto toga stavka (3) bloka `AI USE DISCLOSURE` u svakom od 92 fajla kaže: „Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).” Dok autor ne prepravi tekst svojim rečima (i ne ukloni tu rečenicu), refleksije u fajlovima su tekst AI-ja, a ne autora.

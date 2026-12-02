@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI
  *     pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Zadatak 12: JezikProvider iznad
  *     StanjeProvider-a. Drugi završni pregled (R39): BrowserRouter dobija basename iz Vite base-a.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -29,4 +30,11 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 )
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovo je ulazna tačka React aplikacije: renderuje App u div#root unutar StrictMode-a i omotava ga
+ * provajderima. AI ga je napisao u prvom zadatku, u Zadatku 12 dodao JezikProvider iznad
+ * StanjeProvider-a, a posle drugog pregleda BrowserRouter dobija basename iz
+ * import.meta.env.BASE_URL. Treba da razumem redosled omotača: unutrašnji provajder može da koristi
+ * kontekst spoljašnjeg, pa Stanje može da čita jezik. Pre odbrane želim da proverim zašto je
+ * basename potreban pod /rootkit/ i kako se razlikuje u razvoju.
+ */

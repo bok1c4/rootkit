@@ -9,6 +9,7 @@
  *     lažnim (vi.stubGlobal); nijedan pravi server se ne kontaktira. Zadatak 13: test da upit
  *     sadrži jezik interfejsa i nazive biljaka na oba jezika. Zadatak 14: uklonjena slaba provera
  *     toContain('en').
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -185,4 +186,11 @@ test('ChatService prosleđuje ime korisnika', async () => {
   expect(r.odgovori[0].tekst).toContain('Prijavljeni ste kao Ana.')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovi testovi štite vezu sa Ollamom bez ijednog pravog servera: fetch je zamenjen lažnim preko
+ * vi.stubGlobal. AI ih je napisao u Zadatku 8, a pregled je dodao nalaze, pa je u Zadatku 14
+ * uklonjena slaba provera toContain('en'). Vredi objasniti test da bez odgovora za 8 sekundi zahtev
+ * prekida AbortController, uz lažne tajmere. Treba da razumem i da pravila idu prva, a Ollama samo
+ * kad pravila ne razumeju poruku. Pre odbrane želim da proverim da adresa profesorovog servera
+ * nigde ne postoji u kodu.
+ */

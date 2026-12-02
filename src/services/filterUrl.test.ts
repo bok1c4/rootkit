@@ -8,6 +8,7 @@
  *     pregledač. Zadatak 7: testovi za negativne cene, necelu ocenu, duplikate tipova, broj i
  *     obrnute opsege. Zadatak 12: testovi prilagođeni ključevima grešaka i dopunjeni engleskim
  *     primerima.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -152,4 +153,11 @@ describe('aktivniFilteri', () => {
   })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovi testovi štite pretvaranje filtera u adresu i nazad, na čemu se zasniva pretraga: filter je
+ * URL, pa dugme Nazad vraća prethodnu pretragu. AI ih je napisao u Zadatku 5, a u Zadatku 7 dodao
+ * negativne cene, necelu ocenu, duplikate tipova i obrnute opsege. Vredi objasniti test da filter
+ * prolazi kroz adresu i vraća se isti, jer dokazuje da nema gubitka. Treba da razumem da nevažeće
+ * vrednosti iz adrese otpadaju, a ne ruše aplikaciju. Pre odbrane želim da proverim šta
+ * obrnutiOpsezi tačno vraća.
+ */

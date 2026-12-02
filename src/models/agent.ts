@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI
  *     pregledač. Ispravka 1: polje prethodniFilteri. Završne ispravke: login_required ima oznaku
  *     nastavi.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 8: „nazad” je brisao celu pretragu, pa je
  *     dodato polje prethodniFilteri (ispravka 1).
  */
@@ -53,4 +54,10 @@ export interface Odgovor {
   brzi?: string[]
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovde su tipovi agenta: Namera, StanjeAgenta, Prilog i Odgovor. AI ih je napisao u Zadatku 8, a
+ * pregled je našao da „nazad” briše celu pretragu, pa je dodato polje prethodniFilteri. Treba da
+ * razumem Namera kao discriminated union: polje intent određuje koja su ostala polja dostupna, pa
+ * switch po intent proverava svaki slučaj. Korak je mala mašina stanja za naručivanje. Pre odbrane
+ * treba da znam da nabrojim sve namere i objasnim kako se dodaje nova.
+ */

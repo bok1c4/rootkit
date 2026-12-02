@@ -9,6 +9,7 @@
  *     pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto.
  *     Završne ispravke: odjava briše zapamćenu nameru prijave. Zadatak 12: biljke se prevode
  *     (biljkeNaJeziku) po izabranom jeziku; greška profila je ključ.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne
  *     identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije
  *     testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
@@ -197,4 +198,11 @@ export function useObavestenja(): ObavestenjaVrednost {
   if (v === null) throw new Error('useObavestenja se mora koristiti unutar <StanjeProvider>.')
   return v
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Stanje.tsx je glavni kontekst aplikacije: korisnici, korpa, recenzije i funkcije koje ih menjaju.
+ * AI ga je napisao u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts radi
+ * testiranja, a funkcije konteksta stabilizovane sa useCallback i useMemo. Treba da razumem zašto
+ * funkcije čitaju stanje preko ref-a trenutno i zašto se „Poništi” brisanja radi preko
+ * vratiObrisano. Pre odbrane proveriti neispravljeno: „Ime P.” nije testirano, a crypto.randomUUID
+ * traži siguran kontekst.
+ */

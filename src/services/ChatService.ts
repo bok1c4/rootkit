@@ -8,6 +8,7 @@
  *     pregledač. Ispravka 1: ime korisnika; Ollama ne sme da potvrdi, zada količinu ili
  *     preuzimanje. Zadatak 13: okolina.jezik; upozorenje Ollame iz rečnika agenta; jezik se
  *     prosleđuje agentu i Ollami.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 8: ime korisnika nije stizalo do agenta, a
  *     Ollama je mogla da potvrdi rezervaciju; ispravljeno.
  */
@@ -55,4 +56,10 @@ async function handleUserInput(poruka: string, okolina: Okolina): Promise<Ishod>
 
 export const ChatService = { handleUserInput }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * ChatService.handleUserInput je ulaz agenta: poruka prolazi kroz prepoznavanje namere, a zatim
+ * kroz sledeći korak razgovora. AI je ispravio da ime korisnika stigne do agenta i da Ollama ne sme
+ * da potvrdi rezervaciju, zada količinu ili preuzimanje. Treba da razumem redosled: prvo pravila, a
+ * Ollama samo kad pravila vrate nlu_fallback, uz try/catch koji pravi upozorenje umesto rušenja.
+ * Pre odbrane treba da objasnim zašto model nikad ne sme da potvrdi.
+ */

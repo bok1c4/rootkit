@@ -9,6 +9,7 @@
  *     ispravke: kućice, izbor i datumi se primenjuju odmah (tekst i cena na „Primeni”/Enter),
  *     datumi jedan ispod drugog, primer u nagoveštaju je „poklon”. Zadatak 12: UI tekstovi
  *     prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: duplirana pomoćna funkcija za broj;
  *     ispravljeno u Zadatku 7.
  */
@@ -201,4 +202,10 @@ export default function Filteri({ filter, tipovi, ciljneGrupe, naPrimeni }: Prop
     </form>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Komponenta je obrazac za pretragu kataloga po svim kriterijumima. AI ga je napisao u Zadatku 5;
+ * posle pregleda koristi broj() iz filterUrl.ts umesto sopstvene kopije, a kućice, izbor i datumi
+ * se primenjuju odmah. Treba da razumem nacrt: polja čuvaju tekst u stanju, a uFilter() ga pretvara
+ * u Filter, pa tek onda ide u adresu. Tekstualna polja idu na „Primeni” ili Enter. Pre odbrane da
+ * proverim kako se nacrt usklađuje kad se adresa promeni spolja, jer je taj deo komplikovan.
+ */

@@ -11,6 +11,7 @@
  *     srpskom i engleskom. Zadatak 13: kartica i uvod koriste jezik poruke, pa stara poruka ostaje
  *     na jeziku na kome je napisana. Zadatak 14: omotač poruke ima lang jezika poruke, a tekst
  *     linka „otvori biljku” je iz rečnika tog jezika.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: posle prijave iz panela korisnik je
  *     završavao na /profil, a „Otvori korpu” se prikazivao i kad rezervacija nije uspela;
  *     ispravljeno; sitno, nije ispravljeno: uvod() izdvaja blokove biljaka poređenjem teksta
@@ -109,4 +110,10 @@ export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Poruka crta jedan red razgovora sa sudo agentom: tekst, kartice biljaka, veze „Otvori korpu” i
+ * „Prijavi se” i brze odgovore. AI je ispravio da se „Otvori korpu” prikazuje samo kad je
+ * rezervacija uspela i da „Prijavi se” pamti trenutnu stranicu. Treba da razumem da komponenta samo
+ * prikazuje odgovor kao podatak, bez dangerouslySetInnerHTML. Funkcija uvod() odvaja uvod od
+ * blokova biljaka poređenjem teksta, što je krhko i bez testa, pa to moram da proverim.
+ */

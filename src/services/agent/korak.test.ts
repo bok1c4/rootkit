@@ -9,6 +9,7 @@
  *     …” posle „nazad”, bez duplog reda bez ocena. Završne ispravke: testovi za pozdrav usred
  *     naručivanja, „nazad” iz izbora biljke i obrnut opseg. login_required iz potvrde nosi nastavi:
  *     true; „ko sam ja” ne.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -285,4 +286,11 @@ test('obrnut opseg cene: odgovor objašnjava da je opseg obrnut', () => {
   expect(r.odgovori[0].tekst).toContain('Opseg cene je obrnut')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovi testovi štite dijalog agenta sudo, funkciju sledeciKorak: pretragu, tok naručivanja (biljka,
+ * količina, preuzimanje, potvrda), „nazad” i prijavu gosta. AI ih je napisao u Zadatku 8, prvo
+ * testove pa kod, a pregled je dodao slučajeve za „nazad”, pozdrav usred naručivanja i obrnut
+ * opseg. Treba da razumem stanje kao mali automat: isti ulaz u drugom koraku daje drugi ishod.
+ * Vredi objasniti test da svaki odgovor ima brzi odgovor. Pre odbrane želim da proverim da
+ * sledeciKorak nikad sam ne pravi rezervaciju.
+ */

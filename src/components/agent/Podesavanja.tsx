@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI
  *     pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i
  *     engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: sitno, nije ispravljeno: adresa servera se
  *     ne trimuje pri unosu.
  */
@@ -66,4 +67,10 @@ export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
     </section>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovo je odeljak u panelu u kome se uključuje Ollama i unose adresa servera i model. AI ga je
+ * generisao u Zadatku 9, a u Zadatku 12 su tekstovi prebačeni u rečnik. Treba da razumem useId:
+ * svaki label je vezan za svoje polje preko htmlFor, a aria-describedby povezuje objašnjenje sa
+ * kvačicom. Kvačica je onemogućena dok model nije upisan. Pregled je našao da se adresa ne trimuje
+ * pri unosu; to nije ispravljeno, pa treba da znam da to kažem na odbrani.
+ */

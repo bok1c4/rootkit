@@ -23,6 +23,7 @@
  *     znak ispred dugmeta sudo. Zadatak 12: stil prekidača jezika (.jezik-prekidac). Drugi završni
  *     pregled: okvir „Samo za demonstraciju” u korpi ima sopstveni raspored u redu (.demo-stavka),
  *     pa nema praznog prostora od 260 px posle prelaska .demo-okvir na kolonu.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 1: pravila td:first-child i
  *     body{overflow-x:hidden} kvarila su izgled (više ne postoje); pregled Zadatka 4: nedostajao je
  *     završni komentar za refleksiju (ispravljeno); Zadatak 10 (snimanje ekrana): polje „Do” za
@@ -1105,4 +1106,11 @@ fieldset.grupa > label:not(.red) {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovo je ručno pisan CSS cele aplikacije, na promenljivama --bg, --panel, --ink, --mute, --line i
+ * --acc iz mockupa. AI ga je napisao u prvom zadatku i dopunjavao uz svaku stranicu; pregledi su
+ * uklonili pravila koja su kvarila izgled, a posle provere u pregledaču indikator agenta je
+ * ispravljen jer je bio jedva vidljiv. Treba da razumem kako @media (max-width: 900px) i pomeranje
+ * sadržaja uz otvoren panel sprečavaju preklapanje, kao i :focus-visible za tastaturu. Pre odbrane
+ * želim da proverim kontrast i izgled na 900 px.
+ */

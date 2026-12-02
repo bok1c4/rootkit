@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
  *     pregleda ga AI pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -60,4 +61,11 @@ test('engleski opisi su stvarno engleski (bez srpskih slova)', () => {
   }
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovi testovi štite prevod kataloga: srpske biljke ostaju netaknute, a svaka engleska ima neprazne
+ * tekstove i isti broj recenzija. AI ih je napisao u Zadatku 12 uz srpsku i englesku verziju. Vredi
+ * objasniti test da su engleski opisi stvarno engleski, bez srpskih slova sa dijakriticima, jer
+ * hvata zaboravljen neprevedeni tekst. Treba da razumem da pretraga po nazivu gleda tekstove
+ * izabranog jezika. Pre odbrane želim da proverim ograničenje iz dokumentacije: slobodne reči iz
+ * opisa i recenzija porede se samo sa tekstom na jeziku interfejsa.
+ */

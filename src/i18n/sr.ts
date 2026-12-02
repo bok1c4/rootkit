@@ -10,6 +10,7 @@
  *     dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik;
  *     TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService. Drugi završni pregled: navodnici oko
  *     recenzije u korpi iz rečnika; podnožje: „Vraćaju se demo nalozi”.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -434,4 +435,10 @@ export const sr = {
 
 export type Recnik = typeof sr
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovo je srpski rečnik celog interfejsa: naslovi, oznake, poruke grešaka i obaveštenja, sabrani u
+ * jedan objekat iz komponenti i pogleda. AI ga je napravio u Zadatku 12, a kasnije ispravljeno je
+ * da navodnici oko recenzije u korpi dolaze iz rečnika. Treba da razumem da je Recnik tip izveden
+ * iz ovog objekta (typeof sr), pa je on izvor ključeva za engleski. Pre odbrane treba da probam da
+ * dodam jedan novi tekst u oba rečnika i vidim šta kompajler traži.
+ */

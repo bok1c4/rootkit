@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI
  *     pregledač. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI
  *     tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -86,4 +87,10 @@ export default function Profil() {
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Profil prikazuje podatke prijavljenog korisnika i omogućava izmenu preko FormaKorisnika, uz
+ * odjavu. AI ga je napisao u Zadatku 6, bez uočenih ograničenja. Treba da razumem redosled u
+ * odjaviSe(): prvo navigate('/'), pa odjava(), da Zasticeno ne bi vratio na prijavu. Korisničko ime
+ * je samo za čitanje (R19), jer njime se vezuju rezervacije. Lozinka se prikazuje kao tačkice. Pre
+ * odbrane da proverim da li bih znao da dodam novo polje profila kroz model, validaciju i prikaz.
+ */

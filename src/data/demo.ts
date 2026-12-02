@@ -8,6 +8,7 @@
  *     pregledač. Zadatak 11: još tri demo korisnika (marko, jelena, stefan) i njihove rezervacije.
  *     Drugi završni pregled: rezervaciji marko-2 uklonjena je recenzija (nije bila i u recenzijama
  *     biljke 5), pa je ona pristigla i neocenjena i može se oceniti u demonstraciji.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -137,4 +138,10 @@ export const DEMO_REZERVACIJE: Rezervacija[] = [
   },
 ]
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovaj fajl sadrži demo korisnike i njihove rezervacije, među kojima je i nalog demo / demo123. AI
+ * ga je napisao u Zadatku 3, u Zadatku 11 dodao tri korisnika, a u drugom završnom pregledu
+ * rezervaciji marko-2 je uklonjena recenzija da bi se mogla oceniti na odbrani. Treba da razumem
+ * koji status rezervacije dozvoljava koju radnju (izmena, brisanje, ocenjivanje). Pre odbrane treba
+ * da prođem svaki demo nalog i proverim da prikazi korpe odgovaraju ovim podacima.
+ */

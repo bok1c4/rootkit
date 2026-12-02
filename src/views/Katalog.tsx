@@ -12,6 +12,7 @@
  *     tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi završni
  *     pregled: filtrira se sa filtrirajBiljke, pa naziv u adresi (?naziv=) pogađa biljku na oba
  *     jezika.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: logika obrnutih opsega bila je u prikazu i
  *     bez testa; premeštena u services/filterUrl.ts u Zadatku 7.
  */
@@ -117,4 +118,11 @@ export default function Katalog() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Katalog prikazuje rezultate pretrage sa filterima, aktivnim oznakama i porukom kad nema
+ * rezultata. AI ga je zamenio pravim katalogom u Zadatku 5; posle pregleda je obrnutiOpsezi
+ * premešten u services/filterUrl.ts, jer logika nije imala test. Treba da razumem da je filter u
+ * adresi: filterIzAdrese čita URL, filtrirajBiljke daje rezultat, a primeni() ažurira parametre, pa
+ * „nazad” vraća prethodnu pretragu. Pre odbrane da proverim kako bih dodao novi kriterijum, što
+ * ODBRANA.md opisuje.
+ */

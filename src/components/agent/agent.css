@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana (pravac A iz
  *     mockupa); pregleda ga AI pregledač. Ispravka 1 Zadatka 9: širina panela, REFLEKSIJA.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: panel je ispod 1200 px prekrivao sadržaj, a
  *     nedostajao je završni komentar za refleksiju; ispravljeno.
  */
@@ -189,4 +190,10 @@
 .agent-unos .agent-prefiks {
   color: var(--acc);
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovaj CSS daje panelu agenta izgled terminala (pravac A iz mockupa) sa sopstvenim promenljivim
+ * bojama koje važe samo unutar panela. AI je napisao stilove u Zadatku 9, a u pregledu je našao da
+ * panel ispod 1200 px prekriva sadržaj, pa je širina ispravljena. Treba da razumem kako promenljive
+ * deklarisane na .agent-panel (pozadina, tekst, akcenat) zamenjuju one iz glavne teme samo za decu
+ * panela. Pre odbrane treba da proverim na 900 px da nema preklapanja ni horizontalnog skrola.
+ */

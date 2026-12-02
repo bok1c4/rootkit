@@ -10,6 +10,7 @@
       12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri
       biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService. Drugi završni
       pregled (R39): favicon preko %BASE_URL%, da radi pod /rootkit/.
+      Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
   (4) Uočena ograničenja ili greške: pregled Zadatka 1: naslov stranice (<title>) je bio isti na
       svim ekranima; ispravljeno kasnije, svaka stranica postavlja svoj naslov preko useNaslov.
 -->
@@ -25,4 +26,11 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-<!-- REFLEKSIJA (autor, 50–100 reči): -->
+<!-- REFLEKSIJA (autor, 50–100 reči):
+  Ovo je ulazna HTML stranica Vite aplikacije: sadrži prazan div#root, učitava src/main.tsx i
+  postavlja jezik dokumenta. AI ju je generisao u prvom zadatku; posle pregleda naslov je postao
+  posebno po stranici (useNaslov), jezik je sr-Latn, a favicon ide preko %BASE_URL%, da radi pod
+  /rootkit/. Treba da razumem zašto je baš ovde jedino mesto na kom React ulazi u stranicu i šta
+  radi %BASE_URL%. Pre odbrane želim da proverim ikonicu i putanje u izgrađenoj verziji, a ne samo u
+  razvojnom serveru.
+-->

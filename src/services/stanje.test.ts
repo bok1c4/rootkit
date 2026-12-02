@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u ispravci Zadatka 4 posle pregleda;
  *     pregleda ga AI pregledač. Završne ispravke: test dva uzastopna brisanja i „Poništi”.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -94,4 +95,11 @@ test('registracija prijavljuje novog korisnika (sa sačuvanim, očišćenim imen
   // neispravna registracija (zauzeto ime) ništa ne menja
   expect(reducer(s, { tip: 'registracija', korisnik: { ...ana, korisnickoIme: demo } })).toBe(s)
 })
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovi testovi štite reducer: čistu funkciju koja od stanja i događaja pravi novo stanje. AI ih je
+ * napisao posle pregleda u ispravci Zadatka 4, a u završnim ispravkama dodao dva uzastopna brisanja
+ * i „Poništi”. Vredi objasniti test da brisanje pa vratiObrisano vraća stavku na isto mesto, a
+ * drugi poziv ne pravi duplikat, jer se tada vraća isto stanje. Treba da razumem toBe nad
+ * referencom: nepromenjeno stanje je isti objekat. Pre odbrane želim da proverim zašto tuđa
+ * rezervacija ostaje netaknuta.
+ */

@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
  *     pregleda ga AI pregledač. Zadatak 13: dodat sviNazivi (nazivi biljke na oba jezika).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -40,4 +41,10 @@ export function sviNazivi(b: Biljka): string[] {
   return [...new Set([b.naziv, srpski, engleski].filter((n) => n !== undefined))]
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovaj fajl vraća biljke sa tekstovima na izabranom jeziku i sve nazive jedne biljke. AI ga je
+ * napisao u Zadatku 12, a u Zadatku 13 dodao sviNazivi da agent prepozna biljku na oba jezika.
+ * Treba da razumem da za srpski vraća izvorne podatke, a za engleski kopira biljku operatorom
+ * spread i menja samo tekstove, pa originalni niz ostaje nepromenjen. Recenzije se uparuju po
+ * indeksu, što pada ako redosled u prevodu nije isti. Pre odbrane treba to da proverim.
+ */

@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI
  *     pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i
  *     engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -75,4 +76,10 @@ export default function Ocena(props: Props) {
     </span>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Komponenta ima dve namene: prikaz prosečne ocene kao listića uz „4,6 / 5 (23 ocene)” i izbor
+ * ocene 1–5 u dijalogu. AI ju je napisao u Zadatku 4, bez uočenih grešaka. Treba da razumem tip
+ * Props kao uniju: polje izbor razlikuje prikaz od izbora, pa TypeScript traži samo odgovarajuće
+ * propove. Izbor je grupa radio dugmadi u fieldset-u sa legend-om. Pre odbrane proveriti zašto se
+ * prosek zaokružuje sa Math.round za listiće, a u tekstu ostaje tačan broj.
+ */

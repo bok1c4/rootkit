@@ -9,6 +9,7 @@
  *     pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju).
  *     Ispravka 1: Escape zatvara panel samo kad je fokus u panelu. Zadatak 12: UI tekstovi
  *     prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: Zadatak 11: pri podrazumevano otvorenom panelu pozdrav se
  *     pojavljivao dvaput u StrictMode-u i Escape je zatvarao panel sa cele stranice; ispravljeno
  *     (pozdrav jednom; Escape samo kad je fokus u panelu, R36).
@@ -133,4 +134,10 @@ export default function Panel() {
     </aside>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Panel je bočni terminal sa sudo agentom: poruke, polje za unos i dugme za podešavanja. AI ga je
+ * napravio u Zadatku 9, a kasnije je ispravljeno da se pozdrav ne ponavlja u StrictMode-u i da
+ * Escape zatvara panel samo kad je fokus u njemu. Moram da objasnim useEffect za Ctrl+K i Escape i
+ * zašto se listener skida u povratnoj funkciji. Pre odbrane treba da probam sam da vratim fokus u
+ * polje nakon odgovora i da vidim šta radi vratiFokus.
+ */

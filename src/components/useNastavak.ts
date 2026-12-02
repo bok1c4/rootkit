@@ -8,6 +8,7 @@
  *     pregledač. Ispravljeno posle pregleda: namera se više ne vezuje za router state, a pravilo
  *     dodavanja je u rezervacije.ts. Ispravka 2 posle pregleda: dodata OBJASNJENJA_REGISTRACIJA.
  *     Zadatak 12: objašnjenja prijave premeštena u rečnik, tekstovi kroz t.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da se rezervacija gubi ako gost na prijavu
  *     stigne bez router state-a; ispravljeno; na registraciji je objašnjenje glasilo „Prijavite
  *     se”; ispravljeno; sitno, nije ispravljeno: nepotrošena namera izvršila bi se i pri mnogo
@@ -55,4 +56,11 @@ export function useNastavak(podrazumevano: string) {
   }, [aktivni, biljke, rezervacije, rezervisi, obavesti, navigate, podrazumevano, jezik, t])
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Hook koriste Prijava i Registracija: čim postoji prijavljen korisnik, izvršava zapamćenu
+ * rezervaciju gosta i vraća ga na stranicu sa koje je krenuo. AI ga je napisao u Zadatku 6; pregled
+ * je našao da se rezervacija gubi kad nema router state-a, pa se namera sada čuva u sessionStorage.
+ * Treba da razumem zašto se izvršava u efektu i zašto ref obradjeno štiti od dvostrukog izvršavanja
+ * u StrictMode-u. Pre odbrane proveriti neispravljeno: stara namera bi se izvršila i pri mnogo
+ * kasnijoj prijavi.
+ */

@@ -11,6 +11,7 @@
  *     (koristi je rečnik). Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u
  *     src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za
  *     jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -40,4 +41,10 @@ export function mnozinaBiljaka(n: number): string {
 export function mnozinaBiljakaAkuzativ(n: number): string {
   return `${n} ${oblik(n, 'biljku', 'biljke', 'biljaka')}`
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči):
+ * Ovde je srpska množina: oblik(n, jedan, malo, mnogo) bira oblik reči uz broj. AI ga je napisao u
+ * Zadatku 4, a kasnije dodao mnozinaBiljaka i akuzativ; nije bilo grešaka u pregledu. Treba da
+ * razumem pravilo: 1, 21, 31 (ali ne 11) daju prvi oblik, 2 do 4 (ali ne 12 do 14) drugi, a ostalo
+ * treći. Za reč „ocena” prvi i treći oblik su isti. Pre odbrane treba da navedem tri broja, na
+ * primer 11, 22 i 25, i oblike za njih.
+ */
