@@ -1,0 +1,1083 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama. Ispravka Zadatka 10: kolone .dva sa minmax(0, 1fr) (polje „Do” za datum ne izlazi iz okvira), dugmad profila uz levu ivicu. Završne ispravke: oznaka .polje > label bez .red (razmak uz kućice), polja za datum jedno ispod drugog (.dva.datumi). Zadatak 11: indikator agenta uz dugme sudo, lista demo naloga. Ispravka 1: indikator je samostalan znak ispred dugmeta sudo. Zadatak 12: stil prekidača jezika (.jezik-prekidac). Drugi završni pregled: okvir „Samo za demonstraciju” u korpi ima sopstveni raspored u redu (.demo-stavka), pa nema praznog prostora od 260 px posle prelaska .demo-okvir na kolonu.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 1: pravila td:first-child i body{overflow-x:hidden} kvarila su izgled (više ne postoje); pregled Zadatka 4: nedostajao je završni komentar za refleksiju (ispravljeno); Zadatak 10 (snimanje ekrana): polje „Do” za datum izlazilo je iz okvira filtera na širini 1280; ispravljeno u ispravci Zadatka 10; Zadatak 11 (provera u pregledaču): indikator agenta je bio jedva vidljiv (tamni potezi na zelenom dugmetu); ispravljeno (R36).
+ */
+
+:root {
+  --bg: #f5f4ee;
+  --panel: #ffffff;
+  --ink: #1b2320;
+  --mute: #5f6b66;
+  --line: #d3d7cf;
+  --acc: #1c7448;
+  --acc-ink: #ffffff;
+  --font: system-ui, "Segoe UI", sans-serif;
+  --mono: Consolas, "Cascadia Mono", monospace;
+  --r: 6px;
+  --r2: 4px;
+  --r3: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+a {
+  color: var(--acc);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 20px 0 8px;
+  font-size: 20px;
+}
+
+h3 {
+  margin: 22px 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.mute {
+  color: var(--mute);
+}
+
+/* ---- kostur ---- */
+.aplikacija {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sadrzaj {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 22px 24px;
+  min-width: 0;
+}
+
+.zaglavlje {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo b {
+  color: var(--acc);
+}
+
+.brza-pretraga {
+  flex: 1;
+  min-width: 120px;
+}
+
+.zaglavlje nav {
+  display: flex;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.zaglavlje nav a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.zaglavlje nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.zaglavlje nav a.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.podnozje {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+}
+
+/* ---- polje i oznaka polja ---- */
+label {
+  font-weight: 600;
+}
+
+/* Oznaka iznad polja: u okviru .polje; oznake uz potvrdne kućice i radio dugmad ostaju u redu. */
+.polje > label:not(.red) {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.brza-pretraga label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  border-radius: var(--r2);
+}
+
+input::placeholder {
+  color: var(--mute);
+}
+
+/* ---- dugme ---- */
+button,
+.dugme {
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 18px;
+  border: 1px solid var(--acc);
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-radius: var(--r2);
+  cursor: pointer;
+}
+
+button:hover,
+.dugme:hover {
+  filter: brightness(1.12);
+}
+
+button.sporedno,
+.dugme.sporedno {
+  background: transparent;
+  color: var(--acc);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sudo-dugme {
+  font-family: var(--mono);
+}
+
+/* indikator agenta i dugme sudo stoje zajedno i ne razdvajaju se pri prelomu zaglavlja */
+.sudo-grupa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* prekidač jezika SR / EN u zaglavlju (Zadatak 12): dva spojena dugmeta, izabrani je popunjen */
+.jezik-prekidac {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.jezik-prekidac button {
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  border-radius: 0;
+}
+
+.jezik-prekidac button:first-child {
+  border-radius: var(--r2) 0 0 var(--r2);
+}
+
+.jezik-prekidac button:last-child {
+  border-radius: 0 var(--r2) var(--r2) 0;
+  margin-left: -1px;
+}
+
+.jezik-prekidac button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.jezik-prekidac button[aria-pressed='true'] {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+
+/* ---- oznaka (tag) ---- */
+.oznaka {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r3);
+  font-size: 12px;
+  color: var(--mute);
+  font-family: var(--mono);
+}
+
+/* ---- tabela ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+th {
+  text-align: left;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+table.spec th[scope='row'] {
+  color: var(--mute);
+  width: 40%;
+  border-right: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .zaglavlje {
+    gap: 12px;
+    padding: 12px;
+  }
+  .sadrzaj {
+    padding: 14px 12px 20px;
+  }
+}
+
+/* ---- zajedničke komponente (Zadatak 4) ---- */
+.samo-citac {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* značka sa brojem uz Korpu */
+.znacka {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ocena: listići */
+.ocena {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ocena-listici {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.list {
+  width: 16px;
+  height: 16px;
+  color: var(--acc);
+}
+
+/* biranje ocene: radio dugmad sakrivena vizuelno, ali dostupna tastaturom */
+.ocena-izbor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ocena-izbor legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.ocena-izbor label {
+  position: relative;
+  cursor: pointer;
+}
+
+.ocena-izbor input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ocena-stavka {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--mute);
+  border-radius: var(--r2);
+  background: var(--panel);
+}
+
+.ocena-izbor input:checked + .ocena-stavka {
+  border-color: var(--acc);
+  font-weight: 700;
+}
+
+.ocena-izbor input:focus-visible + .ocena-stavka {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.ocena-izbor .list {
+  width: 18px;
+  height: 18px;
+}
+
+/* status: boja i tekst (uz znak), kontrast teksta bar 7:1 */
+.status {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: var(--r3);
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-rezervisano {
+  background: #fff1cc;
+  color: #6b4200;
+}
+
+.status-pristiglo {
+  background: #dff3e7;
+  color: #14532d;
+}
+
+.status-otkazano {
+  background: #fde8e8;
+  color: #8b1e1e;
+}
+
+/* obaveštenja */
+.obavestenja {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.obavestenje {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: var(--r);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.obavestenje > span {
+  flex: 1;
+  min-width: 140px;
+}
+
+.obavestenje button {
+  padding: 4px 12px;
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.obavestenje button.obavestenje-zatvori {
+  padding: 2px 9px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.obavestenje :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* potvrda (dijalog) */
+.potvrda {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  border-radius: var(--r);
+}
+
+.potvrda::backdrop {
+  background: rgba(27, 35, 32, 0.55);
+}
+
+.potvrda h2 {
+  margin-top: 0;
+}
+
+.potvrda-dugmad {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* crtež biljke na milimetarskom papiru */
+.crtez {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  aspect-ratio: 150 / 190;
+  background: var(--panel);
+  color: var(--acc);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+
+/* merač nivoa 1–5 */
+.merac {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merac-traka {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.merac-traka span {
+  width: 18px;
+  height: 10px;
+  border: 1px solid var(--mute);
+  border-radius: 2px;
+}
+
+.merac-traka span.puno {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+/* ---- Zadatak 5: kartice, katalog, filteri, stranica biljke, dijalog rezervacije ---- */
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--acc);
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.greska,
+.upozorenje {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border: 1px solid #8b1e1e;
+  border-radius: var(--r2);
+  background: #fde8e8;
+  color: #8b1e1e;
+  font-weight: 600;
+}
+
+.polje {
+  margin-bottom: 14px;
+}
+
+fieldset.grupa {
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+
+fieldset.grupa legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+fieldset.grupa > label:not(.red) {
+  display: block;
+  margin: 6px 0 4px;
+}
+
+.red {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  font-weight: 400;
+}
+
+.dva {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.dva.datumi {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dva input {
+  width: 100%;
+  min-width: 0;
+}
+
+.dva input[type='date'] {
+  padding-inline: 8px;
+  font-size: 14px;
+}
+
+.dva label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.putanja {
+  margin-bottom: 12px;
+  color: var(--mute);
+}
+
+/* kartica biljke */
+.mreza-kartica {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.kartica {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.kartica-slika {
+  display: block;
+}
+
+.kartica-sifra {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+
+.kartica-naziv {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+.kartica-naziv a {
+  color: var(--ink);
+}
+
+.oznake,
+.oznake-red {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartica-cena {
+  font-size: 16px;
+}
+
+.kartica-dugmad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.dugme {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.dugme:not(.sporedno) {
+  color: var(--acc-ink);
+}
+
+/* katalog */
+.katalog {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.filteri {
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.filteri h2 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.aktivni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.oznaka-dugme {
+  padding: 3px 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  font-weight: 600;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.broj-rezultata {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.prazno {
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--panel);
+  border: 1px dashed var(--mute);
+  border-radius: var(--r);
+}
+
+@media (max-width: 1000px) {
+  .katalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* stranica biljke */
+.glava-biljke {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.glava-biljke .crtez {
+  max-width: 240px;
+}
+
+.kupi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.cena {
+  font-size: 22px;
+  margin-right: 6px;
+}
+
+.recenzije {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recenzija {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+
+@media (max-width: 700px) {
+  .glava-biljke {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* početna */
+.uvod {
+  max-width: 760px;
+  margin-bottom: 8px;
+}
+
+.uvod h1 {
+  font-size: 30px;
+}
+
+.uvod-dugmad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* dijalog rezervacije */
+.dijalog-rezervacije {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.dijalog-rezervacije textarea {
+  resize: vertical;
+}
+
+/* ---- prijava, registracija, profil ---- */
+.forma-uska {
+  max-width: 520px;
+}
+
+.objasnjenje {
+  padding: 8px 12px;
+  border-left: 4px solid var(--acc);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+.demo-okvir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px dashed var(--mute);
+  border-radius: var(--r2);
+  background: var(--panel);
+}
+
+.demo-okvir {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.demo-okvir p {
+  margin: 0 0 6px;
+}
+
+.demo-okvir ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-okvir li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.pregled {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+}
+
+.pregled dt {
+  font-weight: 600;
+}
+
+.pregled dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.forma-korisnika .potvrda-dugmad,
+.forma-uska > .potvrda-dugmad {
+  justify-content: flex-start;
+}
+
+/* ---- korpa (Zadatak 7) ---- */
+.grupa-stavki {
+  margin-bottom: 24px;
+}
+
+.stavke {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stavka {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.stavka-telo {
+  min-width: 0;
+}
+
+.stavka-glava {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.stavka h3 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.stavka-opis {
+  margin: 8px 0;
+}
+
+.stavka .pregled {
+  margin: 12px 0;
+}
+
+.stavka .oznaka {
+  margin: 0 6px 4px 0;
+}
+
+.stavka-akcije {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.demo-stavka {
+  margin: 14px 0 0;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.demo-stavka > div {
+  flex: 1 1 auto;
+}
+
+.demo-naslov {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ukupno {
+  margin-top: 8px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.ukupno p {
+  margin: 0;
+}
+
+.ukupno-iznos {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .stavka {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stavka .crtez {
+    max-width: 140px;
+  }
+}
+
+/* ---- panel agenta otvoren (Zadatak 9) ---- */
+/* Obaveštenja prelaze na levu stranu, da ih panel (desno) ne prekrije. */
+.aplikacija.agent-otvoren .obavestenja {
+  right: auto;
+  left: 16px;
+}
+
+/* Dok je panel otvoren, zaglavlje, sadržaj i podnožje pomeraju se ulevo za širinu panela (na svim širinama), pa ništa ne ostaje ispod njega. */
+.aplikacija.agent-otvoren {
+  --agent-sirina: min(400px, 45vw);
+  padding-right: var(--agent-sirina);
+}
+
+/* ---- indikator agenta uz dugme sudo (Zadatak 11) ---- */
+.indikator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--bg);
+}
+
+.ind-okvir {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.ind-znak {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* svetlo stanja; boje imaju kontrast najmanje 3:1 prema beloj pozadini zaglavlja */
+.ind-svetlo {
+  fill: var(--acc);
+  stroke: var(--panel);
+  stroke-width: 1.5;
+}
+
+/* razmišlja: šuplji žuti kružić koji treperi (oblik i boja se razlikuju i bez animacije) */
+.indikator-razmislja .ind-svetlo {
+  fill: var(--panel);
+  stroke: #8a5a00;
+  stroke-width: 2;
+  animation: ind-puls 1s ease-in-out infinite;
+}
+
+.ind-nova {
+  fill: #b3261e;
+  stroke: var(--panel);
+  stroke-width: 1.2;
+}
+
+.ind-ai {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 1px 3px;
+  border: 1px solid var(--acc);
+  border-radius: var(--r3);
+  color: var(--acc);
+}
+
+@keyframes ind-puls {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indikator-razmislja .ind-svetlo {
+    animation: none;
+  }
+}
+
+/* REFLEKSIJA (autor, 50–100 reči): */
