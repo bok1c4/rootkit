@@ -9,6 +9,7 @@
  *     pregledač. Izmenjeno u Zadatku 4 (AI izvršilac) i Zadatku 6 (<Zasticeno> oko korpe i
  *     profila). Zadatak 9: AgentProvider iznad ruta, Panel u rasporedu. Završne ispravke:
  *     napuštanje prijave i registracije bez prijave briše zapamćenu nameru.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -86,7 +87,7 @@ export default function App() {
     </AgentProvider>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj fajl povezuje aplikaciju: definiše rute, raspored sa zaglavljem, podnožjem i panelom sudo, i
  * zaštićene stranice za korpu i profil. AI ga je napisao u prvom zadatku, a kasnije dodao
  * Zasticeno, AgentProvider iznad ruta i brisanje zapamćene namere kad gost napusti prijavu. Treba

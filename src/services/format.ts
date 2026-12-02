@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI
  *     pregledač. Zadatak 7: dodato skrati. Zadatak 12: formatCene i formatDatuma primaju opcioni
  *     jezik.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -36,7 +37,7 @@ export function skrati(tekst: string, najvise: number): string {
   return `${(razmak > 0 ? komad.slice(0, razmak) : komad).trimEnd()}…`
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su tri male čiste funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u
  * Zadatku 5, a skrati je dodato u Zadatku 7, dok u Zadatku 12 prvi par prima jezik. Treba da
  * razumem regularni izraz u formatCene, koji ubacuje razdvajač hiljada ručno, da ne zavisi od

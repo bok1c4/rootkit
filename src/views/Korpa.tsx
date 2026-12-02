@@ -13,6 +13,7 @@
  *     poslednje stavke fokus ide na h1. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t),
  *     prikaz na srpskom i engleskom. Drugi završni pregled: ažuriran opis ograničenja (4): fokus
  *     posle brisanja poslednje stavke je ispravljen u prvom završnom talasu.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: posle otkazivanja i brisanja fokus je padao
  *     na body; ispravljeno; posle brisanja poslednje stavke fokus ide na naslov stranice
  *     (ispravljeno u prvom završnom talasu).
@@ -110,7 +111,7 @@ export default function Korpa() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Korpa prikazuje rezervacije prijavljenog korisnika u tri grupe (rezervisano, pristiglo, otkazano)
  * i ukupan iznos. AI ju je napravio u Zadatku 7; pregled je našao da fokus posle akcije pada na
  * body, pa sada ide na naslov grupe, a posle brisanja poslednje stavke na h1. Treba da razumem

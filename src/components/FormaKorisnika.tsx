@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI
  *     pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i
  *     engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -162,7 +163,7 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Zajednički obrazac za registraciju i izmenu profila. AI ga je napisao u Zadatku 6; kasnije su
  * tekstovi prebačeni u rečnik. Treba da razumem da validirajKorisnika() vraća ključeve grešaka, a
  * da se poruka prikazuje tek za polja koja su napuštena (onBlur) ili posle slanja, i da fokus ide

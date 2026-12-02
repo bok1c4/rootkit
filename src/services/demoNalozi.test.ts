@@ -8,6 +8,7 @@
  *     pregleda ga AI pregledač. Ispravka 1: dopuna starih sačuvanih podataka demo nalozima i opis
  *     korpe iz stvarnih podataka. Zadatak 12: testovi prilagođeni ključevima grešaka i dopunjeni
  *     engleskim primerima.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -70,7 +71,7 @@ test('opis korpe: engleski', () => {
   expect(opisKorpe(sve, 'ana', 'en')).toBe('1 reserved, 2 arrived, 1 cancelled')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite dopunu starih sačuvanih podataka demo nalozima i opis korpe iz stvarnih
  * podataka. AI ih je napisao u Zadatku 11, a u Zadatku 12 prilagodio ključevima grešaka i dodao
  * engleski. Vredi objasniti test da se obrisana demo rezervacija postojećeg naloga ne vraća, kao i

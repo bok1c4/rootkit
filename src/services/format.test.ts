@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI
  *     pregledač. Zadatak 7: test za skrati. Zadatak 12: testovi prilagođeni ključevima grešaka i
  *     dopunjeni engleskim primerima.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -50,7 +51,7 @@ test('skrati: kratak tekst ostaje, dugačak se seče na kraju reči i dobija tri
   expect(skrati('abcdefghijkl', 5)).toBe('abcde…') // nema razmaka: seče se tvrdo
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite funkcije za prikaz: formatCene, formatDatuma i skrati. AI ih je napisao u
  * Zadatku 5, u Zadatku 7 dodao skrati, a u Zadatku 12 englesku verziju. Vredi objasniti test da se
  * neispravan zapis datuma vraća nepromenjen, a ne baca grešku, i test da skrati seče na kraju reči

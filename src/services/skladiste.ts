@@ -13,6 +13,7 @@
  *     korisnika; sessionStorage ključ za zatvoren panel sudo. Ispravka 1: stari sačuvani podaci se
  *     dopunjuju demo nalozima koji nedostaju. Zadatak 12: ucitajJezik i sacuvajJezik (ključ
  *     rootkit_jezik, van KLJUCEVI).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]")
  *     propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše
  *     četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve; Zadatak
@@ -199,7 +200,7 @@ export function postaviSudoZatvoren(zatvoren: boolean): void {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je jedino mesto koje piše i čita localStorage i proverava oblik sačuvanih podataka. Pregled
  * je našao da su se elementi poput „[null]” propuštali i kasnije rušili aplikaciju, pa se sada
  * proverava oblik svakog elementa. Treba da razumem ucitaj(): pokvaren ili nepostojeći zapis vraća

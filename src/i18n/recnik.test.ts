@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
  *     pregleda ga AI pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -96,7 +97,7 @@ describe('rečnici', () => {
   })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj test čuva da srpski i engleski rečnik interfejsa ostanu usklađeni. AI ga je napisao u
  * Zadatku 12. Prvi test poredi ključeve oba rečnika, pa ključ koji postoji samo na jednom jeziku
  * obara test; zato listovi rekurzivno skupljaju putanje poput katalog.naslov. Treba da razumem i

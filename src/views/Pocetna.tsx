@@ -9,6 +9,7 @@
  *     pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom početnom stranicom. Zadatak 9:
  *     „Pitaj sudo” otvara panel agenta. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
  *     Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -66,7 +67,7 @@ export default function Pocetna() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Početna stranica ima uvod, dugme ka katalogu, „Pitaj sudo” i tri najbolje ocenjene biljke. AI ju
  * je zamenio pravom početnom stranicom u Zadatku 5, bez uočenih grešaka. Treba da razumem funkciju
  * najbolje(): kopija niza se sortira po prosečnoj oceni, pa po broju ocena, a slice(0, 3) uzima

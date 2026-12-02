@@ -9,6 +9,7 @@
  *     (mnozinaBiljakaAkuzativ). Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u
  *     src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za
  *     jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -69,7 +70,7 @@ test('mnozinaBiljakaAkuzativ: „Našao sam …” traži akuzativ', () => {
   expect([1, 2, 5, 21].map(mnozinaBiljakaAkuzativ)).toEqual(['1 biljku', '2 biljke', '5 biljaka', '21 biljku'])
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite srpske množinske oblike: ocena, stavki i biljaka, uključujući akuzativ za
  * „Našao sam …”. AI ih je napisao u Zadatku 4, a kasnije dodao biljke i akuzativ, pa je fajl
  * premešten u src/services. Vredi objasniti pravilo da 12–14 i 0 idu u oblik „ocena”, a 21 u

@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI
  *     pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i
  *     engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -27,7 +28,7 @@ export default function StatusOznaka({ status }: { status: Status }) {
     </span>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Oznaka prikazuje status rezervacije (rezervisano, pristiglo, otkazano) kao znak plus tekst. AI ju
  * je napisao u Zadatku 4, bez uočenih grešaka. Treba da razumem zašto uz boju stoji i znak (●, ✓,
  * ✕): boja nikad nije jedini nosilac značenja, što je pravilo pristupačnosti iz projekta. Znak je

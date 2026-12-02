@@ -8,6 +8,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI
  *     pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke:
  *     testovi raspodele ocena i tipa „sezonska”. Zadatak 14: test za filtrirajBiljke.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: slab test tekstova nivoa i nepotpuni
  *     testovi kataloga; pooštreno u Zadatku 3.
  */
@@ -117,7 +118,7 @@ test('filtrirajBiljke: naziv se traži na srpskom i engleskom, ostali kriterijum
   expect(filtrirajBiljke([A, B, C], {})).toEqual(filtriraj([A, B, C], {}))
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite poslovna pravila nad biljkama: filtriraj sa jednim uslovom po kriterijumu,
  * prosečnu ocenu, rang cene i tekstove nivoa na oba jezika. AI ih je napisao u Zadatku 2, a posle
  * pregleda pooštrio slab test tekstova i kataloga, pa dodao raspodelu ocena i tip „sezonska”. Vredi

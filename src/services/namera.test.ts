@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI
  *     pregledač. Ispravljeno posle pregleda: testovi za razlog, procitaj i količinu van opsega.
  *     Završne ispravke: test za obrisi().
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -99,7 +100,7 @@ test('obrisi uklanja zapamćenu nameru (odjava, odustajanje od prijave) i ne bac
   expect(() => obrisi()).not.toThrow()
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite pamćenje namere gosta u sessionStorage: šta je hteo da uradi pre prijave i da
  * se posle prijave izvrši tačno jednom. AI ih je napisao u Zadatku 6, a posle pregleda dodao
  * razlog, procitaj i količinu van opsega, pa obrisi. Vredi objasniti kako mali sessionStorage u

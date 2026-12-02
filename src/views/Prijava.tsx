@@ -12,6 +12,7 @@
  *     korisničko ime ili lozinka dobijaju svoje poruke uz polje. Zadatak 11: okvir „Demo nalozi” sa
  *     četiri naloga. Ispravka 1: nalozi i opis korpe se čitaju iz stanja aplikacije. Zadatak 12: UI
  *     tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu
  *     bez router state-a i da greška prijave nije označena (aria-invalid, fokus); ispravljeno;
  *     pregled Zadatka 11: lista demo naloga bila je iz statičkih podataka pa su stariji sačuvani
@@ -158,7 +159,7 @@ export default function Prijava() {
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Stranica za prijavu ima demo naloge i obrazac. AI ju je napisao u Zadatku 6; pregled je našao da
  * se namera gubi bez router state-a i da greška nije označena, pa su dodati aria-invalid, fokus i
  * posebne poruke za prazna polja. Lista demo naloga sada dolazi iz stanja, ne iz konstanti. Treba

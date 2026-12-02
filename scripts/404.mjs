@@ -7,6 +7,7 @@
  *     pregleda (Ruling R39); pregleda je AI pregledač. Posle `vite build` kopira dist/index.html u
  *     dist/404.html, da GitHub Pages za dubinske linkove (npr. /rootkit/biljka/3) isporuči
  *     aplikaciju umesto prazne greške 404.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -17,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 copyFileSync(join(dist, 'index.html'), join(dist, '404.html'))
 console.log('dist/404.html napravljen (GitHub Pages SPA rezerva)')
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ova skripta posle gradnje kopira dist/index.html u dist/404.html. Tako GitHub Pages, za dubinski
  * link poput /rootkit/biljka/3, isporuči aplikaciju umesto prazne greške 404, a React Router onda
  * sam prikaže stranicu. AI ju je napisao u ispravkama posle drugog završnog pregleda (R39). Treba

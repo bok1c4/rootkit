@@ -13,6 +13,7 @@
  *     PoljePreuzimanja. Završne ispravke: kad je biljka već u korpi, preuzimanje i napomena su
  *     onemogućeni uz vidljiv razlog. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t),
  *     prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: klik na pozadinu ne zatvara dijalog
  *     (prihvatljivo); pregled Zadatka 6: pravilo „najviše 99 po stavci” bilo je duplirano u
  *     dijalogu i pri povratku posle prijave; ispravljeno.
@@ -162,7 +163,7 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj dijalog otvara rezervaciju biljke iz kataloga, početne i stranice biljke. AI ga je pravio
  * kroz više zadataka; posle pregleda je pravilo „najviše 99 po stavci” izdvojeno u rezervacije.ts,
  * jer je bilo duplirano. Treba da razumem granu za gosta: rezervacija se pamti preko zapamti() i

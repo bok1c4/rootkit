@@ -10,6 +10,7 @@
  *     u funkcijama. Zadatak 12: TEKST_SVETLA i TEKST_VODE prebačeni u rečnike; sitne ispravke:
  *     uklonjeni su i ti izvozi (agent ih ne koristi). Zadatak 14: filtrirajBiljke (filter imena na
  *     oba jezika) premešten iz korak.ts, sa testom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: tipovi su se poredili bez normalizuj,
  *     localeCompare je koristio 'sr', a u funkcijama su stajali operatori „!”; ispravljeno u
  *     Zadatku 3.
@@ -94,7 +95,7 @@ export function sveCiljneGrupe(biljke: Biljka[]): string[] {
   return jedinstveno(biljke.flatMap((b) => b.ciljneGrupe))
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su čiste funkcije nad katalogom: filtriraj, prosecnaOcena, rangCene i pomoćne. AI ih je
  * napisao u Zadatku 2, a u Zadatku 3 ispravljeno je poređenje tipova preko normalizuj i
  * localeCompare sa „sr-Latn”. Treba da razumem filtriraj: jedan if po kriterijumu, a biljka ostaje

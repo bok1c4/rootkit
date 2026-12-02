@@ -6,6 +6,7 @@
  *     ai-log/52-zadatak14-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika;
  *     pregleda ga AI pregledač. Ispravka 1: samostalan znak ispred dugmeta, veći, sa title.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: Zadatak 11 (provera u pregledaču): indikator je bio jedva
  *     vidljiv i unutar dugmeta; ispravljeno: odvojena ikona pored dugmeta sa vidljivim bojama
  *     (R36). Stanja „razmišlja” i „nova poruka” nisu viđena u pregledaču, pokrivena su testovima.
@@ -30,7 +31,7 @@ export default function Indikator({ stanje, ollama, naslov }: { stanje: StanjeIn
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je mali SVG znak pored dugmeta sudo koji pokazuje stanje agenta: spreman, razmišlja ili nova
  * poruka. AI izvršilac ga je napravio u Zadatku 11, a u pregledu u pregledaču se pokazalo da je
  * jedva vidljiv unutar dugmeta, pa je izdvojen kao veći znak sa title. Treba da razumem zašto je

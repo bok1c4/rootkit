@@ -9,6 +9,7 @@
  *     pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id. Zadatak 6:
  *     testovi za proveriDodavanje i tekstDodavanja. Zadatak 7: test za proveriKolicinu. Zadatak 12:
  *     testovi prilagođeni ključevima grešaka i dopunjeni engleskim primerima.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -135,7 +136,7 @@ test('proveriKolicinu: ceo broj od 1 do 99, inače poruka', () => {
   for (const lose of ['', '  ', '0', '100', '2.5', 'abc', '-3']) expect(proveriKolicinu(lose)).toBe('kolicinaOpseg')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite pravila korpe: koje se rezervacije mogu menjati, otkazati, obrisati i oceniti
  * zavisno od statusa, i da ukupno sabira samo rezervisane stavke. AI ih je napisao u Zadatku 3, a
  * posle pregleda dodao test da izmeni ne prepisuje status i id, pa proveriDodavanje i

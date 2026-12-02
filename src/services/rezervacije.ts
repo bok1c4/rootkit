@@ -10,6 +10,7 @@
  *     dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7:
  *     proveriKolicinu izdvojen iz DijalogRezervacije. Zadatak 12: proveriKolicinu vraća ključ
  *     greške, tekstDodavanja prima jezik.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u
  *     dijalogu i u povratku posle prijave; izdvojeno i testirano.
  */
@@ -124,7 +125,7 @@ export function ukupno(sve: Rezervacija[], korisnickoIme: string, biljke: Biljka
     }, 0)
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su čiste funkcije za rezervacije: rezervisi, izmeni, otkazi, oceni i ukupno. Pregled Zadatka
  * 6 je našao duplirano pravilo „99 po stavci” u dijalogu i povratku posle prijave, pa je izdvojeno
  * u proveriDodavanje i testirano. Treba da razumem pomoćnu funkciju promeni: ako uslov nije

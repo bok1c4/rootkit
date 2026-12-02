@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija):
  *     engleski prevod tekstova biljaka iz biljke.ts; pregleda ga AI pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -145,7 +146,7 @@ export const BILJKE_EN: Record<number, PrevodBiljke> = {
   },
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su engleski tekstovi biljaka (naziv, opis, sadnja, nega, recenzije) po id-u biljke. AI
  * izvršilac ih je preveo iz biljke.ts u Zadatku 12, a pregledač nije uočio greške. Treba da razumem
  * da se prevode samo tekstovi, a sve ostalo (cena, tipovi, autor, datum, ocena) ostaje iz srpskih

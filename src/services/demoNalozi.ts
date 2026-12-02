@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 (ispravka 1) iz zahteva
  *     kontrolora; pregleda ga AI pregledač. Zadatak 12: opisKorpe prima jezik, a gramatiku (npr. „2
  *     pristigle”) rešava rečnik.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -41,7 +42,7 @@ export function opisKorpe(rezervacije: Rezervacija[], korisnickoIme: string, jez
   return delovi.length === 0 ? t.praznaKorpaOpis : delovi.join(', ')
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su funkcije koje dopunjuju stare sačuvane podatke demo nalozima koji nedostaju i prave opis
  * korpe naloga. AI ga je napisao u Zadatku 11 iz zahteva kontrolora, a u Zadatku 12 opisKorpe prima
  * jezik, dok padeže i množinu rešava rečnik. Treba da razumem dopuniDemoNalozima: dodaju se samo

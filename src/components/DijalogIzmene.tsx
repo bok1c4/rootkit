@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI
  *     pregledač. Ispravka: useModalniDijalog i PoljePreuzimanja. Zadatak 12: UI tekstovi prebačeni
  *     u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -98,7 +99,7 @@ export default function DijalogIzmene({ rezervacija, biljka, naZatvori }: Props)
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Dijalog omogućava izmenu rezervisane stavke: količine, načina preuzimanja i napomene. AI ga je
  * napisao u Zadatku 7, a posle pregleda su modalno ponašanje i izbor preuzimanja izdvojeni u
  * useModalniDijalog i PoljePreuzimanja. Treba da objasnim kako količina ostaje tekst u stanju dok

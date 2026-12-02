@@ -9,6 +9,7 @@
  *     testovi za godinu kao datumsku granicu, obrnut opseg i da svaki brzi kriterijum daje pogotke.
  *     Drugi završni pregled: testovi za „jeftinije/skuplje od N” i „cheaper/more expensive than N”,
  *     „4 stars or more”, „my name is Bob” i „kaktus”.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -187,7 +188,7 @@ test('srpski „kaktus” nalazi Mamilariju kao engleski „cactus”', () => {
   expect(pk('cactus')).toEqual({ intent: 'search', filter: { naziv: 'mamilarija' } })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite prepoznavanje namere pravilima: tekst poruke postaje Namera, na primer
  * pretraga, naručivanje ili „nazad”. AI ih je napisao u Zadatku 8, a posle pregleda dodao godinu
  * kao datumsku granicu, obrnut opseg i engleske primere poput „4 stars or more”. Vredi objasniti

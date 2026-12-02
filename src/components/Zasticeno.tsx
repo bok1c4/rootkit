@@ -8,6 +8,7 @@
  *     pregledač. Ispravljeno posle pregleda: razlog ide u zapamćenu nameru; odjava ne vraća na
  *     prijavu. Ispravka 2 posle pregleda: odjava van profila vodi na početnu umesto na praznu
  *     stranicu.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da odjava sa /profil šalje na prijavu i
  *     ostavlja zapamćenu nameru; ispravljeno; pregled je našao praznu zaštićenu stranicu posle
  *     odjave koja nije „Odjavi se” (npr. Vrati demo podatke); ispravljeno.
@@ -43,7 +44,7 @@ export default function Zasticeno({ razlog, children }: { razlog: Razlog; childr
   return aktivni === null ? null : <>{children}</>
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Zasticeno okružuje stranice koje traže prijavu (korpa, profil). AI ga je napisao u Zadatku 6;
  * pregled je našao da odjava sa profila vraća na prijavu uz zapamćenu nameru i da posle odjave
  * ostaje prazna stranica, što je ispravljeno. Treba da razumem ref bioPrijavljen: razlikuje gosta,

@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika;
  *     pregleda ga AI pregledač. Drugi završni pregled: test prilagođen — nijedna demo rezervacija
  *     više ne nosi recenziju (marko-2 je neocenjena).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -54,7 +55,7 @@ test('ocena u demo rezervaciji postoji samo kod pristiglih (nijedna demo rezerva
   expect(ocenjene).toEqual([])
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj test štiti demo podatke: tačno četiri korisnika, jedinstvena imena i id-jevi, ispravna
  * validacija i broj rezervacija po korisniku. AI ga je napisao u Zadatku 11, a posle drugog
  * završnog pregleda prilagodio, jer nijedna demo rezervacija više ne nosi recenziju. Treba da

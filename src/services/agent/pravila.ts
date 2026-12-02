@@ -16,6 +16,7 @@
  *     N” su gornja granica, „skuplje/više od N” i „more expensive/more than N” donja; „ili više /
  *     or more” iza ocene je deo ocene; „my name is …” nije pretraga po nazivu; „kaktus” nalazi
  *     Mamilariju.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da „za sobu bez sunca” i „za iskusne” nisu
  *     prepoznati i da „kup” pogađa „kupus” i „kupatilo”; ispravljeno. Ispravka 2: zapis ovog bloka
  *     dopunjen; Zadatak 13: godina je datum samo 2020–2035 i nikad uz „din/dinara/rsd” (R34);
@@ -253,7 +254,7 @@ export function prepoznajPravilima(poruka: string, stanje: StanjeAgenta, biljke:
   return NERAZUMLJIVO
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su pravila koja iz teksta prepoznaju nameru, bez mreže i bez modela. AI ih je napisao u
  * Zadatku 8; pregled je našao da „za sobu bez sunca” nije prepoznato i da „kup” pogađa „kupus”, pa
  * se reči porede cele ili po osnovi. U Zadatku 13 dodat je engleski, a godina je datum samo od 2020

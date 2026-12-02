@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: svi tekstovi koje sudo piše
  *     (iz korak.ts i ChatService.ts) sabrani u rečnik; srpske rečenice su iste kao ranije. Engleski
  *     parnjak je agent.en.ts, istog tipa. Pregleda ga AI pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -124,7 +125,7 @@ export const agentSr = {
 
 export type AgentRecnik = typeof agentSr
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su svi tekstovi koje sudo piše sabrani u jedan objekat, umesto da budu razbacani po korak.ts
  * i ChatService.ts. AI ih je premestio u Zadatku 13, a srpske rečenice su ostale iste kao ranije.
  * Treba da razumem da je tip AgentRecnik izveden sa typeof agentSr, pa je srpski rečnik izvor tipa,

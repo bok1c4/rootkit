@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI
  *     pregledač. Ispravka: useModalniDijalog. Zadatak 12: UI tekstovi prebačeni u rečnik
  *     (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -80,7 +81,7 @@ export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) 
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Dijalog služi da korisnik oceni „pristiglu” stavku ocenom 1–5 i komentarom. AI ga je generisao u
  * Zadatku 7; posle pregleda koristi useModalniDijalog umesto sopstvenog koda. Treba da razumem
  * zašto je ocena 0 znak „još nije izabrana”, pa je dugme „Sačuvaj ocenu” onemogućeno, a razlog se

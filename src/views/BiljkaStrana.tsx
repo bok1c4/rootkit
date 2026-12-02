@@ -12,6 +12,7 @@
  *     recenzije. Zadatak 9: „Pitaj sudo” otvara panel agenta. Ispravka Zadatka 10: useNaslov
  *     (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz
  *     na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -175,7 +176,7 @@ export default function BiljkaStrana() {
     </>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Stranica prikazuje jednu biljku: crtež, ocenu, cenu, specifikaciju kao tabelu, uputstvo i
  * recenzije, uz rezervaciju i dugme „Pitaj sudo”. AI ju je zamenio pravom stranicom u Zadatku 5, a
  * u Zadatku 7 naslovi su h2, a nazivi redova th. Treba da razumem proveru id-a regularnim izrazom

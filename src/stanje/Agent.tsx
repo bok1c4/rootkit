@@ -19,6 +19,7 @@
  *     korak.ts umesto duplikata. Drugi završni pregled: automatska potvrda posle prijave šalje reč
  *     „da/yes” iz rečnika tekućeg jezika; ako je pozdrav jedina poruka, promena jezika ga zamenjuje
  *     pozdravom na novom jeziku.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije
  *     vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja,
  *     nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a
@@ -261,7 +262,7 @@ export function useAgent(): AgentVrednost {
   if (v === null) throw new Error('useAgent se mora koristiti unutar <AgentProvider>.')
   return v
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je drugi React kontekst, iznad ruta, pa razgovor sa sudo agentom preživljava promenu
  * stranice. AI ga je napisao u Zadatku 9; kasnije je ispravljeno da se fokus vraća na dugme sudo,
  * da se pozdrav ne udvostručuje u StrictMode-u i da se potvrda posle prijave šalje tačno jednom

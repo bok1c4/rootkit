@@ -8,6 +8,7 @@
  *     Stanje.tsx posle pregleda, da bi mogao da se testira); pregleda ga AI pregledač. Završne
  *     ispravke: „Poništi” vraća baš svoju obrisanu stavku (događaj nosi rezervaciju i mesto), polje
  *     obrisano je uklonjeno iz stanja.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da reducer nije testiran i da je van
  *     services; ispravljeno.
  */
@@ -105,7 +106,7 @@ export function reducer(s: Podaci, d: Dogadjaj): Podaci {
       return { ...d.ucitano, demoEpoha: s.demoEpoha + 1 }
   }
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde je reducer aplikacije: čista funkcija koja prima stanje i događaj i vraća novo stanje. AI ga
  * je izdvojio iz Stanje.tsx posle pregleda, da bi mogao da se testira, a „Poništi” vraća baš svoju
  * obrisanu stavku jer događaj nosi rezervaciju i mesto. Treba da razumem switch po tip i jeMoja:

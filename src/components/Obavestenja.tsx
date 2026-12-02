@@ -8,6 +8,7 @@
  *     pregledač. Ispravljeno posle pregleda: tajmer staje dok je obaveštenje pod mišem ili fokusom.
  *     Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi
  *     završni pregled: promenljiva tajmera više ne zaklanja t iz rečnika.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da tajmer od 6 s ne staje za „Poništi” kod
  *     korisnika tastature; ispravljeno; sitno, nije ispravljeno: pauzirano obaveštenje ostaje dok
  *     je fokus u njemu; već prikazana obaveštenja zadržavaju jezik na kome su nastala kad se jezik
@@ -69,7 +70,7 @@ export default function Obavestenja() {
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Komponenta prikazuje obaveštenja (toast) koja nestaju posle 6 sekundi. AI ju je napisao u Zadatku
  * 4; posle pregleda tajmer staje dok je obaveštenje pod mišem ili fokusom, da bi korisnik tastature
  * stigao do „Poništi”. Treba da razumem useEffect sa cleanup funkcijom: svaka promena pauze briše

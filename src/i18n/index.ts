@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija);
  *     pregleda ga AI pregledač. Zadatak 13: dodat agentRecnici (rečnici agenta).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -42,7 +43,7 @@ export function poredjajPoOznaci(kljucevi: string[], oznaka: (kljuc: string) => 
   return [...kljucevi].sort((a, b) => oznaka(a).localeCompare(oznaka(b), jezik === 'sr' ? 'sr-Latn' : 'en'))
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj fajl povezuje dva rečnika: izvozi tip Jezik, rečnike recnici i agentRecnici i male pomoćne
  * funkcije. AI ga je napravio u Zadatku 12, a u Zadatku 13 dodao rečnike agenta. Treba da razumem
  * poruka(t, kljuc): servisi vraćaju ključ greške, a ovde se on pretvara u rečenicu na izabranom

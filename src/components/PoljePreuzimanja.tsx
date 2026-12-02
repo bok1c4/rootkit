@@ -8,6 +8,7 @@
  *     izdvojeno iz ponovljenog koda dijaloga); pregleda ga AI pregledač. Završne ispravke: polje se
  *     može onemogućiti (onemoguceno, opisId). Zadatak 12: UI tekstovi prebačeni u rečnik
  *     (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da se isti kod za modalni dijalog i
  *     preuzimanje ponavlja u više fajlova; izdvojeno.
  */
@@ -50,7 +51,7 @@ export default function PoljePreuzimanja({ vrednost, naPromenu, adresa, onemoguc
     </fieldset>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Komponenta je grupa radio dugmadi „Dostava” i „Lično preuzimanje” sa objašnjenjem ispod. Pregled
  * je našao da se isti kod ponavlja u dva dijaloga, pa ga je AI izdvojio; u završnim ispravkama
  * polje može da se onemogući (onemoguceno, opisId). Treba da razumem disabled na fieldset-u, koji

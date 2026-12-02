@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/03-zadatak2-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI
  *     pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -70,7 +71,7 @@ export interface Rezervacija {
   datum: string
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su osnovni tipovi podataka: Biljka, Recenzija, Filter, Korisnik, Rezervacija i unije Status,
  * Preuzimanje i Nivo. AI ih je napisao u Zadatku 2 prema planu i pregledač nije imao primedbi.
  * Treba da razumem zašto su Status i Nivo unije literala: TypeScript tako odbija vrednost koja nije

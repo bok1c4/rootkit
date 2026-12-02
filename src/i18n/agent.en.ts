@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: engleski parnjak
  *     agent.sr.ts, istog tipa (AgentRecnik); pregleda ga AI pregledač. Drugi završni pregled: cena
  *     u odgovoru uzima ceo naziv ranga iz glavnog rečnika („mid range”).
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -114,7 +115,7 @@ export const agentEn: AgentRecnik = {
   ollamaGreska: 'Ollama did not respond properly; continuing with the built-in rules.',
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je engleski rečnik tekstova koje sudo piše, parnjak srpskom rečniku. AI ga je napravio u
  * Zadatku 13, a u drugom završnom pregledu cena u odgovoru počela je da uzima ceo naziv ranga iz
  * glavnog rečnika („mid range”). Treba da razumem zašto je tip AgentRecnik: TypeScript ne

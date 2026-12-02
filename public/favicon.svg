@@ -7,10 +7,11 @@
   (3) Korišćenje i izmene: Ikonicu (zelena pločica sa znakom terminala) je napisao AI izvršilac u
       Zadatku 1; u završnim ispravkama je dodat ovaj opis korišćenja AI; u Zadatku 11 dodat prazan
       komentar za refleksiju.
+      Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
   (4) Uočena ograničenja ili greške: nisu uočena
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1c7448"/><path d="M8 10l8 6-8 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 23h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-<!-- REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+<!-- REFLEKSIJA (autor, 50–100 reči):
   Ovo je ikonica sajta: zelena pločica sa znakom terminala, u skladu sa temom biljaka kao
   hardverskih komponenti. AI ju je nacrtao kao SVG u prvom zadatku, a kasnije je dodat samo opis
   korišćenja AI i prazna refleksija; sama slika nije menjana. Treba da razumem viewBox: crtež je

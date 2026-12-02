@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI
  *     pregledač. Zadatak 13: upit sadrži jezik interfejsa, nazive biljaka na oba jezika i srpske
  *     ključeve tipova i grupa; validacija odgovora nepromenjena.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -125,7 +126,7 @@ export async function prepoznajOllamom(
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je jedino mesto u aplikaciji koje zove fetch: šalje poruku Ollami i vraća nameru. AI ga je
  * napisao u Zadatku 8, a u Zadatku 13 upit sadrži jezik interfejsa i nazive biljaka na oba jezika.
  * Treba da razumem proveriNameru: odgovor modela je nepoverljiv ulaz, pa se svaki nepoznat intent

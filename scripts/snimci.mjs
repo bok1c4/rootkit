@@ -15,6 +15,7 @@
  *     docs/snimci/en/) i provera čiste konzole (Runtime.consoleAPICalled, Runtime.exceptionThrown,
  *     Log.entryAdded) na svim stranicama oba jezika. Drugi završni pregled (R39): osnovna adresa
  *     uključuje /rootkit.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: skripta zavisi od ključeva rečnika (ako se ključ preimenuje,
  *     treba je ažurirati), od Node-a koji čita .ts fajlove i od putanje do instaliranog Chrome-a.
  */
@@ -488,7 +489,7 @@ pokreni().catch((e) => {
   console.error(e.message)
   process.exit(1)
 })
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ova skripta pravi snimke ekrana za dokumentaciju: gradi aplikaciju, pokreće vite preview i Chrome
  * bez prozora, pa ga vodi preko DevTools protokola, bez dodatnih paketa. AI ju je napisao u Zadatku
  * 10, a posle proširio na engleski jezik i proveru čiste konzole. Treba da razumem kako se naredbe

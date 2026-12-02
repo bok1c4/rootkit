@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI
  *     pregledač. U završnim ispravkama svaka biljka dobija svoj crtež (mapa id → oblik umesto id %
  *     6), dodati su novi oblici, tulipani se crtaju u vazi.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 4: mreža se gradi petljama na vrhu modula, a
  *     crtež loze (Aloja vera) prelazi preko saksije; sitno, nije ispravljeno. Završni pregled:
  *     crtež se birao sa id % 6 pa biljke nisu ličile na sebe; ispravljeno.
@@ -198,7 +199,7 @@ export default function CrtezBiljke({ id, naslov }: { id: number; naslov?: strin
     </svg>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ova komponenta crta biljke kao SVG na milimetarskom papiru, pa se koristi na kartici, na stranici
  * biljke i u korpi. Crteže je napisao AI; u završnim ispravkama izbor oblika više ne ide preko id %
  * 6, nego preko mape CRTEZ_BILJKE (id → oblik), pa svaka biljka liči na sebe. Treba da razumem

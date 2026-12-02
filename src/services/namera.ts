@@ -8,6 +8,7 @@
  *     pregledač. Ispravljeno posle pregleda: razlog se čuva u zapamćenoj nameri (ne u router
  *     state-u), dodat procitaj(), stroža provera količine. Završne ispravke: obrisi() za odjavu i
  *     odustajanje od prijave.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu
  *     bez router state-a i da se nečitljiva količina prihvata; ispravljeno; sitno, nije
  *     ispravljeno: procitaj i uzmi dupliraju čitanje iz sessionStorage.
@@ -90,7 +91,7 @@ export function procitaj(): Zapamceno | null {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj fajl pamti šta je gost hteo da uradi pre prijave, u sessionStorage, da ga prijava vrati i
  * izvrši rezervaciju. AI ga je napisao u Zadatku 6, a pregled je našao da se namera gubi bez router
  * state-a i da se nečitljiva količina prihvata; dodat je procitaj i stroža provera. Treba da

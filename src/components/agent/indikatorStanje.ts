@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika;
  *     pregleda ga AI pregledač. Zadatak 12: tekstStanja prima jezik, tekstovi su u rečniku.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -24,7 +25,7 @@ export function tekstStanja(stanje: StanjeIndikatora, ollama: boolean, jezik: Je
   return ollama ? `${t[stanje]}, ${t.ollama}` : t[stanje]
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj fajl određuje stanje indikatora agenta i tekst koji ga opisuje. AI ga je napisao u Zadatku
  * 11, a u Zadatku 12 je tekstStanja počeo da prima jezik i uzima reči iz rečnika. Treba da razumem
  * da je stanjeIndikatora čista funkcija: razmišljanje ima prednost, a nova poruka postoji samo dok

@@ -11,6 +11,7 @@
  *     aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame. Završne ispravke: test prazne
  *     liste korisnika. Zadatak 11: testovi za sessionStorage ključ i dopunu demo nalozima. Zadatak
  *     12: testovi prilagođeni ključevima grešaka i dopunjeni engleskim primerima.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -296,7 +297,7 @@ test('jezik: bez localStorage-a ne baca grešku', () => {
   expect(() => sacuvajJezik('en')).not.toThrow()
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovi testovi štite čuvanje u localStorage: učitavanje, pogrešan oblik zapisa, vraćanje demo
  * podataka i podešavanja Ollame. AI ih je napisao u Zadatku 3, a posle pregleda dodao pogrešan
  * oblik elemenata i nepostojećeg aktivnog korisnika. Vredi objasniti test da pokvaren ključ ne

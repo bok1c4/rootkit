@@ -6,6 +6,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI
  *     pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i
  *     engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -32,7 +33,7 @@ export default function Merac({ nivo, tekst, naziv }: Props) {
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Merač prikazuje nivo svetla ili vode kao traku od pet polja uz tekst. AI ga je napravio u Zadatku
  * 4 prema planu, i nisu uočena ograničenja. Treba da razumem role="img" sa aria-label: čitač ekrana
  * čita jednu rečenicu (npr. „Svetlo: 2 od 5”), a pojedinačna polja trake su samo ukras. Polje je

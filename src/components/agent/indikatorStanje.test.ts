@@ -6,6 +6,7 @@
  *     ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika;
  *     pregleda ga AI pregledač. Zadatak 12: test za engleski; dodata završna REFLEKSIJA.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -33,7 +34,7 @@ test('tekst stanja: engleski', () => {
   expect(tekstStanja('nova', true, 'en')).toBe('new message, Ollama on')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovaj test štiti čiste funkcije koje biraju stanje indikatora uz dugme sudo i njegov tekst. AI ga
  * je napisao u Zadatku 11, a u Zadatku 12 dodao engleski. Prvi test pokazuje redosled prednosti:
  * razmišljanje pobeđuje novu poruku, a nova poruka pobeđuje spreman; to je slučaj vredan

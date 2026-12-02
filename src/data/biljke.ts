@@ -13,6 +13,7 @@
  *     „sezona” je preimenovan u „sezonska”. Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts
  *     premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su
  *     neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: nega Havortije i Tulipana nije se slagala
  *     sa nivoom vode, a recenzija Mamilarije sa datumom; ispravljeno u Zadatku 3; Zadatak 12
  *     (provera u pregledaču): temperatura i visina tri biljke ostale su na srpskom u engleskoj
@@ -232,7 +233,7 @@ export const BILJKE: Biljka[] = [
   },
 ]
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovo je katalog od 12 biljaka, svaka predstavljena kao hardverska komponenta, sa specifikacijom i
  * recenzijama. AI ih je generisao, a opisi i recenzije su izmišljeni za prototip. U Zadatku 3
  * ispravljena je nega Havortije i Tulipana i recenzija Mamilarije, a kasnije ocene i tekstovi

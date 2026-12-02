@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/37-zadatak10-ispravka1.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u ispravci Zadatka 10 posle pregleda;
  *     pregleda ga AI pregledač.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -16,7 +17,7 @@ export function useNaslov(naslov: string): void {
     document.title = `${naslov} — Rootkit`
   }, [naslov])
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Hook postavlja naslov kartice pregledača u obliku „Katalog — Rootkit” i koristi ga svaka
  * stranica. AI ga je dodao u ispravci Zadatka 10 posle pregleda, bez uočenih ograničenja. Treba da
  * razumem da je postavljanje document.title sporedni efekat, pa ide u useEffect, a niz zavisnosti

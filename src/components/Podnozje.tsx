@@ -7,6 +7,7 @@
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI
  *     pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Zadatak 12: UI tekstovi prebačeni u rečnik
  *     (useJezik/t), prikaz na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -42,7 +43,7 @@ export default function Podnozje() {
     </footer>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Podnožje prikazuje napomenu o prototipu i dugme „Vrati demo podatke”. AI ga je napisao u Zadatku
  * 1, a u Zadatku 4 dodata je potvrda pred brisanje. Treba da razumem da komponenta čuva samo stanje
  * pita, i da se Potvrda montira tek kad je pitanje postavljeno, pa se dijalog otvara pri

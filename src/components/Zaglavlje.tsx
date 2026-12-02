@@ -13,6 +13,7 @@
  *     Zadatak 11: indikator agenta uz dugme sudo, title sa prečicom Ctrl+K. Ispravka 1: indikator
  *     je izdvojen ispred dugmeta. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz
  *     na srpskom i engleskom.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: Zadatak 11 (provera u pregledaču): indikator je pomeren pored
  *     dugmeta sudo (R36).
  */
@@ -118,7 +119,7 @@ export default function Zaglavlje() {
     </header>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Zaglavlje sadrži logo, brzu pretragu, navigaciju sa brojem stavki u korpi, prekidač jezika i
  * dugme „sudo” sa indikatorom. AI ga je pravio kroz više zadataka; indikator je pomeren ispred
  * dugmeta posle provere u pregledaču. Treba da razumem brzu pretragu: Enter gradi adresu preko

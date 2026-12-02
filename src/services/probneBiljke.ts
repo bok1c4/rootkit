@@ -5,6 +5,7 @@
  * (2) Upit: ai-log/03-zadatak2-izvrsilac.md (grana razvoj)
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI
  *     pregledač. Probne biljke za testove; koriste ih i testovi kasnijih zadataka.
+ *     Tekst refleksije na kraju fajla predložio je AI (ai-log/58–60, grana razvoj).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -59,7 +60,7 @@ export const C: Biljka = {
   recenzije: [],
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+/* REFLEKSIJA (autor, 50–100 reči):
  * Ovde su tri probne biljke A, B i C koje koriste testovi, a nisu deo kataloga. AI ih je napisao u
  * Zadatku 2 i testovi kasnijih zadataka ih dele. Treba da razumem zašto testovi koriste svoje
  * podatke: rezultat testa ne sme da zavisi od toga da li neko izmeni pravi katalog. Biljka A ima
