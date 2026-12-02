@@ -1,0 +1,35 @@
+> Poruka poslata podagentu (doslovno): "Project folder: C:/Users/guestinthisbitch/Desktop/Faks/4 godina/Sve/interakcija covek-racunar/Projekat. Your complete instructions are in the file ai-log/13-zadatak5-izvrsilac.md in that folder. Read it fully and follow it exactly."
+> Ispod je sadržaj tog fajla, takođe doslovno.
+
+You are implementing Zadatak 5 (Početna, Katalog i stranica biljke) of the Rootkit project: a React + Vite + TypeScript high-fidelity UI prototype of an online plant shop "Rootkit" (plants for people who sit at a computer, each plant presented like a hardware component) with a text agent "sudo", for a university Human–Computer Interaction course. Tasks are built strictly one at a time; earlier tasks are already committed in the repo.
+
+## Read first
+1. `.sdd/work/zajednicko.md` — shared rules for every subagent (folder, dependencies, AI USE DISCLOSURE block, commit rules). Binding.
+2. `.sdd/work/zadatak-5-brief.md` — your requirements, with the exact values to use verbatim (signatures, tests, rules).
+3. `.sdd/work/opsta-ogranicenja-plan.txt` — the plan's global constraints, verbatim.
+4. `DIZAJN.md` — the spec; where it and the brief differ, the spec wins. Read the sections relevant to your task.
+
+All paths are relative to the project folder: `C:\Users\guestinthisbitch\Desktop\Faks\4 godina\Sve\interakcija covek-racunar\Projekat`. Look at the existing code in `src/` before writing; follow its patterns.
+
+Your prompt's ai-log path (disclosure item 2) is `ai-log/13-zadatak5-izvrsilac.md`.
+
+## Context and decisions for this task
+- Existing interfaces: read `src/stanje/Stanje.tsx` (`useStanje()`), the components in `src/components/` (`Ocena`, `StatusOznaka`, `Obavestenja`, `Potvrda`, `CrtezBiljke`, `Merac`), `src/services/PlantService.ts` (`filtriraj`, `prosecnaOcena`, `brojOcena`, `rangCene`, `biljkaPoId`, `sviTipovi`, `sveCiljneGrupe`, `TEKST_SVETLA`, `TEKST_VODE`), and `mockup-izgled.html` direction B (`.tB`) for the look of catalog cards and the plant page (spec table, plant drawing on graph paper).
+- Always use `useStanje().biljke` (catalog + user reviews), never `BILJKE` directly in views.
+- `src/services/filterUrl.ts` (pure): `filterUAdresu(f: Filter): string` returns a query string without the leading `?` (use `URLSearchParams`; `tipovi` as repeated `tip=` params or one comma-joined param — your choice; omit empty values). `filterIzAdrese(upit: string): Filter` accepts with or without a leading `?`; drops numbers that are not finite (`cenaOd=abc` → no key), drops `minOcena` outside 1–5, drops dates not matching `YYYY-MM-DD`; returns `{}` for "". Test `src/services/filterUrl.test.ts` with the brief's cases verbatim plus a dates case.
+- Katalog: the filter lives in the URL (`useSearchParams`), so browser Back restores the previous search. Text fields update the URL on submit (a "Primeni"/"Traži" button or Enter) or debounced — choose the simplest thing that keeps Back useful (do not push a history entry per keystroke; `replace` for typing is fine if you apply on submit). Seven controls exactly as the spec says (naziv; opis incl. sadnja i nega; tip = multiple checkboxes from `sviTipovi`; ciljna grupa = select from `sveCiljneGrupe` with an "sve" option; datum proizvodnje od–do = two date inputs; cena od–do = two number inputs; recenzije = minimum average rating select + text searched in reviews). Each control has a `<label>` and a one-line hint (`aria-describedby`). Active filters as removable tags (button with accessible name „Ukloni filter: …”), „Obriši sve”, result count („Pronađeno: 5 biljaka” with correct plural). Empty result: message plus a concrete suggestion of what to change (name the active criteria). Reversed range (cenaOd > cenaDo, datumOd > datumDo): a clear message that the range is reversed and how to fix it, no crash. Header quick search navigates to `/katalog?naziv=…`.
+- Plant card (`KarticaBiljke.tsx`): drawing, name, šifra, `Ocena`, three tags (e.g. first types / target group), price with rank („1.290 RSD”, thousands separated by a dot), „Rezerviši” button, link to `/biljka/:id`.
+- Plant page (`BiljkaStrana.tsx`): breadcrumb „Katalog / naziv” (link back to the catalog), every assignment field (naziv, opis, sadnja, nega list, tipovi, ciljne grupe, datum proizvodnje formatted as Serbian date e.g. „12. 9. 2026.”, cena with rank), table „Specifikacija” (svetlo and voda with `Merac` + plain text, temperatura, visina), section „Uputstvo za održavanje”, reviews with author, date, rating, text (and an overall `Ocena`), „Rezerviši”, „Pitaj sudo” (a normal button with an empty handler and a code comment that Zadatak 9 wires it). Unknown or non-numeric id: message and link to the catalog.
+- `DijalogRezervacije.tsx` (props `biljka`, `naZatvori`): native `<dialog>` with `showModal()`; količina (number, default 1, 1–99, validated with a message beside the field), preuzimanje (radio dostava/lično, default dostava; with dostava show the address from the logged-in user's profile, or a note that it is taken from the profile after login), napomena (textarea). Escape and „Odustani” close it; focus returns to the opener. On confirm as a logged-in user: call `rezervisi(...)` from state, close, and `obavesti("Rezervisano: <naziv> × N", { tekst: "Otvori korpu", na: () => navigate("/korpa") })`. If the same plant already sits in the cart as „rezervisano”, the notification says the quantity was increased (spec: „povećava se količina te stavke i korisnik se o tome obaveštava”).
+- Guest path (Ruling R8): for now, on confirm as a guest, navigate to `/prijava` — Zadatak 6 adds the remembered reservation and the return; keep the confirm handler shaped so Zadatak 6 can insert `zapamti(...)` in one place (a single function `potvrdi()` with an `if (!aktivni)` branch).
+- Početna: short shop description (who it's for and how plants are presented), three best-rated plants (by `prosecnaOcena`, ties by `brojOcena`) as cards, link/button into the catalog, „Pitaj sudo” call to action (same no-op button until Zadatak 9).
+- Layout must not scroll horizontally at 900 px; the catalog filter panel can sit beside the results at 1280 and stack above them at narrower widths.
+
+## Your job
+Implement exactly the brief (tests first where the brief gives tests: write them, see them fail, then implement). Run `npm test` and `npm run build` (quote the output). Commit. Self-review your diff. Report. You do not dispatch subagents of any kind — review is done separately after you report. Keep the code simple enough that a student can explain it line by line at an oral defense.
+
+If something is unclear or a needed package is not allowed, stop and report NEEDS_CONTEXT / BLOCKED instead of guessing.
+
+## Report
+Write the full report to `.sdd/work/zadatak-5-report.md`: what you implemented, files changed, TDD evidence (RED: failing output; GREEN: passing output), `npm test` and `npm run build` output, self-review findings, concerns.
+Then reply with ONLY (under 15 lines): Status (DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT), commits (short SHA + subject), one-line test summary, concerns, report path.
