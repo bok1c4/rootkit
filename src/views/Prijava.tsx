@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: prazno korisničko ime ili lozinka dobijaju svoje poruke uz polje. Zadatak 11: okvir „Demo nalozi” sa četiri naloga.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: prazno korisničko ime ili lozinka dobijaju svoje poruke uz polje. Zadatak 11: okvir „Demo nalozi” sa četiri naloga. Ispravka 1: nalozi i opis korpe se čitaju iz stanja aplikacije.
  * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a i da greška prijave nije označena (aria-invalid, fokus); ispravljeno.
  */
 
@@ -11,24 +11,19 @@ import { Link } from 'react-router-dom'
 import { OBJASNJENJA, useNastavak } from '../components/useNastavak.ts'
 import { useNaslov } from '../components/useNaslov.ts'
 import { procitaj } from '../services/namera.ts'
-import { DEMO_KORISNICI, DEMO_REZERVACIJE } from '../data/demo.ts'
-import { mnozinaStavki } from '../components/mnozina.ts'
+import { DEMO_KORISNICI } from '../data/demo.ts'
+import { opisKorpe } from '../services/demoNalozi.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 // Tekstovi okvira sa demo nalozima (na jednom mestu zbog prevoda).
 const DEMO_NASLOV = 'Demo nalozi'
-const DEMO_PRAZNA_KORPA = 'prazna korpa'
 const DEMO_POPUNI = 'Popuni'
 const DEMO_POPUNI_NALOG = 'Popuni nalog'
 
-// „prazna korpa” ili „2 rezervisane stavke” (broje se samo rezervisane).
-function stanjeKorpe(korisnickoIme: string): string {
-  const n = DEMO_REZERVACIJE.filter((r) => r.korisnickoIme === korisnickoIme && r.status === 'rezervisano').length
-  return n === 0 ? DEMO_PRAZNA_KORPA : mnozinaStavki(n)
-}
-
 export default function Prijava() {
-  const { prijava, obavesti } = useStanje()
+  const { prijava, obavesti, korisnici, rezervacije } = useStanje()
+  // Samo demo nalozi koji stvarno postoje u aplikaciji (podaci iz stanja, ne iz konstanti).
+  const demoNalozi = korisnici.filter((k) => DEMO_KORISNICI.some((d) => d.korisnickoIme === k.korisnickoIme))
   useNaslov('Prijava')
   const id = useId()
   const [ime, postaviIme] = useState('')
@@ -76,10 +71,11 @@ export default function Prijava() {
           <b>{DEMO_NASLOV}</b>
         </p>
         <ul>
-          {DEMO_KORISNICI.map((k) => (
+          {demoNalozi.map((k) => (
             <li key={k.korisnickoIme}>
               <span>
-                {k.korisnickoIme} / {k.lozinka} <span className="mute">({stanjeKorpe(k.korisnickoIme)})</span>
+                {k.ime} {k.prezime} — {k.korisnickoIme} / {k.lozinka}{' '}
+                <span className="mute">({opisKorpe(rezervacije, k.korisnickoIme)})</span>
               </span>
               <button
                 type="button"

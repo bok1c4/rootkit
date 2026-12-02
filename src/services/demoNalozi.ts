@@ -1,0 +1,37 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 (ispravka 1) iz zahteva kontrolora; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { DEMO_KORISNICI, DEMO_REZERVACIJE } from '../data/demo.ts'
+import type { Korisnik, Rezervacija } from '../models/modeli.ts'
+
+// Starije sačuvane podatke (npr. samo „demo”) dopunjuje demo nalozima koji nedostaju.
+// Za dodat nalog dolaze i njegove demo rezervacije; za naloge koji već postoje ništa se ne vraća
+// (korisnik je rezervaciju možda namerno obrisao).
+export function dopuniDemoNalozima(
+  korisnici: Korisnik[],
+  rezervacije: Rezervacija[],
+): { korisnici: Korisnik[]; rezervacije: Rezervacija[] } {
+  const nedostaju = DEMO_KORISNICI.filter((d) => !korisnici.some((k) => k.korisnickoIme === d.korisnickoIme))
+  const imena = nedostaju.map((k) => k.korisnickoIme)
+  const nove = DEMO_REZERVACIJE.filter(
+    (r) => imena.includes(r.korisnickoIme) && !rezervacije.some((x) => x.id === r.id),
+  )
+  return { korisnici: [...korisnici, ...nedostaju], rezervacije: [...rezervacije, ...nove] }
+}
+
+// Opis korpe naloga iz stvarnih podataka: „1 rezervisano, 1 pristiglo” ili „prazna korpa”.
+export function opisKorpe(rezervacije: Rezervacija[], korisnickoIme: string): string {
+  const njene = rezervacije.filter((r) => r.korisnickoIme === korisnickoIme)
+  const delovi = (['rezervisano', 'pristiglo', 'otkazano'] as const)
+    .map((status) => ({ status, n: njene.filter((r) => r.status === status).length }))
+    .filter((d) => d.n > 0)
+    .map((d) => `${d.n} ${d.status}`)
+  return delovi.length === 0 ? 'prazna korpa' : delovi.join(', ')
+}
+
+/* REFLEKSIJA (autor, 50–100 reči): */

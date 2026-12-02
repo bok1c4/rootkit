@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju).
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju). Ispravka 1: Escape zatvara panel samo kad je fokus u panelu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -22,7 +22,7 @@ export default function Panel() {
   const oblast = useRef<HTMLDivElement>(null)
   const vratiFokus = useRef(false) // polje za unos se onemogući dok se čeka, pa mu se posle vraća fokus
 
-  // Ctrl+K otvara panel (ili samo vraća fokus u polje), Escape ga zatvara.
+  // Ctrl+K otvara panel (ili samo vraća fokus u polje), Escape ga zatvara samo kad je fokus u panelu.
   useEffect(() => {
     function naTaster(e: KeyboardEvent) {
       const dijalogOtvoren = document.querySelector('dialog[open]') !== null
@@ -31,7 +31,7 @@ export default function Panel() {
         if (dijalogOtvoren) return // iza modalnog dijaloga panel ne bi mogao da dobije fokus
         if (otvoren) ulaz.current?.focus()
         else otvori()
-      } else if (e.key === 'Escape' && otvoren && !dijalogOtvoren) {
+      } else if (e.key === 'Escape' && otvoren && !dijalogOtvoren && document.getElementById(PANEL_ID)?.contains(document.activeElement)) {
         zatvori()
       }
     }

@@ -1,0 +1,61 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika; pregleda ga AI pregledač. Ispravka 1: dopuna starih sačuvanih podataka demo nalozima i opis korpe iz stvarnih podataka.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { expect, test } from 'vitest'
+import { DEMO_KORISNICI, DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
+import type { Korisnik, Rezervacija } from '../models/modeli.ts'
+import { dopuniDemoNalozima, opisKorpe } from './demoNalozi.ts'
+
+const ana: Korisnik = { ...DEMO_KORISNIK, korisnickoIme: 'ana', lozinka: 'tajna1' }
+const r = (id: string, korisnickoIme: string, status: Rezervacija['status']): Rezervacija => ({
+  id,
+  korisnickoIme,
+  biljkaId: 1,
+  kolicina: 1,
+  preuzimanje: 'licno',
+  napomena: '',
+  status,
+  datum: '2026-11-01',
+})
+
+test('dopuna: sačuvan samo demo dobija marka, jelenu i stefana sa njihovim rezervacijama', () => {
+  const stara = DEMO_REZERVACIJE.filter((x) => x.korisnickoIme === 'demo')
+  const s = dopuniDemoNalozima([DEMO_KORISNIK], stara)
+  expect(s.korisnici).toEqual(DEMO_KORISNICI)
+  expect(s.rezervacije).toEqual(DEMO_REZERVACIJE)
+})
+
+test('dopuna: tuđi korisnici i rezervacije ostaju, nema duplikata pri ponovnom pozivu', () => {
+  const sacuvane = [r('ana-1', 'ana', 'rezervisano')]
+  const prvi = dopuniDemoNalozima([ana, DEMO_KORISNIK], sacuvane)
+  expect(prvi.korisnici.slice(0, 2)).toEqual([ana, DEMO_KORISNIK])
+  expect(prvi.rezervacije).toContainEqual(sacuvane[0])
+  const drugi = dopuniDemoNalozima(prvi.korisnici, prvi.rezervacije)
+  expect(drugi).toEqual(prvi)
+})
+
+test('dopuna: obrisana demo rezervacija postojećeg demo naloga se ne vraća', () => {
+  const bez = DEMO_REZERVACIJE.filter((x) => x.id !== 'marko-2')
+  const s = dopuniDemoNalozima(DEMO_KORISNICI, bez)
+  expect(s.rezervacije.some((x) => x.id === 'marko-2')).toBe(false)
+})
+
+test('dopuna: rezervacija sa već zauzetim id-jem se ne dodaje drugi put', () => {
+  const s = dopuniDemoNalozima([DEMO_KORISNIK], [r('marko-1', 'ana', 'pristiglo')])
+  expect(s.rezervacije.filter((x) => x.id === 'marko-1')).toHaveLength(1)
+})
+
+test('opis korpe: prazna korpa, ili brojevi po statusu bez nula', () => {
+  expect(opisKorpe([], 'stefan')).toBe('prazna korpa')
+  expect(opisKorpe([r('a', 'ana', 'rezervisano')], 'stefan')).toBe('prazna korpa')
+  const sve = [r('1', 'ana', 'rezervisano'), r('2', 'ana', 'pristiglo'), r('3', 'ana', 'otkazano')]
+  expect(opisKorpe(sve, 'ana')).toBe('1 rezervisano, 1 pristiglo, 1 otkazano')
+  expect(opisKorpe([r('1', 'ana', 'pristiglo'), r('2', 'ana', 'pristiglo')], 'ana')).toBe('2 pristiglo')
+})
+
+/* REFLEKSIJA (autor, 50–100 reči): */

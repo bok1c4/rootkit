@@ -75,3 +75,22 @@ dist/assets/index-DfBVtgUh.js   359.39 kB │ gzip: 112.17 kB
 - Indikator je unutar dugmeta (jedna tabulatorska tačka); zasebnog `title` na SVG-u nema, `title` dugmeta pokriva i indikator.
 - Panel nije dobio indikator u svom zaglavlju (opciono u briefu).
 - U `CLAUDE.md` fajl u korenu projekta (untracked) nisam dirao, niti ga komitovao.
+
+## Ispravka 1 (ai-log/44-zadatak11-ispravka1.md)
+1. **Demo nalozi iz stanja.** Novi `src/services/demoNalozi.ts` (čiste funkcije, sa testovima u `demoNalozi.test.ts`): `dopuniDemoNalozima` dodaje demo naloge koji nedostaju u sačuvanim podacima i samo za njih njihove demo rezervacije (id koji već postoji se ne dodaje; rezervacije postojećih naloga se ne vraćaju, jer je korisnik mogao da ih obriše); `opisKorpe` daje „1 rezervisano, 1 pristiglo, 1 otkazano” ili „prazna korpa”. `ucitaj()` poziva dopunu. `Prijava.tsx` čita `korisnici` i `rezervacije` iz `useStanje()`, prikazuje samo postojeće demo naloge, u obliku „Marko Jovanović — marko / marko123 (opis korpe)”. Stari testovi skladišta prilagođeni (korisnici se sada dopunjuju), dodat test migracije „samo demo”.
+2. **Dvostruki pozdrav.** Pozdrav se dodaje funkcionalnim ažuriranjem „samo ako nema poruka”, pa je idempotentan (StrictMode) i radi posle „Vrati demo podatke”. U produkcionom build-u u pregledaču: jedan pozdrav.
+3. **Indikator** izdvojen iz dugmeta: `<div className="sudo-grupa">` sa znakom (26 px, okvir i pozadina `--bg`, ink boja, svetlo sa belim obodom) ispred dugmeta; isti `title` na znaku i dugmetu, znak je `aria-hidden`, stanje ostaje u imenu dugmeta. Provereno u pregledaču na 1280 (znak 38×34 px, jasno vidljiv, bez vodoravnog klizanja) i na 900 sa otvorenim panelom (grupa indikator + sudo prelazi zajedno u drugi red zaglavlja, bez preklapanja). Stanja „razmišlja” i „nova poruka” nisu vizuelno proveravana u pregledaču (samo stilovi iz prvog kruga).
+4. **Escape** zatvara panel samo kad je fokus unutar panela.
+5. `otvorenRef` se postavlja u efektu (nema više upozorenja za Agent.tsx na tom mestu); dodat test `tekstStanja('nova', true)`.
+Blokovi AI USE DISCLOSURE ažurirani (ai-log/44 u stavci 2). LF krajevi proveravani.
+
+### npm test
+```
+ Test Files  17 passed (17)
+      Tests  169 passed (169)
+```
+### npm run build
+```
+✓ 75 modules transformed.
+✓ built in 98ms
+```

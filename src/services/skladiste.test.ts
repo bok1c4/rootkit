@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame. Završne ispravke: test prazne liste korisnika.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika. Zadatak 9: testovi za podešavanja Ollame. Završne ispravke: test prazne liste korisnika. Zadatak 11: testovi za sessionStorage ključ i dopunu demo nalozima.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -66,7 +66,7 @@ test('ucitaj: pokvaren ključ ne briše ostale', () => {
   )
   const s = ucitaj()
   expect(s.rezervacije).toEqual(DEMO_REZERVACIJE)
-  expect(s.korisnici).toEqual([ana])
+  expect(s.korisnici).toEqual([ana, ...DEMO_KORISNICI]) // demo nalozi se dopunjuju
 })
 
 test('ucitaj: pogrešan oblik ključa se zamenjuje demo podacima', () => {
@@ -91,7 +91,7 @@ test('ucitaj: elementi pogrešnog oblika vraćaju demo podatke tog ključa', () 
     )
     const s = ucitaj()
     expect(s.rezervacije).toEqual(DEMO_REZERVACIJE)
-    expect(s.korisnici).toEqual([ana])
+    expect(s.korisnici).toEqual([ana, ...DEMO_KORISNICI])
   })
   vi.stubGlobal('localStorage', napraviMagacin({ [KLJUCEVI.korisnici]: '[null]', [KLJUCEVI.recenzije]: '{"1":[5]}' }))
   const s = ucitaj()
@@ -127,7 +127,7 @@ test('ucitaj ne baca grešku ni kad localStorage nije dostupan', () => {
 test('sacuvaj pa ucitaj vraća isto stanje', () => {
   vi.stubGlobal('localStorage', napraviMagacin())
   const stanje = {
-    korisnici: [ana],
+    korisnici: [ana, ...DEMO_KORISNICI],
     aktivni: 'ana',
     rezervacije: [],
     recenzije: { 1: [{ autor: 'Ana A.', datum: '2026-12-01', ocena: 5, tekst: 'ok' }] },
@@ -201,6 +201,20 @@ test('Ollama podešavanja ne bacaju grešku kad localStorage nije dostupan i ne 
   })
   expect(ucitajOllamu()).toEqual(OLLAMA_PODRAZUMEVANO)
   expect(() => sacuvajOllamu(OLLAMA_PODRAZUMEVANO)).not.toThrow()
+})
+
+test('ucitaj: stariji sačuvani podaci (samo demo) dobijaju marka, jelenu i stefana sa rezervacijama', () => {
+  const staraRez = DEMO_REZERVACIJE.filter((r) => r.korisnickoIme === 'demo')
+  vi.stubGlobal(
+    'localStorage',
+    napraviMagacin({
+      [KLJUCEVI.korisnici]: JSON.stringify([DEMO_KORISNIK]),
+      [KLJUCEVI.rezervacije]: JSON.stringify(staraRez),
+    }),
+  )
+  const s = ucitaj()
+  expect(s.korisnici).toEqual(DEMO_KORISNICI)
+  expect(s.rezervacije).toEqual(DEMO_REZERVACIJE)
 })
 
 test('sudo zatvoren: podrazumevano nije, pamti se u sessionStorage i vraća na otvoren', () => {

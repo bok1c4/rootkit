@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.
  */
 
@@ -74,7 +74,6 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   const najnovije = useRef({ stanjeApp, navigate, podesavanja })
   najnovije.current = { stanjeApp, navigate, podesavanja }
   const otvorenRef = useRef(otvoren) // da posalji() zna da li je panel otvoren kad odgovor stigne
-  otvorenRef.current = otvoren
   const stanjeRef = useRef(stanjeAgenta) // stanje razgovora, uvek najnovije (i usred asinhronog poziva)
   const cekaRef = useRef(false) // zaštita od slanja dok se čeka odgovor
   const brojac = useRef(0) // id-jevi poruka
@@ -112,13 +111,17 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     postaviSudoZatvoren(true) // ostaje zatvoren do kraja kartice
   }, [])
 
-  // Prvo otvaranje (i otvaranje posle „Vrati demo podatke”) prikazuje pozdrav.
   useEffect(() => {
-    if (otvoren && poruke.length === 0) {
-      const p = pozdrav()
-      dodaj([{ od: 'sudo', tekst: p.tekst, odgovor: p }])
-    }
-  }, [otvoren, poruke.length, dodaj])
+    otvorenRef.current = otvoren
+  }, [otvoren])
+
+  // Prvo otvaranje (i otvaranje posle „Vrati demo podatke”) prikazuje pozdrav.
+  // Pozdrav se dodaje samo ako još nema poruka, pa se ne udvostručuje ni kad React efekat pokrene dvaput (StrictMode).
+  useEffect(() => {
+    if (!otvoren) return
+    const p = pozdrav()
+    postaviPoruke((stare) => (stare.length > 0 ? stare : [{ id: ++brojac.current, od: 'sudo', tekst: p.tekst, odgovor: p }]))
+  }, [otvoren, poruke.length])
 
   // „Vrati demo podatke” menja demoEpoha: razgovor počinje ispočetka (Ruling R10).
   useEffect(() => {

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). U Zadatku 5 brza pretraga vodi na katalog. Zadatak 7: krajevi redova vraćeni na LF. Zadatak 9: dugme sudo otvara i zatvara panel agenta. Zadatak 11: indikator agenta uz dugme sudo, title sa prečicom Ctrl+K.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). U Zadatku 5 brza pretraga vodi na katalog. Zadatak 7: krajevi redova vraćeni na LF. Zadatak 9: dugme sudo otvara i zatvara panel agenta. Zadatak 11: indikator agenta uz dugme sudo, title sa prečicom Ctrl+K. Ispravka 1: indikator je izdvojen ispred dugmeta.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -34,6 +34,7 @@ export default function Zaglavlje() {
   }
   const stanje = stanjeIndikatora(ceka, nova)
   const opisStanja = tekstStanja(stanje, podesavanja.ukljuceno)
+  const naslov = `${SUDO_NASLOV} — ${opisStanja} (${SUDO_PRECICA})`
   // broj „rezervisanih” stavki prijavljenog korisnika
   const uKorpi = aktivni
     ? rezervacije.filter((r) => r.korisnickoIme === aktivni.korisnickoIme && r.status === 'rezervisano').length
@@ -77,22 +78,22 @@ export default function Zaglavlje() {
           <NavLink to="/prijava">Prijava</NavLink>
         )}
       </nav>
-      <button
-        type="button"
-        id={SUDO_DUGME_ID}
-        className="sudo-dugme"
-        aria-expanded={otvoren}
-        aria-controls={PANEL_ID}
-        aria-keyshortcuts="Control+K"
-        title={`${SUDO_NASLOV} — ${opisStanja} (${SUDO_PRECICA})`}
-        onClick={() => (otvoren ? zatvori() : otvori())}
-      >
-        <Indikator stanje={stanje} ollama={podesavanja.ukljuceno} />
-        sudo
-        <span className="samo-citac">
-          , asistent — {opisStanja}
-        </span>
-      </button>
+      <div className="sudo-grupa">
+        <Indikator stanje={stanje} ollama={podesavanja.ukljuceno} naslov={naslov} />
+        <button
+          type="button"
+          id={SUDO_DUGME_ID}
+          className="sudo-dugme"
+          aria-expanded={otvoren}
+          aria-controls={PANEL_ID}
+          aria-keyshortcuts="Control+K"
+          title={naslov}
+          onClick={() => (otvoren ? zatvori() : otvori())}
+        >
+          sudo
+          <span className="samo-citac">, asistent — {opisStanja}</span>
+        </button>
+      </div>
       {/* Najava nove poruke dok je panel zatvoren (otvoren panel ima svoj aria-live). */}
       <span role="status" className="samo-citac">
         {nova && !otvoren ? SUDO_NOVA_PORUKA : ''}
