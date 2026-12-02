@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -67,6 +67,12 @@ test('izmeni odbija loše količine', () => {
   expect(izmeni(r1, 'r1', { ...nova, kolicina: 0 })).toBe(r1)
   expect(izmeni(r1, 'r1', { ...nova, kolicina: 100 })).toBe(r1)
   expect(izmeni(r1, 'r1', { ...nova, kolicina: 2.5 })).toBe(r1)
+})
+
+test('izmeni menja samo tri polja', () => {
+  const zlo = { kolicina: 3, preuzimanje: 'licno', napomena: 'x', status: 'pristiglo', id: 'drugi' } as Parameters<typeof izmeni>[2]
+  const r = izmeni(r1, 'r1', zlo)
+  expect(r[0]).toMatchObject({ id: 'r1', status: 'rezervisano', kolicina: 3 })
 })
 
 test('nepoznat id vraća isti niz', () => {

@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: polja se čuvaju očišćena od razmaka, prijava trimuje korisničko ime, korisničko ime se ne može menjati u profilu.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se korisničko ime čuvalo sa razmacima ("ana " se registruje, a "ana" ne može da se prijavi) i da je izmena imena u profilu kvarila vezu sa rezervacijama; ispravljeno.
  */
 
 import type { Korisnik } from '../models/modeli.ts'
@@ -48,25 +48,41 @@ export function validirajKorisnika(k: Korisnik, postojeci: Korisnik[], staroIme?
   return greske
 }
 
+// Tekstualna polja se čuvaju bez razmaka na krajevima (lozinka se ne menja).
+function ocisti(k: Korisnik): Korisnik {
+  return {
+    ...k,
+    ime: k.ime.trim(),
+    prezime: k.prezime.trim(),
+    email: k.email.trim(),
+    telefon: k.telefon.trim(),
+    adresa: k.adresa.trim(),
+    korisnickoIme: k.korisnickoIme.trim(),
+  }
+}
+
 export function registruj(korisnici: Korisnik[], novi: Korisnik): Rezultat {
   const greske = validirajKorisnika(novi, korisnici)
   if (Object.keys(greske).length > 0) return { ok: false, greske }
-  return { ok: true, korisnici: [...korisnici, novi] }
+  return { ok: true, korisnici: [...korisnici, ocisti(novi)] }
 }
 
 // Vraća korisnika ako se ime i lozinka poklapaju, inače null.
 export function prijavi(korisnici: Korisnik[], korisnickoIme: string, lozinka: string): Korisnik | null {
-  return korisnici.find((k) => k.korisnickoIme === korisnickoIme && k.lozinka === lozinka) ?? null
+  return korisnici.find((k) => k.korisnickoIme === korisnickoIme.trim() && k.lozinka === lozinka) ?? null
 }
 
-// Zamenjuje korisnika sa datim korisničkim imenom izmenjenim podacima (ime sme da se promeni ako je slobodno).
+// Zamenjuje korisnika sa datim korisničkim imenom izmenjenim podacima. Korisničko ime se ne menja (na njega se vezuju rezervacije i prijava).
 export function izmeniProfil(korisnici: Korisnik[], korisnickoIme: string, izmene: Korisnik): Rezultat {
   if (!korisnici.some((k) => k.korisnickoIme === korisnickoIme)) {
     return { ok: false, greske: { korisnickoIme: 'Korisnik nije pronađen. Prijavite se ponovo.' } }
   }
+  if (izmene.korisnickoIme.trim() !== korisnickoIme) {
+    return { ok: false, greske: { korisnickoIme: 'Korisničko ime se ne može menjati.' } }
+  }
   const greske = validirajKorisnika(izmene, korisnici, korisnickoIme)
   if (Object.keys(greske).length > 0) return { ok: false, greske }
-  return { ok: true, korisnici: korisnici.map((k) => (k.korisnickoIme === korisnickoIme ? izmene : k)) }
+  return { ok: true, korisnici: korisnici.map((k) => (k.korisnickoIme === korisnickoIme ? ocisti(izmene) : k)) }
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): */

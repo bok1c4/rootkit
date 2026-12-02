@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: novi testovi za trim i zabranu izmene korisničkog imena.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -61,17 +61,31 @@ test('prijavi', () => {
   expect(prijavi([dobar], 'niko', 'tajna1')).toBeNull()
 })
 
-test('izmeniProfil: zamenjuje korisnika, ime može da se promeni ako je slobodno', () => {
+test('izmeniProfil: zamenjuje korisnika, ostala polja se menjaju', () => {
   const marko = { ...dobar, korisnickoIme: 'marko' }
   const ulaz = [dobar, marko]
-  const a = izmeniProfil(ulaz, 'ana', { ...dobar, ime: 'Anica' })
+  const a = izmeniProfil(ulaz, 'ana', { ...dobar, ime: 'Anica', lozinka: 'novaLozinka' })
   expect(a.ok && a.korisnici.map((k) => k.ime)).toEqual(['Anica', 'Ana'])
+  expect(a.ok && a.korisnici[0].lozinka).toBe('novaLozinka')
   expect(ulaz[0].ime).toBe('Ana') // ulaz nije menjan
-  const novoIme = izmeniProfil(ulaz, 'ana', { ...dobar, korisnickoIme: 'anica' })
-  expect(novoIme.ok && novoIme.korisnici.map((k) => k.korisnickoIme)).toEqual(['anica', 'marko'])
-  expect(izmeniProfil(ulaz, 'ana', { ...dobar, korisnickoIme: 'marko' }).ok).toBe(false)
   const losa = izmeniProfil(ulaz, 'ana', { ...dobar, telefon: '1' })
   expect(!losa.ok && losa.greske).toHaveProperty('telefon')
+})
+
+test('izmeniProfil: korisničko ime se ne može menjati', () => {
+  const marko = { ...dobar, korisnickoIme: 'marko' }
+  const r = izmeniProfil([dobar, marko], 'ana', { ...dobar, korisnickoIme: 'anica' })
+  expect(r).toEqual({ ok: false, greske: { korisnickoIme: 'Korisničko ime se ne može menjati.' } })
+  expect(izmeniProfil([dobar, marko], 'ana', { ...dobar, korisnickoIme: 'marko' }).ok).toBe(false)
+})
+
+test('razmaci na krajevima se uklanjaju pri čuvanju i prijavi', () => {
+  const sa = { ...dobar, korisnickoIme: 'ana ', ime: ' Ana ', email: ' ana@primer.rs ' }
+  const reg = registruj([], sa)
+  expect(reg.ok && reg.korisnici[0]).toEqual(dobar)
+  expect(reg.ok && prijavi(reg.korisnici, ' ana ', 'tajna1')).toEqual(dobar)
+  const izm = izmeniProfil([dobar], 'ana', { ...dobar, ime: ' Anica ', korisnickoIme: 'ana ' })
+  expect(izm.ok && izm.korisnici[0].ime).toBe('Anica')
 })
 
 test('demo podaci', () => {

@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati.
+ * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno.
  */
 
 import { DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
@@ -23,6 +23,43 @@ export interface Stanje {
   recenzije: Record<number, Recenzija[]> // nove recenzije korisnika, po id-u biljke
 }
 
+const jeTekst = (x: unknown): x is string => typeof x === 'string'
+const jeBroj = (x: unknown): x is number => typeof x === 'number'
+
+function jeObjekat(x: unknown): x is Record<string, unknown> {
+  return typeof x === 'object' && x !== null && !Array.isArray(x)
+}
+
+function jeKorisnik(x: unknown): boolean {
+  return (
+    jeObjekat(x) &&
+    [x.ime, x.prezime, x.email, x.telefon, x.adresa, x.korisnickoIme, x.lozinka].every(jeTekst) &&
+    Array.isArray(x.omiljeneVrste) &&
+    x.omiljeneVrste.every(jeTekst)
+  )
+}
+
+function jeRecenzija(x: unknown): boolean {
+  return jeObjekat(x) && jeTekst(x.autor) && jeTekst(x.datum) && jeBroj(x.ocena) && jeTekst(x.tekst)
+}
+
+function jeRezervacija(x: unknown): boolean {
+  return (
+    jeObjekat(x) &&
+    [x.id, x.korisnickoIme, x.napomena, x.datum].every(jeTekst) &&
+    jeBroj(x.biljkaId) &&
+    jeBroj(x.kolicina) &&
+    (x.preuzimanje === 'dostava' || x.preuzimanje === 'licno') &&
+    (x.status === 'rezervisano' || x.status === 'pristiglo' || x.status === 'otkazano') &&
+    (x.recenzija === undefined || (jeObjekat(x.recenzija) && jeBroj(x.recenzija.ocena) && jeTekst(x.recenzija.tekst)))
+  )
+}
+
+// Recenzije: objekat čiji su svi članovi nizovi ispravnih recenzija.
+function jeSkupRecenzija(x: unknown): boolean {
+  return jeObjekat(x) && Object.values(x).every((niz) => Array.isArray(niz) && niz.every(jeRecenzija))
+}
+
 // Čita jedan ključ; vraća undefined ako ga nema, ne može da se parsira ili localStorage nije dostupan.
 function procitaj(kljuc: string): unknown {
   try {
@@ -35,18 +72,19 @@ function procitaj(kljuc: string): unknown {
 
 // Svaki ključ se proverava zasebno: pokvaren ključ se zamenjuje demo podacima, ostali ostaju.
 export function ucitaj(): Stanje {
-  const korisnici = procitaj(KLJUCEVI.korisnici)
+  const sirovi = procitaj(KLJUCEVI.korisnici)
   const aktivni = procitaj(KLJUCEVI.aktivni)
   const rezervacije = procitaj(KLJUCEVI.rezervacije)
   const recenzije = procitaj(KLJUCEVI.recenzije)
+
+  const korisnici = Array.isArray(sirovi) && sirovi.every(jeKorisnik) ? (sirovi as Korisnik[]) : [DEMO_KORISNIK]
   return {
-    korisnici: Array.isArray(korisnici) ? (korisnici as Korisnik[]) : [DEMO_KORISNIK],
-    aktivni: typeof aktivni === 'string' ? aktivni : null,
-    rezervacije: Array.isArray(rezervacije) ? (rezervacije as Rezervacija[]) : DEMO_REZERVACIJE,
-    recenzije:
-      typeof recenzije === 'object' && recenzije !== null && !Array.isArray(recenzije)
-        ? (recenzije as Record<number, Recenzija[]>)
-        : {},
+    korisnici,
+    // aktivni mora biti postojeći korisnik, inače niko nije prijavljen
+    aktivni: jeTekst(aktivni) && korisnici.some((k) => k.korisnickoIme === aktivni) ? aktivni : null,
+    rezervacije:
+      Array.isArray(rezervacije) && rezervacije.every(jeRezervacija) ? (rezervacije as Rezervacija[]) : DEMO_REZERVACIJE,
+    recenzije: jeSkupRecenzija(recenzije) ? (recenzije as Record<number, Recenzija[]>) : {},
   }
 }
 

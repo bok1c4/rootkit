@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja.
+ * (4) Uočena ograničenja ili greške: pregled je našao da je izmeni kopirao sva polja ulaza (moglo bi da prepiše status ili id); ispravljeno.
  */
 
 import type { Biljka, Preuzimanje, Rezervacija } from '../models/modeli.ts'
@@ -50,7 +50,12 @@ export function izmeni(
   izmene: { kolicina: number; preuzimanje: Preuzimanje; napomena: string },
 ): Rezervacija[] {
   if (!ispravnaKolicina(izmene.kolicina)) return sve
-  return promeni(sve, id, (r) => r.status === 'rezervisano', (r) => ({ ...r, ...izmene }))
+  return promeni(
+    sve,
+    id,
+    (r) => r.status === 'rezervisano',
+    (r) => ({ ...r, kolicina: izmene.kolicina, preuzimanje: izmene.preuzimanje, napomena: izmene.napomena }),
+  )
 }
 
 export function otkazi(sve: Rezervacija[], id: string): Rezervacija[] {

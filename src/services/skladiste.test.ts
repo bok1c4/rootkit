@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: testovi za pogrešan oblik elemenata i nepostojećeg aktivnog korisnika.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -63,6 +63,31 @@ test('ucitaj: pogrešan oblik ključa se zamenjuje demo podacima', () => {
     }),
   )
   expect(ucitaj()).toEqual(demo)
+})
+
+test('ucitaj: elementi pogrešnog oblika vraćaju demo podatke tog ključa', () => {
+  const loseRez = ['[null]', '[1]', JSON.stringify([{ ...DEMO_REZERVACIJE[0], status: 'nepoznato' }])]
+  loseRez.forEach((tekst) => {
+    vi.stubGlobal(
+      'localStorage',
+      napraviMagacin({ [KLJUCEVI.rezervacije]: tekst, [KLJUCEVI.korisnici]: JSON.stringify([ana]) }),
+    )
+    const s = ucitaj()
+    expect(s.rezervacije).toEqual(DEMO_REZERVACIJE)
+    expect(s.korisnici).toEqual([ana])
+  })
+  vi.stubGlobal('localStorage', napraviMagacin({ [KLJUCEVI.korisnici]: '[null]', [KLJUCEVI.recenzije]: '{"1":[5]}' }))
+  const s = ucitaj()
+  expect(s.korisnici).toEqual([DEMO_KORISNIK])
+  expect(s.recenzije).toEqual({})
+})
+
+test('ucitaj: aktivni koji ne postoji među korisnicima postaje null', () => {
+  vi.stubGlobal(
+    'localStorage',
+    napraviMagacin({ [KLJUCEVI.korisnici]: JSON.stringify([ana]), [KLJUCEVI.aktivni]: '"niko"' }),
+  )
+  expect(ucitaj().aktivni).toBeNull()
 })
 
 test('ucitaj ne baca grešku ni kad localStorage nije dostupan', () => {
