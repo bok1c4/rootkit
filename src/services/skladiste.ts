@@ -1,12 +1,12 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika. Zadatak 11: ucitaj vraća sva četiri demo korisnika; sessionStorage ključ za zatvoren panel sudo.
  * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve.
  */
 
-import { DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
+import { DEMO_KORISNICI, DEMO_REZERVACIJE } from '../data/demo.ts'
 import type { Korisnik, Recenzija, Rezervacija } from '../models/modeli.ts'
 
 export const KLJUCEVI = {
@@ -77,7 +77,7 @@ export function ucitaj(): Stanje {
   const rezervacije = procitaj(KLJUCEVI.rezervacije)
   const recenzije = procitaj(KLJUCEVI.recenzije)
 
-  const korisnici = Array.isArray(sirovi) && sirovi.length > 0 && sirovi.every(jeKorisnik) ? (sirovi as Korisnik[]) : [DEMO_KORISNIK]
+  const korisnici = Array.isArray(sirovi) && sirovi.length > 0 && sirovi.every(jeKorisnik) ? (sirovi as Korisnik[]) : DEMO_KORISNICI
   return {
     korisnici,
     // aktivni mora biti postojeći korisnik, inače niko nije prijavljen
@@ -134,6 +134,27 @@ export function sacuvajOllamu(p: OllamaPodesavanja): void {
     localStorage.setItem(KLJUC_OLLAMA, JSON.stringify(p))
   } catch {
     // localStorage nije dostupan: podešavanja važe do osvežavanja stranice.
+  }
+}
+
+// ---------- panel sudo: zatvoren u ovoj kartici ----------
+// sessionStorage: važi dok traje kartica. Bez ključa je panel otvoren (podrazumevano).
+export const KLJUC_SUDO_ZATVOREN = 'rootkit_sudo_zatvoren'
+
+export function sudoZatvoren(): boolean {
+  try {
+    return sessionStorage.getItem(KLJUC_SUDO_ZATVOREN) === '1'
+  } catch {
+    return false // sessionStorage nije dostupan: panel je otvoren
+  }
+}
+
+export function postaviSudoZatvoren(zatvoren: boolean): void {
+  try {
+    if (zatvoren) sessionStorage.setItem(KLJUC_SUDO_ZATVOREN, '1')
+    else sessionStorage.removeItem(KLJUC_SUDO_ZATVOREN)
+  } catch {
+    // sessionStorage nije dostupan: izbor važi samo do osvežavanja stranice.
   }
 }
 

@@ -7,9 +7,21 @@
  */
 
 import { afterEach, expect, test, vi } from 'vitest'
-import { DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
+import { DEMO_KORISNICI, DEMO_KORISNIK, DEMO_REZERVACIJE } from '../data/demo.ts'
 import type { Korisnik } from '../models/modeli.ts'
-import { KLJUC_OLLAMA, OLLAMA_PODRAZUMEVANO, KLJUCEVI, sacuvaj, sacuvajOllamu, ucitaj, ucitajOllamu, vratiDemoPodatke } from './skladiste.ts'
+import {
+  KLJUC_OLLAMA,
+  KLJUC_SUDO_ZATVOREN,
+  OLLAMA_PODRAZUMEVANO,
+  KLJUCEVI,
+  sacuvaj,
+  sacuvajOllamu,
+  sudoZatvoren,
+  postaviSudoZatvoren,
+  ucitaj,
+  ucitajOllamu,
+  vratiDemoPodatke,
+} from './skladiste.ts'
 
 // Mali localStorage u memoriji.
 function napraviMagacin(pocetno: Record<string, string> = {}) {
@@ -27,7 +39,7 @@ function napraviMagacin(pocetno: Record<string, string> = {}) {
 }
 
 const demo = {
-  korisnici: [DEMO_KORISNIK],
+  korisnici: DEMO_KORISNICI,
   aktivni: null,
   rezervacije: DEMO_REZERVACIJE,
   recenzije: {},
@@ -42,9 +54,9 @@ test('ucitaj: prazan magacin daje demo podatke', () => {
   expect(ucitaj()).toEqual(demo)
 })
 
-test('ucitaj: sačuvana prazna lista korisnika vraća demo korisnike', () => {
+test('ucitaj: sačuvana prazna lista korisnika vraća sve demo korisnike', () => {
   vi.stubGlobal('localStorage', napraviMagacin({ [KLJUCEVI.korisnici]: '[]' }))
-  expect(ucitaj().korisnici).toEqual([DEMO_KORISNIK])
+  expect(ucitaj().korisnici).toEqual(DEMO_KORISNICI)
 })
 
 test('ucitaj: pokvaren ključ ne briše ostale', () => {
@@ -83,7 +95,7 @@ test('ucitaj: elementi pogrešnog oblika vraćaju demo podatke tog ključa', () 
   })
   vi.stubGlobal('localStorage', napraviMagacin({ [KLJUCEVI.korisnici]: '[null]', [KLJUCEVI.recenzije]: '{"1":[5]}' }))
   const s = ucitaj()
-  expect(s.korisnici).toEqual([DEMO_KORISNIK])
+  expect(s.korisnici).toEqual(DEMO_KORISNICI)
   expect(s.recenzije).toEqual({})
 })
 
@@ -189,6 +201,35 @@ test('Ollama podešavanja ne bacaju grešku kad localStorage nije dostupan i ne 
   })
   expect(ucitajOllamu()).toEqual(OLLAMA_PODRAZUMEVANO)
   expect(() => sacuvajOllamu(OLLAMA_PODRAZUMEVANO)).not.toThrow()
+})
+
+test('sudo zatvoren: podrazumevano nije, pamti se u sessionStorage i vraća na otvoren', () => {
+  const magacin = napraviMagacin()
+  vi.stubGlobal('sessionStorage', magacin)
+  expect(sudoZatvoren()).toBe(false)
+  postaviSudoZatvoren(true)
+  expect(magacin.podaci[KLJUC_SUDO_ZATVOREN]).toBeDefined()
+  expect(sudoZatvoren()).toBe(true)
+  postaviSudoZatvoren(false)
+  expect(sudoZatvoren()).toBe(false)
+})
+
+test('sudo zatvoren: bez sessionStorage-a ne baca grešku i panel ostaje otvoren', () => {
+  const pokvaren = {
+    getItem: () => {
+      throw new Error('blokirano')
+    },
+    setItem: () => {
+      throw new Error('blokirano')
+    },
+    removeItem: () => {
+      throw new Error('blokirano')
+    },
+  }
+  vi.stubGlobal('sessionStorage', pokvaren)
+  expect(sudoZatvoren()).toBe(false)
+  expect(() => postaviSudoZatvoren(true)).not.toThrow()
+  expect(() => postaviSudoZatvoren(false)).not.toThrow()
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

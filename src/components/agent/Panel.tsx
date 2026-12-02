@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -39,9 +39,11 @@ export default function Panel() {
     return () => document.removeEventListener('keydown', naTaster)
   }, [otvoren, otvori, zatvori])
 
-  // Pri otvaranju fokus ide u polje za unos.
+  // Kad korisnik otvori panel, fokus ide u polje za unos. Ako je panel otvoren već pri učitavanju, fokus ostaje na stranici.
+  const bioOtvoren = useRef(otvoren)
   useEffect(() => {
-    if (otvoren) ulaz.current?.focus()
+    if (otvoren && !bioOtvoren.current) ulaz.current?.focus()
+    bioOtvoren.current = otvoren
   }, [otvoren])
 
   // Novi odgovor pomera prikaz na dno.

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Zadatak 11: još tri demo korisnika (marko, jelena, stefan) i njihove rezervacije.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -20,7 +20,45 @@ export const DEMO_KORISNIK: Korisnik = {
   lozinka: 'demo123',
 }
 
-// Po jedna rezervacija u svakom statusu (fiksni id-jevi i datumi).
+// Još tri demo naloga, svaki sa drugim omiljenim vrstama i adresom. Lozinka je ime + "123".
+const MARKO: Korisnik = {
+  ime: 'Marko',
+  prezime: 'Jovanović',
+  email: 'marko@rootkit.rs',
+  telefon: '063 222 3344',
+  adresa: 'Zmaj Jovina 5, Novi Sad',
+  omiljeneVrste: ['tropsko', 'sobna'],
+  korisnickoIme: 'marko',
+  lozinka: 'marko123',
+}
+
+const JELENA: Korisnik = {
+  ime: 'Jelena',
+  prezime: 'Petrović',
+  email: 'jelena@rootkit.rs',
+  telefon: '065 555 7788',
+  adresa: 'Knez Mihailova 22, Beograd',
+  omiljeneVrste: ['suv vazduh', 'retko zalivanje'],
+  korisnickoIme: 'jelena',
+  lozinka: 'jelena123',
+}
+
+const STEFAN: Korisnik = {
+  ime: 'Stefan',
+  prezime: 'Nikolić',
+  email: 'stefan@rootkit.rs',
+  telefon: '060 111 2233',
+  adresa: 'Cara Dušana 8, Niš',
+  omiljeneVrste: ['baštenska', 'sezonska'],
+  korisnickoIme: 'stefan',
+  lozinka: 'stefan123',
+}
+
+// Svi demo nalozi, demo prvi. Stefan nema nijednu rezervaciju (prazna korpa).
+export const DEMO_KORISNICI: Korisnik[] = [DEMO_KORISNIK, MARKO, JELENA, STEFAN]
+
+// Rezervacije svih demo naloga (fiksni id-jevi i datumi). demo ima po jednu u svakom statusu.
+// Ocena „pristiglo” rezervacije živi samo u rezervaciji; recenzije biljaka iz kataloga se ne menjaju.
 export const DEMO_REZERVACIJE: Rezervacija[] = [
   {
     id: 'demo-1',
@@ -51,6 +89,47 @@ export const DEMO_REZERVACIJE: Rezervacija[] = [
     napomena: '',
     status: 'otkazano',
     datum: '2026-11-15',
+  },
+  {
+    id: 'marko-1',
+    korisnickoIme: 'marko',
+    biljkaId: 7,
+    kolicina: 1,
+    preuzimanje: 'licno',
+    napomena: '',
+    status: 'rezervisano',
+    datum: '2026-11-30',
+  },
+  {
+    id: 'marko-2',
+    korisnickoIme: 'marko',
+    biljkaId: 5,
+    kolicina: 2,
+    preuzimanje: 'dostava',
+    napomena: 'Zvoniti na interfon.',
+    status: 'pristiglo',
+    recenzija: { ocena: 5, tekst: 'Stigla je lepo upakovana i već raste.' },
+    datum: '2026-11-05',
+  },
+  {
+    id: 'jelena-1',
+    korisnickoIme: 'jelena',
+    biljkaId: 2,
+    kolicina: 3,
+    preuzimanje: 'dostava',
+    napomena: '',
+    status: 'rezervisano',
+    datum: '2026-11-29',
+  },
+  {
+    id: 'jelena-2',
+    korisnickoIme: 'jelena',
+    biljkaId: 9,
+    kolicina: 1,
+    preuzimanje: 'licno',
+    napomena: '',
+    status: 'otkazano',
+    datum: '2026-11-12',
   },
 ]
 

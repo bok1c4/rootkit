@@ -89,12 +89,11 @@ test('razmaci na krajevima se uklanjaju pri čuvanju i prijavi', () => {
 })
 
 test('demo podaci', () => {
-  expect(DEMO_REZERVACIJE.map((r) => r.status).sort()).toEqual(['otkazano', 'pristiglo', 'rezervisano'])
+  expect(DEMO_REZERVACIJE.filter((r) => r.korisnickoIme === 'demo').map((r) => r.status).sort()).toEqual(['otkazano', 'pristiglo', 'rezervisano'])
   expect(validirajKorisnika(DEMO_KORISNIK, [])).toEqual({})
   expect(DEMO_KORISNIK.korisnickoIme).toBe('demo')
   expect(DEMO_KORISNIK.lozinka).toBe('demo123')
-  DEMO_REZERVACIJE.forEach((r) => {
-    expect(r.korisnickoIme).toBe('demo')
+  DEMO_REZERVACIJE.filter((r) => r.korisnickoIme === 'demo').forEach((r) => {
     expect(BILJKE.some((b) => b.id === r.biljkaId)).toBe(true)
   })
 })

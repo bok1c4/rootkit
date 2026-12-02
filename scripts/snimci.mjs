@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
- * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA.
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto.
  * (4) Uočena ograničenja ili greške: skripta zavisi od teksta dugmadi i oznaka u interfejsu (ako se tekst promeni, treba je ažurirati) i od putanje do instaliranog Chrome-a.
  */
 
@@ -173,20 +173,23 @@ async function pokreni() {
     }
 
     // Čisto stanje: obriše oba skladišta (aplikacija tada učitava demo podatke).
+    // Panel sudo je podrazumevano otvoren, pa se pamti da je zatvoren: stranice se snimaju bez njega.
     async function reset() {
       await idi('/')
-      await ev(`localStorage.clear(); sessionStorage.clear(); return true`)
+      await ev(`localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('rootkit_sudo_zatvoren', '1'); return true`)
       await idi('/')
+    }
+
+    // Otvara panel sudo samo ako je zatvoren (dugme sudo bi ga inače zatvorilo).
+    async function otvoriSudo() {
+      await ev(`const d = document.getElementById('sudo-dugme'); if (d.getAttribute('aria-expanded') !== 'true') d.click(); return true`)
+      await cekaj(400)
     }
 
     const klikni = async (tekst, sel = 'button,a', koren = '') => {
       await ev(`const e = nadji(${JSON.stringify(tekst)}, ${JSON.stringify(sel)}, koren(${JSON.stringify(koren)}));
         if (!e) return { greska: 'Nema elementa: ' + ${JSON.stringify(tekst)} + ' u: ' + norm(document.body.innerText).slice(0, 400) };
         e.click(); return true`)
-      await cekaj(400)
-    }
-    const kliknilSel = async (sel) => {
-      await ev(`const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return { greska: 'Nema: ' + ${JSON.stringify(sel)} }; e.click(); return true`)
       await cekaj(400)
     }
     // Polje po tekstu oznake (tačno podudaranje) ili po kraju id-a ("sufiks:cenaDo").
@@ -335,13 +338,13 @@ async function pokreni() {
 
     // 17 sudo pozdrav
     await reset()
-    await kliknilSel('#sudo-dugme')
+    await otvoriSudo()
     await cekaj(400)
     await snimi('17-sudo-pozdrav')
 
     // 18 sudo pretraga sa pogotkom
     await idi('/katalog')
-    await kliknilSel('#sudo-dugme')
+    await otvoriSudo()
     await kazi('sobna do 1000')
     // prikaz počinje od pitanja korisnika, da se vidi i šta je pitano i početak odgovora
     await ev(`const k = [...document.querySelectorAll('.agent-korisnik')].pop(); k.scrollIntoView({ block: 'start' }); return true`)
@@ -352,7 +355,7 @@ async function pokreni() {
     await reset()
     await prijaviDemo()
     await idi('/katalog')
-    await kliknilSel('#sudo-dugme')
+    await otvoriSudo()
     await kazi('naruči lavandu')
     await kazi('3')
     await klikni('Dostava', 'button', '.agent-brzi')
@@ -361,7 +364,7 @@ async function pokreni() {
     // 20 sudo i prijava: gost na koraku potvrde dobija vezu „Prijavi se”
     await reset()
     await idi('/katalog')
-    await kliknilSel('#sudo-dugme')
+    await otvoriSudo()
     await kazi('naruči lavandu')
     await kazi('3')
     await klikni('Dostava', 'button', '.agent-brzi')

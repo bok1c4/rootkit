@@ -1,0 +1,51 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { expect, test } from 'vitest'
+import { validirajKorisnika } from '../services/UserService.ts'
+import { BILJKE } from './biljke.ts'
+import { DEMO_KORISNICI, DEMO_KORISNIK, DEMO_REZERVACIJE } from './demo.ts'
+
+test('četiri demo korisnika, prvi je demo / demo123', () => {
+  expect(DEMO_KORISNICI).toHaveLength(4)
+  expect(DEMO_KORISNICI[0]).toEqual(DEMO_KORISNIK)
+  expect(DEMO_KORISNICI.map((k) => k.korisnickoIme)).toEqual(['demo', 'marko', 'jelena', 'stefan'])
+})
+
+test('svi demo korisnici prolaze validaciju', () => {
+  DEMO_KORISNICI.forEach((k) => expect(validirajKorisnika(k, [])).toEqual({}))
+})
+
+test('korisnička imena i id-jevi rezervacija su jedinstveni', () => {
+  const imena = DEMO_KORISNICI.map((k) => k.korisnickoIme)
+  expect(new Set(imena).size).toBe(imena.length)
+  const idjevi = DEMO_REZERVACIJE.map((r) => r.id)
+  expect(new Set(idjevi).size).toBe(idjevi.length)
+})
+
+test('svaka demo rezervacija pripada postojećem korisniku i postojećoj biljci', () => {
+  DEMO_REZERVACIJE.forEach((r) => {
+    expect(DEMO_KORISNICI.some((k) => k.korisnickoIme === r.korisnickoIme)).toBe(true)
+    expect(BILJKE.some((b) => b.id === r.biljkaId)).toBe(true)
+  })
+})
+
+test('stefan nema rezervacija, marko i jelena imaju po 1–3', () => {
+  const broj = (ime: string) => DEMO_REZERVACIJE.filter((r) => r.korisnickoIme === ime).length
+  expect(broj('stefan')).toBe(0)
+  expect(broj('marko')).toBeGreaterThanOrEqual(1)
+  expect(broj('marko')).toBeLessThanOrEqual(3)
+  expect(broj('jelena')).toBeGreaterThanOrEqual(1)
+  expect(broj('jelena')).toBeLessThanOrEqual(3)
+})
+
+test('ocena postoji samo u pristiglim rezervacijama, a jedna je ocenjena kod marka ili jelene', () => {
+  const ocenjene = DEMO_REZERVACIJE.filter((r) => r.recenzija !== undefined)
+  ocenjene.forEach((r) => expect(r.status).toBe('pristiglo'))
+  expect(ocenjene.some((r) => r.korisnickoIme === 'marko' || r.korisnickoIme === 'jelena')).toBe(true)
+})

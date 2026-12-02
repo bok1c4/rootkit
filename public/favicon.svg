@@ -1,8 +1,9 @@
 <!--
   AI USE DISCLOSURE
   (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
-  (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
-  (3) Korišćenje i izmene: Ikonicu (zelena pločica sa znakom terminala) je napisao AI izvršilac u Zadatku 1; u završnim ispravkama je dodat ovaj opis korišćenja AI.
+  (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md
+  (3) Korišćenje i izmene: Ikonicu (zelena pločica sa znakom terminala) je napisao AI izvršilac u Zadatku 1; u završnim ispravkama je dodat ovaj opis korišćenja AI; u Zadatku 11 dodat prazan komentar za refleksiju.
   (4) Uočena ograničenja ili greške: nisu uočena
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1c7448"/><path d="M8 10l8 6-8 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 23h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+<!-- REFLEKSIJA (autor, 50–100 reči): -->

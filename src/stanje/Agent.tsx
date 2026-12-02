@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.
  */
 
@@ -12,7 +12,7 @@ import type { Odgovor, Prilog, StanjeAgenta } from '../models/agent.ts'
 import { ChatService, type Ishod } from '../services/ChatService.ts'
 import { POCETNO_STANJE, pozdrav } from '../services/agent/korak.ts'
 import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
-import { sacuvajOllamu, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
+import { postaviSudoZatvoren, sacuvajOllamu, sudoZatvoren, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
 import { useStanje, type StanjeVrednost } from './Stanje.tsx'
 
 // Id-jevi elemenata koje povezuju zaglavlje (dugme) i panel.
@@ -29,6 +29,7 @@ export interface PorukaAgenta {
 
 interface AgentVrednost {
   otvoren: boolean
+  nova: boolean // stigao je odgovor dok je panel bio zatvoren
   poruke: PorukaAgenta[]
   stanjeAgenta: StanjeAgenta
   ceka: boolean
@@ -62,7 +63,8 @@ function izvrsiNarudzbu(
 export function AgentProvider({ children }: { children: ReactNode }) {
   const stanjeApp = useStanje()
   const navigate = useNavigate()
-  const [otvoren, postaviOtvoren] = useState(false)
+  const [otvoren, postaviOtvoren] = useState(() => !sudoZatvoren()) // otvoren po podrazumevanju
+  const [nova, postaviNova] = useState(false)
   const [poruke, postaviPoruke] = useState<PorukaAgenta[]>([])
   const [stanjeAgenta, postaviStanjeAgenta] = useState<StanjeAgenta>(POCETNO_STANJE)
   const [ceka, postaviCeka] = useState(false)
@@ -71,6 +73,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   // Funkcije ispod su stabilne (useCallback), pa najnovije vrednosti čitaju preko ref-ova.
   const najnovije = useRef({ stanjeApp, navigate, podesavanja })
   najnovije.current = { stanjeApp, navigate, podesavanja }
+  const otvorenRef = useRef(otvoren) // da posalji() zna da li je panel otvoren kad odgovor stigne
+  otvorenRef.current = otvoren
   const stanjeRef = useRef(stanjeAgenta) // stanje razgovora, uvek najnovije (i usred asinhronog poziva)
   const cekaRef = useRef(false) // zaštita od slanja dok se čeka odgovor
   const brojac = useRef(0) // id-jevi poruka
@@ -91,6 +95,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       otvorio.current = a instanceof HTMLElement && a !== document.body && a !== document.documentElement ? a : null
     }
     postaviOtvoren(true)
+    postaviNova(false)
+    postaviSudoZatvoren(false)
   }, [])
 
   // Zatvaranje: ako je fokus u panelu, vraća se na element koji ga je otvorio (ili na dugme sudo ako ga više nema).
@@ -103,6 +109,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       ;(upotrebljiv ? el : document.getElementById(SUDO_DUGME_ID))?.focus()
     }
     postaviOtvoren(false)
+    postaviSudoZatvoren(true) // ostaje zatvoren do kraja kartice
   }, [])
 
   // Prvo otvaranje (i otvaranje posle „Vrati demo podatke”) prikazuje pozdrav.
@@ -120,6 +127,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     stanjeRef.current = POCETNO_STANJE
     postaviStanjeAgenta(POCETNO_STANJE)
     postaviPoruke([])
+    postaviNova(false)
     cekaRef.current = false
     postaviCeka(false)
     upozorenoRef.current = false
@@ -174,6 +182,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       stanjeRef.current = ishod.stanje
       postaviStanjeAgenta(ishod.stanje)
       dodaj(nove)
+      if (!otvorenRef.current && nove.length > 0) postaviNova(true)
       cekaRef.current = false
       postaviCeka(false)
     },
@@ -199,8 +208,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const vrednost = useMemo<AgentVrednost>(
-    () => ({ otvoren, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja }),
-    [otvoren, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja],
+    () => ({ otvoren, nova, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja }),
+    [otvoren, nova, poruke, stanjeAgenta, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja],
   )
 
   return <AgentKontekst.Provider value={vrednost}>{children}</AgentKontekst.Provider>

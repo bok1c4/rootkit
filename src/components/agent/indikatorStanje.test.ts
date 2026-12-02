@@ -1,0 +1,24 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/42-zadatak11-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 11 iz zahteva korisnika; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import { expect, test } from 'vitest'
+import { stanjeIndikatora, tekstStanja } from './indikatorStanje.ts'
+
+test('stanje indikatora: razmišljanje ima prednost, pa nova poruka, inače spreman', () => {
+  expect(stanjeIndikatora(false, false)).toBe('spreman')
+  expect(stanjeIndikatora(true, false)).toBe('razmislja')
+  expect(stanjeIndikatora(false, true)).toBe('nova')
+  expect(stanjeIndikatora(true, true)).toBe('razmislja')
+})
+
+test('tekst stanja: reč za svako stanje, a Ollama se dodaje', () => {
+  expect(tekstStanja('spreman', false)).toBe('spreman')
+  expect(tekstStanja('razmislja', false)).toBe('razmišlja')
+  expect(tekstStanja('nova', false)).toBe('nova poruka')
+  expect(tekstStanja('spreman', true)).toBe('spreman, Ollama uključena')
+})
