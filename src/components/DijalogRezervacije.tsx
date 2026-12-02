@@ -1,14 +1,15 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { Biljka, Preuzimanje } from '../models/modeli.ts'
+import { zapamti } from '../services/namera.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 interface Props {
@@ -27,6 +28,7 @@ function proveriKolicinu(tekst: string): string | null {
 export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
   const { aktivni, rezervacije, rezervisi, obavesti } = useStanje()
   const navigate = useNavigate()
+  const location = useLocation()
   const ref = useRef<HTMLDialogElement>(null)
   const naslovId = useId()
   const kolicinaId = useId()
@@ -62,10 +64,13 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
     const k = Number(kolicina)
 
     if (!aktivni) {
-      // Gost: za sada samo na prijavu. Zadatak 6 ovde, pre navigate, dodaje zapamti(...) rezervacije
-      // i povratak na ovu stranicu posle prijave.
+      // Gost: pamtimo stranicu i popunjenu rezervaciju, pa na prijavu. Rezervaciju izvršava useNastavak posle prijave.
+      zapamti({
+        putanja: location.pathname + location.search,
+        rezervacija: { biljkaId: biljka.id, kolicina: k, preuzimanje, napomena: napomena.trim() },
+      })
       naZatvori()
-      navigate('/prijava')
+      navigate('/prijava', { state: { razlog: 'rezervacija' } })
       return
     }
 

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -767,6 +767,54 @@ fieldset.grupa > label:not(.red) {
 
 .dijalog-rezervacije textarea {
   resize: vertical;
+}
+
+/* ---- prijava, registracija, profil ---- */
+.forma-uska {
+  max-width: 520px;
+}
+
+.objasnjenje {
+  padding: 8px 12px;
+  border-left: 4px solid var(--acc);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+.demo-okvir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px dashed var(--mute);
+  border-radius: var(--r2);
+  background: var(--panel);
+}
+
+.demo-okvir p {
+  margin: 0;
+}
+
+.pregled {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+}
+
+.pregled dt {
+  font-weight: 600;
+}
+
+.pregled dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.forma-korisnika .potvrda-dugmad {
+  justify-content: flex-start;
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): */
