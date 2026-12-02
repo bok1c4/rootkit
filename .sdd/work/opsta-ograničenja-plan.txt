@@ -1,0 +1,26 @@
+## Opšta ograničenja
+
+- Folder projekta: `interakcija covek-racunar/Projekat/`. `git init` u njemu; commit posle svakog zadatka. Bez udaljenog repoa, bez `push`, bez objavljivanja.
+- Zavisnosti: `react`, `react-dom`, `react-router-dom`; razvojne: ono što donosi Vite šablon `react-ts` i `vitest`. Svaka druga zavisnost traži odobrenje korisnika. Ništa se ne instalira globalno.
+- Node 26.14.0, npm 11. Ako `npm install`, `npm run build` ili `npm test` ne rade zbog verzije Node-a, stati i pitati korisnika.
+- Samo funkcijske komponente i hook-ovi; bez klasa. Funkcije u `src/services/` (osim `skladiste.ts` i `ollama.ts`) su čiste: bez `localStorage`, `Date.now`, `Math.random`, `fetch`; vreme i id dobijaju kao argumente.
+- Bez `dangerouslySetInnerHTML`. Odgovor agenta je podatak, komponenta ga crta.
+- Jezik interfejsa: srpski, latinica, sa dijakriticima. Imena u kodu: srpski bez dijakritika (izuzeci po ugledu na vežbe: `PlantService`, `UserService`, `ChatService`, `handleUserInput`, vrednosti `intent`).
+- CSS se piše ručno, sa promenljivama iz mockupa (`--bg`, `--panel`, `--ink`, `--mute`, `--line`, `--acc`). Kontrast teksta najmanje 4,5:1. Sve radi tastaturom; fokus je vidljiv; svako polje forme ima `<label>`.
+- Uređaj je laptop (širina 1280). Na širini 900 ništa ne sme da se preklapa niti da izazove vodoravno klizanje.
+- Slike biljaka su sopstveni SVG crteži. Bez tuđih fotografija, fontova sa mreže i spoljnih skripti.
+- Adresa profesorovog Ollama servera se ne upisuje ni u kod ni u dokumente.
+- **Prijava korišćenja AI** (Sporazum o korišćenju VI, Odeljak D, „Format prijave”):
+  - Svaki fajl sa kodom počinje blokom komentara `AI USE DISCLOSURE` sa četiri stavke: (1) alat — `Anthropic. (2026). Claude Code (Claude Opus 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code` (APA 7); (2) upit — putanja do upita u `ai-log/` iz kog je fajl nastao; (3) kako je izlaz korišćen i menjan — iz dnevnika i nalaza pregleda; (4) uočena ograničenja ili greške — iz nalaza pregleda, ili „nisu uočena”.
+  - Kad je AI napisao samo deo fajla, taj deo se označava inline komentarom `// AI:`.
+  - Na kraju svakog fajla sa kodom stoji prazan komentar `REFLEKSIJA (autor, 50–100 reči):`. Popunjava ga autor, ne agent.
+  - Svaki upit poslat podagentu (izvršiocu, pregledaču, ispravci) čuva se doslovno kao `ai-log/NN-zadatakN-uloga.md`, pre slanja.
+- Posle svakog zadatka: `npm test` i `npm run build` prolaze, a izlaz je viđen.
+
+## Na šta pregled posebno pazi
+
+1. **Rezervacija bez prijave** → korisnik ide na prijavu i posle nje se vraća na započetu radnju; rezervacija se ne gubi i ne duplira. (Zadatak 6.)
+2. **Pokvaren ili prazan `localStorage`** (ručno izmenjen, stara verzija) → aplikacija se učitava sa demo podacima, bez bele strane. (Zadatak 3.)
+3. **Pretraga bez rezultata i besmislen opseg** (cena od veće do manje, datum od posle do) → poruka šta promeniti, bez greške. (Zadaci 2 i 5.)
+4. **Agent i nerazumljiv unos, prazan unos, unos dok traje naručivanje** → sudo ostaje u toku, nudi brze odgovore, „nazad” i „ispočetka” uvek rade. (Zadatak 8.)
+5. **Ollama nedostupna ili vraća neispravan JSON** → sudo to kaže jednom i nastavlja sa pravilima; aplikacija ne staje. (Zadatak 8.)

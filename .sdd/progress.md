@@ -1,0 +1,53 @@
+# SDD ledger — plan: interakcija covek-racunar/Projekat/PLAN.md
+
+Spec: `DIZAJN.md` (same folder); assignment PDF read 2026-12-02 and checked against the plan — no conflict found.
+Base commit: 4b974ba (DIZAJN.md, PLAN.md, mockup-izgled.html).
+Workspace: `.sdd/work/` (briefs, reports, review packages; `*.diff` git-ignored). Shared subagent rules: `.sdd/work/zajednicko.md`.
+Models: implementers and task reviewers `sonnet`; final review `fable` (Fable 5.2, listed first among Claude 5 models).
+
+## Pre-flight scan
+
+| Rows | Produces → consumes | Found |
+|---|---|---|
+| T1 self | Vite scaffold + git init + commit | git repo must exist before T1 so review packages work → ruling R1 |
+| T1 → all | routes, npm scripts | consistent |
+| T2 self | tests vs signatures | tests consistent with filtriraj rules (A ids 1, B 2, C 3 needed by T3/T8) |
+| T2 → T3, T8 | probe plants A/B/C | T3 and T8 tests need A.id=1, B.id=2, C.id=3 → ruling R5 |
+| T2 → T5, T8 | filtriraj, normalizuj, sviTipovi | consistent |
+| T3 self | tests vs rules | consistent (ukupno math checked: 2×1290+890) |
+| T3 → T4 | UserService, rezervacije, skladiste, demo | consistent |
+| T4 self | `mnozina.test.ts` tests `mnozinaOcena`, no source file named | ruling R6 |
+| T4 → T5–T7, T9 | useStanje, components | consistent; design says context with `useReducer` |
+| T5 → T6 | DijalogRezervacije, guest path "vidi zadatak 6" | T5 builds dialog, T6 adds guest redirect → ruling R8 |
+| T6 self | `namera.ts` in src/services uses sessionStorage vs purity rule | plan-mandated exception → ruling R7 |
+| T7 ← T4 | vratiObrisano, oceni writes plant review | consistent |
+| T8 self | tests vs rules | consistent with probe plants; Ollama failure signalling unspecified → ruling R9 |
+| T8 → T9 | ChatService, POCETNO_STANJE, Prilog | consistent |
+| T9 ← T4 | agent reset on "Vrati demo podatke" | needs hook from Stanje vratiDemo → ruling R10 |
+| T10 self | screenshots of interactive states + PDF via headless Chrome | no screenshot tooling in deps → ruling R11 |
+| Global | AI disclosure "every code file" | scope/format → rulings R2–R4 |
+
+## Rulings
+
+- Ruling R1: Controller ran `git init`, set repo-local identity (Boris Nikolic, same as the FP project repo), and committed the design docs as base 4b974ba before Task 1; Task 1's own "git init" step is therefore already done — review packages need a repo from the first task — cost if wrong: none (one extra commit).
+- Ruling R2: AI-use prompts are numbered sequentially across the whole build: `ai-log/NN-zadatakN-izvrsilac.md`, `-pregledac.md`, `-ispravkaR.md`, `-ponovni-pregledR.md`; final review `NN-zavrsni-pregled.md`. Saved before sending — cost if wrong: renaming files.
+- Ruling R3: Disclosure block goes on every code file (.ts/.tsx/.css/.js/.mjs/.html) the AI creates or edits; JSON files are exempt (cannot hold comments). Item (3)/(4) are filled at write time from what is known and updated in fix rounds; Task 10 refreshes them from this ledger — cost if wrong: a later pass to edit headers.
+- Ruling R4: Vite template files left untouched (if any) are listed in AI-KORISCENJE.md as template output rather than AI output — cost if wrong: add headers to a few config files.
+- Ruling R5: Test probe plants use ids A=1, B=2, C=3 in every test file (T3 and T8 tests reference biljkaId 1/2/3) — cost if wrong: none, tests would fail visibly.
+- Ruling R6: `mnozinaOcena` lives in `src/components/mnozina.ts` (pure, imported by Ocena.tsx) — the plan names only the test file — cost if wrong: moving one function.
+- Ruling R7: `src/services/namera.ts` may use `sessionStorage` (plan explicitly specifies it); treated as a third impure exception beside skladiste.ts/ollama.ts; tested with a stubbed global — cost if wrong: move file to src/stanje/.
+- Ruling R8: Task 5 builds the reservation dialog for logged-in users only and leaves a clear hook for guests (dialog may open; confirm path filled in Task 6) — the plan says "Kao gost: vidi zadatak 6" — cost if wrong: small rework in T6.
+- Ruling R9: `prepoznajOllamom` rejects (throws) on timeout (8 s), non-200, unparsable JSON or an invalid Namera (unknown intent, nonexistent biljkaId); `ChatService.handleUserInput` catches, keeps `nlu_fallback`, sets `upozorenje` — the plan does not say how failure is signalled — cost if wrong: minor refactor in two files.
+- Ruling R10: The agent conversation context (T9) resets when the shared state's `vratiDemo` runs (e.g. a counter/epoch in Stanje or a callback) — implementer's choice of mechanism — cost if wrong: small rework.
+- Ruling R11: Task 10 screenshots are taken by a small Node script using only Node built-ins (fetch, WebSocket) and the Chrome DevTools Protocol of the installed Chrome (`C:\Program Files\Google\Chrome\Application\chrome.exe`, headless), no new npm packages; the PDF via Chrome `--print-to-pdf` as the plan says — cost if wrong: screenshots redone manually.
+- Ruling R12: Tests run in Vitest's default node environment; storage is stubbed with `vi.stubGlobal`; no jsdom/testing-library (not in the allowed dependency list) — cost if wrong: component tests are not possible; UI is verified in the browser instead, as the plan already intends.
+
+## Tasks
+- Ruling R13: Disclosure item (1) names the models actually used — "Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5)" — instead of the plan's "Claude Opus 5.5" alone, because Sonnet subagents write and review the code and the AI-use agreement asks for an accurate disclosure (spec wins over plan; the final review model is added in AI-KORISCENJE.md) — cost if wrong: one search-and-replace over file headers.
+- Task 1 browser check (controller, built-in browser on Vite dev 5173): all 7 routes show header, footer and own h1; /nepostoji → /; console clean (only Vite/React devtools info); at 900 px scrollWidth = 900 (no horizontal scroll).
+- Task 1: review — spec OK, quality Approved; 1 Important (plan-mandated placeholder test `dim.test.ts`).
+- Ruling R14: keep `src/dim.test.ts` (plan-mandated smoke test; real service tests arrive in Task 2 and the suite stops being meaningless then) — cost if wrong: one trivial test file remains.
+- Ruling R15: `oxlint` devDependency + `lint` script accepted as Vite `react-ts` template output (current create-vite ships oxlint instead of eslint) — cost if wrong: remove one devDependency.
+- Task 1: minor (deferred → carried into Task 4 dispatch): Profil/Prijava switch in header (Task 4 owns it); global `label{display:block}` breaks checkbox labels; global `td:first-child` width rule; `body{overflow-x:hidden}` masks overflow instead of preventing it (use flex-wrap in header); `public/favicon.svg` is the Vite logo (plan: own SVG only); no `strictPort` in vite.config; per-page document title (polish).
+- Task 1: minor (deferred → Task 2 dispatch): disclosure item (1) in Task 1 files must be updated to Ruling R13 wording.
+- Task 1: complete (commits 4b974ba..d34ed64, review clean apart from plan-mandated R14)

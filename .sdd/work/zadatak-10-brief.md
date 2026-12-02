@@ -1,0 +1,11 @@
+### Zadatak 10: Dokumentacija i završni dokumenti
+
+**Fajlovi:** `docs/dokumentacija.html`, `docs/snimci/*.png`, `Dokumentacija.pdf`, `AI-KORISCENJE.md`, `ODBRANA.md`, `README.md`, `PORTFOLIO.md`.
+
+- [ ] Prolaz kroz tabelu „Zadatak → ekran” iz dizajna, kao gost i kao prijavljen korisnik; svaka stavka dobija oznaku „radi” ili se ispravlja. Prolaz kroz H1–H10 iz dizajna; svaki red se potvrđuje primerom sa ekrana.
+- [ ] Snimci ekrana (širina 1280): početna, katalog, katalog sa filterima, katalog bez rezultata, biljka, dijalog rezervacije, obaveštenje o rezervaciji, prijava, registracija sa greškama, profil, izmena profila, korpa (sva tri statusa), izmena rezervacije, ocenjivanje, potvrda brisanja, prazna korpa, sudo pozdrav, sudo pretraga sa pogotkom, sudo naručivanje, sudo i prijava.
+- [ ] `docs/dokumentacija.html`: jedan snimak po stranici, ispod njega „Funkcija: …” (šta ekran radi, ne kako izgleda). `Dokumentacija.pdf` se pravi štampanjem te stranice u headless Chrome-u (`--print-to-pdf`); proveriti da je jedan ekran po stranici.
+- [ ] `AI-KORISCENJE.md` — poseban dokument koji sporazum traži uz prototip, sa pet delova: (1) korišćeni AI alati sa APA 7 navodom; (2) svaki upit ili interakcija — spisak svih fajlova iz `ai-log/` (redni broj, zadatak, uloga, link), plus razgovor o dizajnu u glavnoj sesiji, sažet; (3) kako su izlazi procenjeni i izmenjeni — pregledi posle svakog zadatka i ispravke, iz dnevnika; (4) koji delovi dizajna su oblikovani uz AI i u kojoj meri — po odeljku „Poreklo ideja” iz `DIZAJN.md`; (5) „Refleksija (autor, 100–200 reči)” — prazno, popunjava autor.
+- [ ] `ODBRANA.md`: stavka zadatka → fajl i funkcija; kako radi agent (dva koraka, zašto pravila, kako se uključuje Ollama); zašto „demo: označi kao pristiglo” i zbir samo za „rezervisano”; razlike u odnosu na vežbe (React umesto Vue, isti raspored servisa); pet izmena koje profesor može da zatraži i gde se prave.
+- [ ] `README.md` (pokretanje, testovi, struktura) i `PORTFOLIO.md` na engleskom po uzoru `funkcionalno programiranjee/FP/Projekat/PORTFOLIO.md`; ne objavljivati.
+- [ ] Proveriti da svaki fajl sa kodom u `src/` ima blok `AI USE DISCLOSURE` sa sve četiri stavke i prazan komentar za refleksiju; ispisati spisak fajlova kojima nešto nedostaje (očekivano: nijedan). `npm test` i `npm run build`; commit.
