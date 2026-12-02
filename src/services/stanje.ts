@@ -1,9 +1,15 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 (reducer je izdvojen iz Stanje.tsx posle pregleda, da bi mogao da se testira); pregleda ga AI pregledač. Završne ispravke: „Poništi” vraća baš svoju obrisanu stavku (događaj nosi rezervaciju i mesto), polje obrisano je uklonjeno iz stanja.
- * (4) Uočena ograničenja ili greške: pregled je našao da reducer nije testiran i da je van services; ispravljeno.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md,
+ *     ai-log/40-zavrsni-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 (reducer je izdvojen iz
+ *     Stanje.tsx posle pregleda, da bi mogao da se testira); pregleda ga AI pregledač. Završne
+ *     ispravke: „Poništi” vraća baš svoju obrisanu stavku (događaj nosi rezervaciju i mesto), polje
+ *     obrisano je uklonjeno iz stanja.
+ * (4) Uočena ograničenja ili greške: pregled je našao da reducer nije testiran i da je van
+ *     services; ispravljeno.
  */
 
 import type { Korisnik, Preuzimanje, Recenzija, Rezervacija } from '../models/modeli.ts'

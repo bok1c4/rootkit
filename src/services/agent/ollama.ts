@@ -1,8 +1,11 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Zadatak 13: upit sadrži jezik interfejsa, nazive biljaka na oba jezika i srpske ključeve tipova i grupa; validacija odgovora nepromenjena.
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI
+ *     pregledač. Zadatak 13: upit sadrži jezik interfejsa, nazive biljaka na oba jezika i srpske
+ *     ključeve tipova i grupa; validacija odgovora nepromenjena.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
