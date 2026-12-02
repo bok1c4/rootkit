@@ -51,7 +51,7 @@ Tokom završnog pregleda (2. 12. 2026) autor je tražio: više demo korisnika, s
 
 ## 6. Grane
 
-`razvoj` je cela stvarna istorija: 62 commit-a do commit-a `cabda86`, svi od 2. 12. 2026 (`git log`), sa procesnim fajlovima. Po odluci R33 iz `razvoj` se na kraju izvodi `main` bez procesnih fajlova (`.sdd/`, `ai-log/`, `PLAN.md`, `DIZAJN.md`, `ODBRANA.md`, `PORTFOLIO.md`, `mockup-izgled.html`), po jedan commit po izdanju, čija poruka imenuje commit sa `razvoj`. Prvi commit grane `main` napravljen je 2. 12. 2026 iz grane `razvoj` posle čistog ponovnog pregleda (upit 57); njegova poruka imenuje izvorni commit. Nijedna grana se ne objavljuje; pravljenje repozitorijuma i GitHub Pages čekaju izričito autorovo odobrenje (R37).
+`razvoj` je cela stvarna istorija: 62 commit-a do commit-a `cabda86`, svi od 2. 12. 2026 (`git log`), sa procesnim fajlovima. Po odluci R33 iz `razvoj` se na kraju izvodi `main` bez procesnih fajlova (`.sdd/`, `ai-log/`, `PLAN.md`, `DIZAJN.md`, `ODBRANA.md`, `PORTFOLIO.md`, `mockup-izgled.html`), po jedan commit po izdanju, čija poruka imenuje commit sa `razvoj`. Prvi commit grane `main` napravljen je 2. 12. 2026 iz grane `razvoj` posle čistog ponovnog pregleda (upit 57); njegova poruka imenuje izvorni commit. Po izričitom odobrenju autora (R37) repozitorijum je objavljen 2. 12. 2026 na https://github.com/bok1c4/rootkit (grane `main` i `razvoj`), a izgrađena aplikacija na https://bok1c4.github.io/rootkit/ (grana `gh-pages`).
 
 ## 7. Brojke
 

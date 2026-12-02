@@ -30,9 +30,9 @@ The agent panel is open by default and an indicator next to the "sudo" button sh
 - A script (`npm run snimci`) drives headless Chrome through the DevTools protocol, takes the screenshots in both languages and checks that the browser console stays clean on every page in both languages (0 errors on the last run).
 
 ## Links
-- Live demo: https://bok1c4.github.io/rootkit/ (after publishing; not live yet)
-- Repository: https://github.com/bok1c4/rootkit (after publishing; local git repository only for now)
-- How it was made (process): `PROCES.md` on the `razvoj` branch of that repository (after publishing)
+- Live demo: https://bok1c4.github.io/rootkit/
+- Repository: https://github.com/bok1c4/rootkit (branch `main`: the product)
+- How it was made (process): https://github.com/bok1c4/rootkit/blob/razvoj/PROCES.md (branch `razvoj`: full history, prompts in `ai-log/`, build ledger in `.sdd/progress.md`)
 
 ## Media (paths in the repository)
 | File | What it shows |
