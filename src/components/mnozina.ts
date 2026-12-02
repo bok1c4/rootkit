@@ -1,0 +1,27 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+// Srpska množina: 1, 21, 31… (ali ne 11) → prvi oblik; 2–4, 22–24… (ali ne 12–14) → drugi; ostalo → treći.
+function oblik(n: number, jedan: string, malo: string, mnogo: string): string {
+  const poslednja = n % 10
+  const poslednjeDve = n % 100
+  if (poslednja === 1 && poslednjeDve !== 11) return jedan
+  if (poslednja >= 2 && poslednja <= 4 && !(poslednjeDve >= 12 && poslednjeDve <= 14)) return malo
+  return mnogo
+}
+
+// „ocena” uz broj: 1 ocena, 2 ocene, 5 ocena. Za 1, 21… se kaže „ocena” (kao i za 5), pa su oblici jedan = mnogo.
+export function mnozinaOcena(n: number): string {
+  return oblik(n, 'ocena', 'ocene', 'ocena')
+}
+
+// Cela fraza za zaglavlje: „1 rezervisana stavka”, „3 rezervisane stavke”, „5 rezervisanih stavki”.
+export function mnozinaStavki(n: number): string {
+  return `${n} ${oblik(n, 'rezervisana stavka', 'rezervisane stavke', 'rezervisanih stavki')}`
+}
+/* REFLEKSIJA (autor, 50–100 reči): */

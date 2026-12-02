@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -35,10 +35,6 @@ body {
   font-family: var(--font);
   font-size: 14px;
   line-height: 1.45;
-}
-
-body {
-  overflow-x: hidden;
 }
 
 a {
@@ -94,7 +90,8 @@ h3 {
 .zaglavlje {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   padding: 12px 20px;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
@@ -152,9 +149,13 @@ h3 {
 
 /* ---- polje i oznaka polja ---- */
 label {
+  font-weight: 600;
+}
+
+/* Oznaka iznad polja: u okviru .polje; oznake uz potvrdne kućice i radio dugmad ostaju u redu. */
+.polje > label {
   display: block;
   margin-bottom: 4px;
-  font-weight: 600;
 }
 
 .brza-pretraga label {
@@ -251,7 +252,7 @@ td {
   overflow-wrap: anywhere;
 }
 
-td:first-child {
+table.spec td:first-child {
   color: var(--mute);
   width: 40%;
   border-right: 1px solid var(--line);
@@ -265,4 +266,236 @@ td:first-child {
   .sadrzaj {
     padding: 14px 12px 20px;
   }
+}
+
+/* ---- zajedničke komponente (Zadatak 4) ---- */
+.samo-citac {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* značka sa brojem uz Korpu */
+.znacka {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ocena: listići */
+.ocena {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ocena-listici {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.list {
+  width: 16px;
+  height: 16px;
+  color: var(--acc);
+}
+
+/* biranje ocene: radio dugmad sakrivena vizuelno, ali dostupna tastaturom */
+.ocena-izbor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ocena-izbor legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.ocena-izbor label {
+  position: relative;
+  cursor: pointer;
+}
+
+.ocena-izbor input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ocena-stavka {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--mute);
+  border-radius: var(--r2);
+  background: var(--panel);
+}
+
+.ocena-izbor input:checked + .ocena-stavka {
+  border-color: var(--acc);
+  font-weight: 700;
+}
+
+.ocena-izbor input:focus-visible + .ocena-stavka {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.ocena-izbor .list {
+  width: 18px;
+  height: 18px;
+}
+
+/* status: boja i tekst (uz znak), kontrast teksta bar 7:1 */
+.status {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: var(--r3);
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-rezervisano {
+  background: #fff1cc;
+  color: #6b4200;
+}
+
+.status-pristiglo {
+  background: #dff3e7;
+  color: #14532d;
+}
+
+.status-otkazano {
+  background: #fde8e8;
+  color: #8b1e1e;
+}
+
+/* obaveštenja */
+.obavestenja {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+}
+
+.obavestenje {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #ffffff;
+  border-radius: var(--r);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.obavestenje > span {
+  flex: 1;
+  min-width: 140px;
+}
+
+.obavestenje button {
+  padding: 4px 12px;
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.obavestenje button.obavestenje-zatvori {
+  padding: 2px 9px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.obavestenje :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* potvrda (dijalog) */
+.potvrda {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--mute);
+  border-radius: var(--r);
+}
+
+.potvrda::backdrop {
+  background: rgba(27, 35, 32, 0.55);
+}
+
+.potvrda h2 {
+  margin-top: 0;
+}
+
+.potvrda-dugmad {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* crtež biljke na milimetarskom papiru */
+.crtez {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  aspect-ratio: 150 / 190;
+  background: var(--panel);
+  color: var(--acc);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+
+/* merač nivoa 1–5 */
+.merac {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merac-traka {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.merac-traka span {
+  width: 18px;
+  height: 10px;
+  border: 1px solid var(--mute);
+  border-radius: 2px;
+}
+
+.merac-traka span.puno {
+  background: var(--acc);
+  border-color: var(--acc);
 }
