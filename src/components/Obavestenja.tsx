@@ -1,25 +1,33 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: tajmer staje dok je obaveštenje pod mišem ili fokusom.
+ * (4) Uočena ograničenja ili greške: pregled je našao da tajmer od 6 s ne staje za „Poništi” kod korisnika tastature; ispravljeno.
  */
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useObavestenja, type Obavestenje } from '../stanje/Stanje.tsx'
 
 const TRAJANJE_MS = 6000
 
 function Stavka({ o, zatvori }: { o: Obavestenje; zatvori: (id: string) => void }) {
-  // Nestaje samo posle 6 s.
+  // Nestaje posle 6 s, ali odbrojavanje stoji dok je pod mišem ili fokusom i kreće ispočetka kad se napusti.
+  const [pauza, postaviPauzu] = useState(false)
   useEffect(() => {
+    if (pauza) return
     const t = setTimeout(() => zatvori(o.id), TRAJANJE_MS)
     return () => clearTimeout(t)
-  }, [o.id, zatvori])
+  }, [o.id, zatvori, pauza])
 
   return (
-    <div className="obavestenje">
+    <div
+      className="obavestenje"
+      onMouseEnter={() => postaviPauzu(true)}
+      onMouseLeave={() => postaviPauzu(false)}
+      onFocus={() => postaviPauzu(true)}
+      onBlur={() => postaviPauzu(false)}
+    >
       <span>{o.tekst}</span>
       {o.akcija && (
         <button
