@@ -1,0 +1,50 @@
+/*
+ * AI USE DISCLOSURE
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač.
+ * (4) Uočena ograničenja ili greške: nisu uočena
+ */
+
+import type { Biljka, Filter, Preuzimanje } from './modeli.ts'
+
+// Šta korisnik želi, kako ga je razumeo prepoznavač (pravila ili Ollama).
+export type Namera =
+  | { intent: 'greet' }
+  | { intent: 'help' }
+  | { intent: 'about_user' }
+  | { intent: 'back' }
+  | { intent: 'restart' }
+  | { intent: 'search'; filter: Filter }
+  | { intent: 'more' }
+  | { intent: 'order'; biljkaId?: number }
+  | { intent: 'quantity'; kolicina: number }
+  | { intent: 'pickup'; preuzimanje: Preuzimanje }
+  | { intent: 'confirm' }
+  | { intent: 'deny' }
+  | { intent: 'nlu_fallback' }
+
+// Gde se razgovor nalazi: početak, pretraga ili jedan od koraka naručivanja.
+export type Korak = 'pocetak' | 'pretraga' | 'nar_biljka' | 'nar_kolicina' | 'nar_preuzimanje' | 'nar_potvrda'
+
+export interface StanjeAgenta {
+  korak: Korak
+  filter: Filter // sabrani kriterijumi pretrage
+  pogoci: number[] // id-jevi svih pogodaka
+  prikazano: number // koliko je pogodaka već prikazano
+  nacrt: { biljkaId?: number; kolicina?: number; preuzimanje?: Preuzimanje } // rezervacija u pripremi
+}
+
+export type Prilog =
+  | { tip: 'plant_list'; biljke: Biljka[] }
+  | { tip: 'create_order'; biljkaId: number; kolicina: number; preuzimanje: Preuzimanje }
+  | { tip: 'login_required' }
+
+// Jedna poruka agenta: tekst, neobavezan prilog (podatak koji panel crta) i brzi odgovori.
+export interface Odgovor {
+  tekst: string
+  prilog?: Prilog
+  brzi?: string[]
+}
+
+/* REFLEKSIJA (autor, 50–100 reči): */
