@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -85,7 +85,7 @@ export const BILJKE: Biljka[] = [
     naziv: 'Havortija',
     opis: 'Mikrokontroler među biljkama: mala rozeta debelog lišća sa belim prugama koja staje u šaku (običnim jezikom: sitan sukulent za svaki sto).',
     sadnja: 'Posaditi u plitku saksiju sa peskovitom zemljom. Ne zasipati rozetu zemljom.',
-    nega: ['Zaliti jednom mesečno, posle potpunog sušenja zemlje.', 'Ne držati na jakom podnevnom suncu.'],
+    nega: ['Zaliti na 2–3 nedelje, posle potpunog sušenja zemlje.', 'Ne držati na jakom podnevnom suncu.'],
     tipovi: ['sobna', 'suv vazduh', 'malo svetla', 'retko zalivanje'],
     ciljneGrupe: ['kancelarija', 'početnik'],
     datumProizvodnje: '2026-04-09',
@@ -109,7 +109,7 @@ export const BILJKE: Biljka[] = [
     cena: 940,
     spec: { svetlo: 5, voda: 1, temperatura: '8–32 °C', visina: '10–15 cm' },
     recenzije: [
-      { autor: 'Ivana Z.', datum: '2025-12-12', ocena: 4, tekst: 'Procvetala je u martu, bila sam oduševljena.' },
+      { autor: 'Ivana Z.', datum: '2025-12-12', ocena: 4, tekst: 'Procvetala je već u decembru, bila sam oduševljena.' },
       { autor: 'Bojan F.', datum: '2026-01-29', ocena: 5, tekst: 'Zalivam je kad se setim, i dalje živi.' },
     ],
   },
@@ -171,7 +171,7 @@ export const BILJKE: Biljka[] = [
     naziv: 'Tulipani (rezano cveće)',
     opis: 'Privremeni uređaj: buket od deset sveže ubranih tulipana, bez korena i saksije (običnim jezikom: rezano cveće koje stoji u vazi desetak dana).',
     sadnja: 'Ne sadi se. Stabljike iseći pod kosim uglom i staviti u vazu sa hladnom vodom.',
-    nega: ['Menjati vodu svaka dva dana.', 'Držati dalje od radijatora i sunca.', 'Odstraniti uvelo cveće.'],
+    nega: ['Menjati vodu svakog dana.', 'Držati dalje od radijatora i sunca.', 'Odstraniti uvelo cveće.'],
     tipovi: ['rezano cveće', 'sezona'],
     ciljneGrupe: ['poklon'],
     datumProizvodnje: '2026-03-20',

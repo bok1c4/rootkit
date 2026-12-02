@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -44,21 +44,27 @@ export function filtriraj(biljke: Biljka[], f: Filter): Biljka[] {
   return biljke.filter((b) => {
     if (f.naziv && !sadrzi(b.naziv, f.naziv)) return false
     if (f.opis && !sadrzi([b.opis, b.sadnja, ...b.nega].join(' '), f.opis)) return false
-    if (f.tipovi && f.tipovi.length > 0 && !f.tipovi.some((t) => b.tipovi.includes(t))) return false
-    if (f.ciljnaGrupa && !b.ciljneGrupe.some((g) => normalizuj(g) === normalizuj(f.ciljnaGrupa!))) return false
+    if (f.tipovi && f.tipovi.length > 0 && !f.tipovi.some((t) => b.tipovi.some((x) => normalizuj(x) === normalizuj(t)))) return false
+    if (f.ciljnaGrupa) {
+      const trazena = normalizuj(f.ciljnaGrupa)
+      if (!b.ciljneGrupe.some((g) => normalizuj(g) === trazena)) return false
+    }
     if (f.datumOd && b.datumProizvodnje < f.datumOd) return false
     if (f.datumDo && b.datumProizvodnje > f.datumDo) return false
     if (f.cenaOd !== undefined && b.cena < f.cenaOd) return false
     if (f.cenaDo !== undefined && b.cena > f.cenaDo) return false
     if (f.minOcena !== undefined && prosecnaOcena(b) < f.minOcena) return false
-    if (f.tekstRecenzije && !b.recenzije.some((r) => sadrzi(r.tekst, f.tekstRecenzije!))) return false
+    if (f.tekstRecenzije) {
+      const trazeno = f.tekstRecenzije
+      if (!b.recenzije.some((r) => sadrzi(r.tekst, trazeno))) return false
+    }
     return true
   })
 }
 
 // Jedinstvene vrednosti, po abecedi (srpski redosled slova).
 function jedinstveno(vrednosti: string[]): string[] {
-  return [...new Set(vrednosti)].sort((a, b) => a.localeCompare(b, 'sr'))
+  return [...new Set(vrednosti)].sort((a, b) => a.localeCompare(b, 'sr-Latn'))
 }
 
 export function sviTipovi(biljke: Biljka[]): string[] {

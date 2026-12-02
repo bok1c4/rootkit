@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -61,8 +61,11 @@ test('pomoćne funkcije nad listom', () => {
 })
 
 test('tekstovi za nivoe', () => {
-  expect(Object.keys(TEKST_SVETLA)).toHaveLength(5)
-  expect(Object.keys(TEKST_VODE)).toHaveLength(5)
+  const nivoi = [1, 2, 3, 4, 5] as const
+  nivoi.forEach((n) => {
+    expect(TEKST_SVETLA[n].length).toBeGreaterThan(0)
+    expect(TEKST_VODE[n].length).toBeGreaterThan(0)
+  })
 })
 
 test('katalog', () => {
@@ -75,6 +78,12 @@ test('katalog', () => {
     expect(b.ciljneGrupe.length).toBeGreaterThan(0)
     expect(b.datumProizvodnje).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
+  expect(BILJKE.filter((b) => b.tipovi.includes('baštenska')).length).toBeGreaterThanOrEqual(2)
+  expect(BILJKE.filter((b) => b.tipovi.includes('rezano cveće')).length).toBeGreaterThanOrEqual(1)
+  expect(new Set(BILJKE.map((b) => rangCene(b.cena)))).toEqual(new Set(['niži', 'srednji', 'viši']))
+  const dozvoljene = ['početnik', 'kancelarija', 'soba bez sunca', 'iskusan', 'poklon']
+  BILJKE.forEach((b) => b.ciljneGrupe.forEach((g) => expect(dozvoljene).toContain(g)))
+  expect(new Set(BILJKE.map((b) => b.sifra)).size).toBe(12)
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */
