@@ -55,7 +55,7 @@ The agent works in two steps, like the course exercises: a recognizer turns a me
 
 ## Context
 Semester project for the course Human–Computer Interaction (4th year), 2026. The prototype was graded on usability, not on back-end logic, so there is no server: everything lives in the browser.
-How it was made: the design and the plan were worked out with the author; the implementation was written by AI agents (Claude Sonnet 5.5 as implementers and task reviewers, Claude Opus 5.5 as planner and controller), with a review after each task and a final whole-project review. The AI-use agreement of the course requires a disclosure; `AI-KORISCENJE.md` lists the tools, every prompt, how outputs were checked, and which parts of the design came from the AI.
+How it was made: the design and the plan were worked out with the author; the implementation was written by AI agents (Claude Sonnet 5.5 as implementers and task reviewers, Claude Opus 5.5 as planner and controller), with a review after each task; the final whole-project review is still in progress and its model and findings will be added after it. The AI-use agreement of the course requires a disclosure; `AI-KORISCENJE.md` lists the tools, every prompt, how outputs were checked, and which parts of the design came from the AI.
 
 ## Suggested tags
 `react` `typescript` `vite` `hci` `usability` `prototype` `chatbot` `ollama` `accessibility` `no-backend`

@@ -1,20 +1,22 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import FormaKorisnika from '../components/FormaKorisnika.tsx'
+import { useNaslov } from '../components/useNaslov.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 export default function Profil() {
   const { aktivni, izmenaProfila, odjava, obavesti } = useStanje()
   const navigate = useNavigate()
   const [izmena, postaviIzmenu] = useState(false)
+  useNaslov('Profil')
 
   // <Zasticeno> ne propušta goste, ali tip kaže da aktivni može biti null.
   if (aktivni === null) return null

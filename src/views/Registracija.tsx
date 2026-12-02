@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/19-zadatak6-ispravka2.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka 2 posle pregleda: objašnjenje u rečima registracije. Zadatak 7: uvoz useState sa ostalim React uvozima, uklonjen dupli prazan red.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/19-zadatak6-ispravka2.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka 2 posle pregleda: objašnjenje u rečima registracije. Zadatak 7: uvoz useState sa ostalim React uvozima, uklonjen dupli prazan red. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
  * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a; ispravljeno; nisu uočena dalja ograničenja
  */
 
@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import FormaKorisnika from '../components/FormaKorisnika.tsx'
 import { OBJASNJENJA_REGISTRACIJA, useNastavak } from '../components/useNastavak.ts'
+import { useNaslov } from '../components/useNaslov.ts'
 import { procitaj } from '../services/namera.ts'
 import type { Korisnik } from '../models/modeli.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
@@ -27,6 +28,7 @@ const PRAZAN_KORISNIK: Korisnik = {
 
 export default function Registracija() {
   const { registracija, obavesti } = useStanje()
+  useNaslov('Registracija')
 
   // Registracija ujedno prijavljuje; povratak i rezervacija rade se u useNastavak (isto kao posle prijave).
   useNastavak('/profil')

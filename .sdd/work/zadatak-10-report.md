@@ -48,3 +48,15 @@ dist/assets/index-DZmwJkc0.js   350.84 kB │ gzip: 109.45 kB
 - Snimci i prolaz zavise od instaliranog Chrome-a na tačnoj putanji.
 - Autor mora da upiše ime i broj indeksa na naslovnoj strani `docs/dokumentacija.html` i ponovo napravi PDF (Chrome `--print-to-pdf`, isti kao u zadatku).
 - Odeljak 2 u `AI-KORISCENJE.md` i red „Fable” treba osvežiti posle završnog pregleda.
+
+---
+
+# Ispravka 1 (posle pregleda zadatka)
+
+- **Polje „Do” za datum:** `src/styles.css`: `.dva` kolone `minmax(0, 1fr) minmax(0, 1fr)`, `.dva input { width: 100%; min-width: 0 }`, manji padding/font za polja datuma. Merenje u pregledu (CDP): katalog na 1280 i 900, sa panelom sudo i bez: najdesnije polje filtera uvek unutar okvira filtera, `scrollWidth = clientWidth`. Snimci 02, 03, 18–20 ponovo napravljeni i pogledani (polja se uklapaju; godina u polju za datum je tesna ali je u okviru).
+- **Dugmad na Profilu** uz levu ivicu (`.forma-uska > .potvrda-dugmad`), snimak 10 pogledan.
+- **Naslov kartice po stranici:** novi `src/components/useNaslov.ts` (jedan `useEffect`), pozvan u sedam stranica; izmereno: „Početna — Rootkit”, „Katalog — Rootkit”, „Poto — Rootkit”, „Biljka nije pronađena — Rootkit”, „Prijava/Registracija/Korpa/Profil — Rootkit”.
+- **AI-KORISCENJE.md / PORTFOLIO.md:** red o Fable 5.2 zamenjen oznakom „Završni pregled celog projekta — u toku; model i nalazi biće upisani posle pregleda.” (§1, §2.2, PORTFOLIO Context).
+- **scripts/snimci.mjs:** `stdio: 'inherit'` za gradnju; `CHROME_PUTANJA` zamenjuje putanju (README dopunjen). **ODBRANA.md:** redovi za goste u korpi/izmeni/oceni glase „gost ne dolazi do ove funkcije (zaštićeno prijavom)”; „Otvoreno” sada kaže da nema otvorenih stavki i navodi šta je ispravljeno.
+- `Dokumentacija.pdf` ponovo napravljen: 21 stranica, strane 2–21 po 1 slika. Audit zaglavlja: 72 fajla, 0 problema. Zaglavlja izmenjenih fajlova dopunjena putanjom `ai-log/37-…`.
+- `npm test`: 13 fajlova, 140 testova prošlo. `npm run build`: OK (71 modula → 72; JS 351.05 kB, CSS 12.81 kB).

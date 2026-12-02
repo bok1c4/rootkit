@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: logika obrnutih opsega bila je u prikazu i bez testa; premeštena u services/filterUrl.ts u Zadatku 7.
  */
 
@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router-dom'
 import Filteri from '../components/Filteri.tsx'
 import DijalogRezervacije from '../components/DijalogRezervacije.tsx'
 import KarticaBiljke from '../components/KarticaBiljke.tsx'
+import { useNaslov } from '../components/useNaslov.ts'
 import { mnozinaBiljaka } from '../components/mnozina.ts'
 import type { Biljka, Filter } from '../models/modeli.ts'
 import { filtriraj, sveCiljneGrupe, sviTipovi } from '../services/PlantService.ts'
@@ -19,6 +20,7 @@ import { useStanje } from '../stanje/Stanje.tsx'
 
 export default function Katalog() {
   const { biljke } = useStanje()
+  useNaslov('Katalog')
   const [params, postaviParametre] = useSearchParams()
   const [zaRezervaciju, postaviZaRezervaciju] = useState<Biljka | null>(null)
 

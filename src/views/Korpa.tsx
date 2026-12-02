@@ -1,14 +1,15 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: posle brisanja poslednje stavke fokus nema cilj (prazna korpa).
  */
 
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import StavkaKorpe from '../components/StavkaKorpe.tsx'
+import { useNaslov } from '../components/useNaslov.ts'
 import type { Rezervacija, Status } from '../models/modeli.ts'
 import { formatCene } from '../services/format.ts'
 import { ukupno } from '../services/rezervacije.ts'
@@ -24,6 +25,7 @@ const GRUPE: { status: Status; naslov: string; prazno: string }[] = [
 // Korpa je iza <Zasticeno>, pa je korisnik ovde uvek prijavljen; provera ispod je samo za tipove.
 export default function Korpa() {
   const { aktivni, rezervacije, biljke } = useStanje()
+  useNaslov('Korpa')
 
   // Pravilo za fokus: kad akcija ukloni dugme koje je imalo fokus (otkazi, obriši, „demo”),
   // fokus ide na naslov grupe u koju je stavka otišla (kod brisanja: grupe iz koje je otišla).

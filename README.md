@@ -16,7 +16,7 @@ npm run build      # provera tipova i izgrađena verzija u dist/
 npm run snimci     # ponovo pravi snimke ekrana u docs/snimci/
 ```
 
-`npm run snimci` sam gradi aplikaciju, pokreće `vite preview` na portu 4173 i instalirani Chrome bez prozora (`C:\Program Files\Google\Chrome\Application\chrome.exe`), pa ih na kraju zaustavlja. Ne koristi nijedan dodatni paket.
+`npm run snimci` sam gradi aplikaciju, pokreće `vite preview` na portu 4173 i instalirani Chrome bez prozora (`C:\Program Files\Google\Chrome\Application\chrome.exe`), pa ih na kraju zaustavlja. Ne koristi nijedan dodatni paket. Ako je Chrome na drugoj putanji, zadajte je promenljivom okruženja `CHROME_PUTANJA` (na primer `CHROME_PUTANJA="D:\Chrome\chrome.exe" npm run snimci`).
 
 ## Demo nalog
 

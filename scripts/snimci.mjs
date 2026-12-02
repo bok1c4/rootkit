@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md
- * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla.
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA.
  * (4) Uočena ograničenja ili greške: skripta zavisi od teksta dugmadi i oznaka u interfejsu (ako se tekst promeni, treba je ažurirati) i od putanje do instaliranog Chrome-a.
  */
 
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 
 const KOREN = join(dirname(fileURLToPath(import.meta.url)), '..')
 const IZLAZ = join(KOREN, 'docs', 'snimci')
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+const CHROME = process.env.CHROME_PUTANJA ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const SERVER_PORT = 4173
 const CHROME_PORT = 9223
 const OSNOVA = `http://localhost:${SERVER_PORT}`
@@ -108,7 +108,7 @@ async function pokreni() {
     if (!existsSync(CHROME)) throw new Error(`Chrome nije nađen: ${CHROME}`)
 
     console.log('Gradim aplikaciju…')
-    execSync('npm run build', { cwd: KOREN, stdio: 'ignore', shell: true })
+    execSync('npm run build', { cwd: KOREN, stdio: 'inherit' })
     server = spawn(`npx vite preview --port ${SERVER_PORT} --strictPort`, {
       cwd: KOREN,
       stdio: 'ignore',

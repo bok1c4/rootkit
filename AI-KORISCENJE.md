@@ -14,7 +14,7 @@ Svi modeli rade kroz isti alat, Claude Code.
 |---|---|
 | Claude Opus 5.5 | razgovor o dizajnu, pisanje `DIZAJN.md` i plana (`PLAN.md`), vođenje izrade (kontrolor): slanje zadataka podagentima, odluke po nalazima pregleda, provere u pregledaču posle svakog zadatka |
 | Claude Sonnet 5.5 | izvršioci (pišu kod po zadatku, ispravke posle pregleda) i pregledači zadataka (po jedan pregled posle svakog zadatka i ponovni pregledi posle ispravki) |
-| Claude Fable 5.2 | Završni pregled celog projekta: Claude Fable 5.2 (popunjava se posle završnog pregleda) |
+| (nije upisano) | Završni pregled celog projekta — u toku; model i nalazi biće upisani posle pregleda. |
 
 Alati koji nisu VI: Vite, React, TypeScript, Vitest i oxlint (šablon `react-ts` i test okvir), Google Chrome (prikaz, snimci ekrana i štampa u PDF). Fajlovi koje je Vite šablon doneo i koje AI nije menjao (`tsconfig*.json`, `.oxlintrc.json`, `package-lock.json`) smatraju se izlazom šablona, a ne AI izlazom (odluka R4). Pošto JSON ne može da nosi komentar, na njima nema bloka `AI USE DISCLOSURE`.
 
@@ -72,7 +72,7 @@ Svaki upit poslat podagentu sačuvan je doslovno pre slanja (odluka R2). Spisak 
 | 34 | Zadatak 9 | pregledač (ponovni pregled) 1 | [34-zadatak9-ponovni-pregled1.md](ai-log/34-zadatak9-ponovni-pregled1.md) |
 | 35 | Zadatak 10 | izvršilac (piše kod) | [35-zadatak10-izvrsilac.md](ai-log/35-zadatak10-izvrsilac.md) |
 
-Upit 35 je ovaj završni zadatak (dokumentacija). Završni pregled celog projekta dobiće sledeći broj i biće dodat u tabelu posle pregleda.
+Upit 35 je ovaj završni zadatak (dokumentacija). Završni pregled celog projekta — u toku; njegov upit će dobiti sledeći broj i biće dodat u tabelu posle pregleda.
 
 Zadaci: 1 skelet aplikacije; 2 modeli, katalog od 12 biljaka i pretraga; 3 korisnici, rezervacije i skladište; 4 zajedničko stanje i komponente; 5 početna, katalog, stranica biljke; 6 prijava, registracija, profil; 7 korpa; 8 logika agenta; 9 panel agenta; 10 dokumentacija.
 
@@ -91,7 +91,7 @@ Posle svakog zadatka radio je poseban AI pregledač (spec, kvalitet koda), a kon
 - **Zadatak 7 (korpa).** Provera u pregledaču: tri grupe sa brojevima, izmena količine menja zbir, ocena je isključena dok se ne izabere vrednost, „Poništi” vraća obrisanu stavku, otkazivanje menja zbir. Nađeno: posle potvrde fokus pada na `body`. Pregled: spec ❌ (ocena nije prikazana za neocenjene stavke), 1 Important (kod modalnih dijaloga ponovljen četiri puta). Jedna runda (4 ispravljeno): `useModalniDijalog`, `PoljePreuzimanja`, red „Vaša ocena” za svaku stavku, fokus na naslov grupe (R25). Ponovna provera u pregledaču potvrdila ispravke.
 - **Zadatak 8 (logika agenta).** Provera kontrolora skriptom nad pravim katalogom: pozdrav, pretraga po svih sedam kriterijuma, naručivanje do kraja, nerazumljiv unos, „nazad” i „ispočetka”. Nađeno: „za sobu bez sunca” nije prepoznato, kriterijumi se tiho sabiraju, „nazad” briše celu pretragu, sudo ne ume da kaže ime korisnika. Pregled: odobreno uz 1 Important (plan-mandatno: `about_user` ne ume da kaže ime) i 9 Minor. Dve runde ispravki: nova opciona ime/„prethodniFilteri” polja (R26), „Tražim: …” u odgovoru, višerečni izrazi, „kup” više ne pogađa „kupus” (druga runda: tekst „nazad” i dupli red bez ocena).
 - **Zadatak 9 (panel agenta).** Provera u pregledaču: Ctrl+K, pretraga sa karticama i vezom, naručivanje gosta sa nastavkom posle prijave tačno jednom, podešavanja Ollame, Escape. Nađeno: na 900 px panel prekriva stranicu; posle prijave iz panela korisnik završava na `/profil`. Pregled traži ispravke: 3 Important (stilovi bez završnog komentara za refleksiju, fokus posle zatvaranja pada na `body`, panel prekriva sadržaj ispod 1200 px). Jedna runda (5 ispravljeno); kontrolor je sam pokrenuo `npm test` (13 fajlova, 140 testova) i `npm run build`, jer je izveštaj ispravke ponavljao stare brojeve. Ponovna provera na 900 px: sadržaj se završava tamo gde počinje panel.
-- **Zadatak 10 (dokumentacija).** Snimci ekrana prave se skriptom `scripts/snimci.mjs`; svaki PNG je pogledan i ponovljen ako je bio loš. PDF ima 21 stranicu (naslovna i 20 ekrana), proveren brojanjem stranica i slika po stranici. Prolaz kroz tabelu „Zadatak → ekran” i heuristike H1–H10 zapisan je u `ODBRANA.md`. Pri snimanju je uočeno da polje „Do” za datum izlazi iz okvira filtera (nije ispravljeno).
+- **Zadatak 10 (dokumentacija).** Snimci ekrana prave se skriptom `scripts/snimci.mjs`; svaki PNG je pogledan i ponovljen ako je bio loš. PDF ima 21 stranicu (naslovna i 20 ekrana), proveren brojanjem stranica i slika po stranici. Prolaz kroz tabelu „Zadatak → ekran” i heuristike H1–H10 zapisan je u `ODBRANA.md`. Pri snimanju je uočeno da polje „Do” za datum izlazi iz okvira filtera; pregled zadatka je to potvrdio kao Important, pa je u ispravci ispravljeno (kolone `minmax(0, 1fr)`), uz dugmad na Profilu i naslov kartice po stranici (`useNaslov`); snimci i PDF su ponovo napravljeni. Pregled je tražio i da ovaj dokument ne tvrdi završni pregled koji se još nije desio, pa je taj red označen kao u toku (odluka R29: ispravke koda nađene prolazom ulaze u tu rundu).
 
 ### Odluke kontrolora (R1–R28)
 

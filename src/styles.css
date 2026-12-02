@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 1: pravila td:first-child i body{overflow-x:hidden} kvarila su izgled (više ne postoje); pregled Zadatka 4: nedostajao je završni komentar za refleksiju (ispravljeno); Zadatak 10 (snimanje ekrana): polje „Do” za datum izlazi iz okvira filtera na širini 1280 (nije ispravljeno).
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/37-zadatak10-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama. Ispravka Zadatka 10: kolone .dva sa minmax(0, 1fr) (polje „Do” za datum ne izlazi iz okvira), dugmad profila uz levu ivicu.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 1: pravila td:first-child i body{overflow-x:hidden} kvarila su izgled (više ne postoje); pregled Zadatka 4: nedostajao je završni komentar za refleksiju (ispravljeno); Zadatak 10 (snimanje ekrana): polje „Do” za datum izlazilo je iz okvira filtera na širini 1280; ispravljeno u ispravci Zadatka 10.
  */
 
 :root {
@@ -555,8 +555,18 @@ fieldset.grupa > label:not(.red) {
 
 .dva {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.dva input {
+  width: 100%;
+  min-width: 0;
+}
+
+.dva input[type='date'] {
+  padding-inline: 8px;
+  font-size: 14px;
 }
 
 .dva label {
@@ -813,7 +823,8 @@ fieldset.grupa > label:not(.red) {
   overflow-wrap: anywhere;
 }
 
-.forma-korisnika .potvrda-dugmad {
+.forma-korisnika .potvrda-dugmad,
+.forma-uska > .potvrda-dugmad {
   justify-content: flex-start;
 }
 
