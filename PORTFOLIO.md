@@ -3,7 +3,7 @@
 **Tagline:** A bilingual (Serbian and English) online plant shop for people who sit at a computer, where every plant is presented like a hardware component and a text agent called sudo, which understands both languages, finds and reserves it.
 
 ## Short description (project card)
-Rootkit is a high-fidelity UI prototype of a plant shop for programmers and gamers. Each plant has a model code and a spec table (light, watering, temperature, height) with a plain-language note next to every technical term, so you choose by the conditions on your desk. Besides the catalogue with seven search criteria, the shop has a reservation cart and a text agent, sudo, that searches and takes reservations in a conversation. The whole interface, the plant data and the agent's answers exist in Serbian and English (an SR / EN switch in the header), and the agent understands input in either language.
+Rootkit is a high-fidelity UI prototype of a plant shop for programmers and gamers. Each plant has a model code and a spec table (light, watering, temperature, height) with a plain-language note next to every technical term, so you choose by the conditions on your desk. Besides the catalogue with seven search criteria, the shop has a reservation cart and a text agent, sudo, that searches and takes reservations in a conversation. The whole interface, the plant data and the agent's answers exist in Serbian and English (an SR / EN switch in the header), and the agent understands input in either language (names, types, target groups and numbers work in both; free words from descriptions and reviews are matched against the texts of the interface language only).
 
 ## Longer description
 Rootkit is a React and TypeScript single-page app that runs entirely in the browser: the 12 plants are local data (in two languages), and accounts, reservations and ratings live in `localStorage`. Four seeded demo accounts (one with an empty cart) let every screen be shown without preparation. The catalogue searches by name, description (including planting and care), type, target group, production date, price and reviews, each criterion on its own or combined, and the search is stored in the address so the browser's Back button restores the previous one. A reservation goes through a small dialog, shows a notification and lands in a cart with three statuses (reserved, arrived, cancelled), where the rules from the brief apply: only reserved items can be edited, only arrived items can be deleted or rated, and the total counts reserved items only. A guest who tries to reserve is sent to the login page and returns to the same place afterwards, with exactly one reservation made.
@@ -20,18 +20,19 @@ The agent panel is open by default and an indicator next to the "sudo" button sh
 - Hand-written CSS and own SVG plant drawings, no UI library; text contrast of at least 4.5:1, full keyboard use, visible focus, a label on every form field.
 - The whole app is explained for an oral defence (`ODBRANA.md`), and every code file carries an AI-use disclosure block (`AI-KORISCENJE.md`).
 
-## Tech and numbers (measured on 2026-12-02 on commit `e6f676f`, the last code and screenshots commit)
+## Tech and numbers (measured on 2026-12-02 on commit `cabda86`, the last code, screenshots and PDF commit before the documents commit)
 - React 19, React Router 7, TypeScript 7, Vite 8, Vitest 5. Runtime dependencies: `react`, `react-dom`, `react-router-dom` only.
-- 215 tests in 20 files, all passing (`npm test`, under 1 s); the tests cover the pure logic (filtering by every criterion, cart rules, cart total, agent recognizer and dialogue steps, Ollama with a stubbed `fetch`, storage with a stubbed `localStorage`).
-- `src/`: 10,749 lines in 86 files (7,042 lines of TypeScript/TSX, 2,437 lines of tests, 1,270 lines of CSS); 21 component files, 7 views, 16 service modules.
-- Production build (`npm run build`): 83 modules, JS 398.15 kB (124.75 kB gzip), CSS 14.41 kB (3.70 kB gzip), `index.html` 1.37 kB.
+- 220 tests in 20 files, all passing (`npm test`, under 1 s); the tests cover the pure logic (filtering by every criterion, cart rules, cart total, agent recognizer and dialogue steps, Ollama with a stubbed `fetch`, storage with a stubbed `localStorage`).
+- `src/`: 10,816 lines in 86 files (7,065 lines of TypeScript/TSX, 2,479 lines of tests, 1,272 lines of CSS); 21 component files, 7 views, 17 service modules.
+- Production build (`npm run build`): 83 modules, JS 398.79 kB (124.99 kB gzip), CSS 14.42 kB (3.70 kB gzip), `index.html` 1.50 kB; built for GitHub Pages under `/rootkit/` with a `404.html` fallback for deep links.
 - No classes and no `dangerouslySetInnerHTML`; services are pure functions apart from storage, the Ollama call and the remembered login intent.
 - Code identifiers are in Serbian (without diacritics); the interface and the agent are in Serbian and English.
 - A script (`npm run snimci`) drives headless Chrome through the DevTools protocol, takes the screenshots in both languages and checks that the browser console stays clean on every page in both languages (0 errors on the last run).
 
 ## Links
-- Live demo: not published yet
-- Repository: not published yet (local git repository only)
+- Live demo: https://bok1c4.github.io/rootkit/ (after publishing; not live yet)
+- Repository: https://github.com/bok1c4/rootkit (after publishing; local git repository only for now)
+- How it was made (process): `PROCES.md` on the `razvoj` branch of that repository (after publishing)
 
 ## Media (paths in the repository)
 | File | What it shows |
@@ -54,7 +55,7 @@ The agent panel is open by default and an indicator next to the "sudo" button sh
 | Run | `npm install`, then `npm run dev` (http://localhost:5173) |
 | Demo accounts | `demo` / `demo123`, `marko` / `marko123`, `jelena` / `jelena123`, `stefan` / `stefan123` (empty cart); "Popuni" next to an account on the login page fills it in |
 | Language | the SR / EN switch in the header |
-| Built version | `npm run build`, then `npm run preview` (the app uses a browser router, so `file://` does not work) |
+| Built version | `npm run build`, then `npm run preview` and open http://localhost:4173/rootkit/ (built for GitHub Pages under `/rootkit/`; the app uses a browser router, so `file://` does not work; `npm run dev` stays at `/`) |
 | Search | filters on the Catalogue page, or the quick search in the header |
 | Reserve | "Rezerviši" on a card or on the plant page; guests are sent to the login page first |
 | Agent | open by default; the "sudo" button or Ctrl+K opens and closes it (Escape closes it when focus is inside); the conversation is kept |
@@ -63,7 +64,7 @@ The agent panel is open by default and an indicator next to the "sudo" button sh
 
 ## Context
 Semester project for the course Human–Computer Interaction (4th year), 2026. The course assesses usability rather than back-end logic, so there is no server: everything lives in the browser. Whether and how it is graded is not part of this description.
-How it was made: the design and the plan were worked out with the author; the implementation was written by AI agents (Claude Sonnet 5.5 as implementers and task reviewers, Claude Opus 5.5 as planner and controller, Claude Fable 5.2 for a final whole-project review), with a review after each task. The Serbian-and-English version, the seeded accounts and the agent indicator were added during the build at the author's request. The AI-use agreement of the course requires a disclosure; `AI-KORISCENJE.md` lists the tools, every prompt, how outputs were checked, and which parts of the design came from the AI. The full process (prompts, the decision ledger, review packages) is kept on the `razvoj` branch of the repository and summarised in `PROCES.md`; the `main` branch contains only the product.
+How it was made: the design and the plan were worked out with the author; the implementation was written by AI agents (Claude Sonnet 5.5 as implementers and task reviewers, Claude Opus 5.5 as planner and controller, Claude Fable 5.2 for two final whole-project reviews), with a review after each task. The Serbian-and-English version, the seeded accounts and the agent indicator were added during the build at the author's request. The AI-use agreement of the course requires a disclosure; `AI-KORISCENJE.md` lists the tools, every prompt, how outputs were checked, and which parts of the design came from the AI. The full process (prompts, the decision ledger, review packages) is kept on the `razvoj` branch of the repository and summarised in `PROCES.md`; the `main` branch contains only the product.
 
 ## Suggested tags
 `react` `typescript` `vite` `hci` `usability` `prototype` `chatbot` `ollama` `accessibility` `no-backend`

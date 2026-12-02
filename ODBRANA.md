@@ -33,6 +33,8 @@ Napomena o prolazima (odeljci 6 i 7): proveravani su skriptom `scripts/snimci.mj
 
 Rezervaciju ne pravi `sledeciKorak`: on samo vrati prilog `create_order`, a `Agent.tsx` ga izvrši tačno jednom kad odgovor stigne (`izvrsiNarudzbu`), preko istih funkcija kao dijalog rezervacije.
 
+**Ograničenje oba jezika.** Nazivi biljaka, tipovi, ciljne grupe i brojevi (cena, ocena, godina) rade na oba jezika, bez obzira na jezik interfejsa. Slobodne reči iz opisa i recenzija („opis zalivanje”, „recenzija poklon”, „description watering”) porede se samo sa tekstovima na jeziku interfejsa: engleska reč pronalazi englesku recenziju samo dok je interfejs na engleskom. To je namerno prihvaćeno ograničenje, jer tekstovi opisa i recenzija postoje po jezicima.
+
 **Zašto pravila, a ne Ollama.** Pravila rade bez ikakvog servera i daju isti odgovor svaki put, pa prototip ne zavisi od mreže ni od nepredvidivog modela na odbrani. Zadatak dozvoljava „unapred definisano stablo dijaloga”. Oblik sa vežbi je zadržan: Ollama je zamenljiv prepoznavač sa istim potpisom, koji vraća istu vrstu rezultata (nameru).
 
 **Kako se uključuje Ollama.** U panelu agenta zupčanik otvara „Podešavanja agenta”. Upiše se „Model”, pa se označi „Koristi Ollamu” (prekidač je isključen dok je model prazan, i razlog piše pored). „Adresa servera” je podrazumevano `http://localhost:11434` (lokalna Ollama); adresa profesorovog servera nije upisana nigde u kodu ni u dokumentima. Podešavanja se čuvaju u `localStorage` pod ključem `rootkit_ollama`. Kad je uključena, Ollama se pita samo za poruke koje pravila nisu razumela (`nlu_fallback`).
@@ -52,7 +54,7 @@ Rezervaciju ne pravi `sledeciKorak`: on samo vrati prilog `create_order`, a `Age
 - **Servisi** su moduli sa funkcijama, bez klasa. `PlantService` ima metode nalik `MovieService` (sve biljke, jedna po id-u, pretraga), ali nad lokalnim podacima, jer profesorov API daje filmove.
 - **Zajedničko stanje** drži jedan kontekst (`src/stanje/Stanje.tsx`) sa `useReducer`; sam reducer je čista funkcija u `src/services/stanje.ts`, pa se testira. Čuvanje u `localStorage` radi samo `src/services/skladiste.ts`.
 - **Čisti servisi:** bez `localStorage`, `Date.now`, `Math.random`, `fetch`; vreme i id dobijaju kao argumente. Izuzeci su `skladiste.ts`, `ollama.ts` i `namera.ts`.
-- **Testovi:** Vitest, 215 testova u 20 fajlova nad čistom logikom (`npm test`); React komponente se proveravaju u pregledaču.
+- **Testovi:** Vitest, 220 testova u 20 fajlova nad čistom logikom (`npm test`); React komponente se proveravaju u pregledaču.
 
 ## 5. Šest izmena koje profesor može da zatraži
 
@@ -80,8 +82,9 @@ Rezervaciju ne pravi `sledeciKorak`: on samo vrati prilog `create_order`, a `Age
 
 **4. Nova namera agenta** (na primer pitanje „radno vreme”).
 - `src/models/agent.ts`: u `Namera` dodati `{ intent: 'hours' }`.
-- `src/services/agent/pravila.ts`, u `prepoznajPravilima` pre pretrage: `if (imaRec(rec, 'radno', 'vreme')) return { intent: 'hours' }`.
-- `src/services/agent/korak.ts`, u `switch` funkcije `sledeciKorak`: `case 'hours': return bezPromene(stanje, biljke, 'Radimo svakog dana od 9 do 17. ')`.
+- `src/services/agent/pravila.ts`, u `prepoznajPravilima` pre pretrage: `if (imaRec(rec, 'radno', 'vreme', 'hours')) return { intent: 'hours' }` (srpske i engleske reči zajedno, jer pravila razumeju oba jezika).
+- Rečnici agenta: u `src/i18n/agent.sr.ts` ključ `radnoVreme: 'Radimo svakog dana od 9 do 17. '`, a u `src/i18n/agent.en.ts` isti ključ `radnoVreme: 'We are open every day from 9 to 17. '` (tip `AgentRecnik` natera oba jezika da ga imaju; razmak na kraju je deo teksta, jer se iza njega dodaje pitanje za tekući korak).
+- `src/services/agent/korak.ts`, u `switch` funkcije `sledeciKorak` (ima peti parametar `imeKorisnika` i šesti `jezik`, a `a` je `agentRecnici[jezik]`): `case 'hours': return bezPromene(stanje, biljke, jezik, a.radnoVreme)`. Potpis je `bezPromene(stanje, biljke, jezik, uvod)`; bez ovog `case` TypeScript javlja grešku, jer `switch` mora da pokrije sve namere.
 - `src/services/agent/ollama.ts`: dodati `'hours'` u `BEZ_PARAMETARA` i u `OPIS_NAMERA`, da je i Ollama zna.
 - Test: po jedan slučaj u `pravila.test.ts` i `korak.test.ts`.
 
@@ -140,15 +143,17 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # Vitest, čista logika
 npm run build      # izgrađena verzija u dist/
-npm run preview    # služi dist/ na http://localhost:4173 (BrowserRouter ne radi preko file://)
+npm run preview    # služi dist/ na http://localhost:4173/rootkit/ (izgrađena verzija je za GitHub Pages pod /rootkit/; BrowserRouter ne radi preko file://)
 npm run snimci     # ponovo pravi docs/snimci/*.png i en/*.png i proverava konzolu (traži instaliran Chrome)
 ```
+
+`npm run dev` radi na adresi `/` (Vite osnova je `/rootkit/` samo za `build` i `preview`, odluka R39); posle `npm run build` skripta `scripts/404.mjs` kopira `dist/index.html` u `dist/404.html`, da GitHub Pages i direktan link poput `/rootkit/biljka/3` otvori aplikaciju umesto greške 404.
 
 Demo nalozi su ispisani na stranici prijave (dugme „Popuni” pored naloga): `demo` / `demo123`, `marko` / `marko123`, `jelena` / `jelena123`, `stefan` / `stefan123`. „Vrati demo podatke” u podnožju briše sve izmene i vraća početno stanje.
 
 ## 9. Demo nalozi i dopuna starih podataka
 
-Postoje četiri demo naloga (`src/data/demo.ts`, niz `DEMO_KORISNICI`, `demo` prvi): `demo` ima po jednu rezervaciju u sva tri statusa, `marko` rezervisanu i pristiglu (sa ocenom 5), `jelena` rezervisanu i otkazanu, a `stefan` nijednu (prazna korpa). Lozinka je ime + `123`. Svrha je da se na odbrani svaki ekran korpe pokaže bez dugog ručnog pripremanja.
+Postoje četiri demo naloga (`src/data/demo.ts`, niz `DEMO_KORISNICI`, `demo` prvi): `demo` ima po jednu rezervaciju u sva tri statusa, `marko` rezervisanu i pristiglu (neocenjenu, pa se ocenjivanje može pokazati), `jelena` rezervisanu i otkazanu, a `stefan` nijednu (prazna korpa). Lozinka je ime + `123`. Svrha je da se na odbrani svaki ekran korpe pokaže bez dugog ručnog pripremanja.
 
 Stranica prijave pravi listu naloga iz stanja aplikacije (ne iz fiksnog teksta), pa opis korpe uz svaki nalog (`opisKorpe` u `src/services/demoNalozi.ts`) odgovara stvarnom stanju. Dugme „Popuni” ima `aria-label` „Popuni nalog <ime>”.
 

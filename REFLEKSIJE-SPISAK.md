@@ -7,7 +7,7 @@ Ovaj spisak je samo podsetnik. **Ne predaje se**, ostaje na grani `razvoj`. Ne s
 - Na kraju **svakog fajla sa kodom** stoji prazan komentar `REFLEKSIJA (autor, 50–100 reči):`. Autor (ti) u njega upisuje **50–100 reči** sopstvenim tekstom.
 - Prazan komentar se zamenjuje tekstom **unutar istog komentara** (`/* REFLEKSIJA (autor, 50–100 reči): ... */`, u HTML-u `<!-- ... -->`). Ne brišeš ga i ne pomeraš blok `AI USE DISCLOSURE` sa vrha.
 - Pored toga, u `AI-KORISCENJE.md` §5 ide jedna zajednička refleksija od **100–200 reči**.
-- Preporuka: pitaj profesora da li je dovoljna jedna refleksija po celini (npr. po oblasti iz spiska ispod) umesto po jedna za svaki od 91 fajl. Sporazum je nacrt v1.0, pa tumačenje treba potvrditi.
+- Preporuka: pitaj profesora da li je dovoljna jedna refleksija po celini (npr. po oblasti iz spiska ispod) umesto po jedna za svaki od 92 fajla. Sporazum je nacrt v1.0, pa tumačenje treba potvrditi.
 
 ## 2. Kako može da izgleda (struktura, ne tekst)
 
@@ -46,7 +46,7 @@ Izvor: `git ls-files`, svi fajlovi koji sadrže `REFLEKSIJA (autor, 50–100 re�
 |---|---|---|---|
 | [BiljkaStrana.tsx](src/views/BiljkaStrana.tsx) | Stranica jedne biljke: specifikacija, recenzije, rezervacija, „Pitaj sudo”. | pristupačnost: naslovi h2, `th` u specifikaciji; jedinstven `key` recenzije | [ ] |
 | [Katalog.tsx](src/views/Katalog.tsx) | Katalog biljaka; filter se čita iz adrese i primenjuje. | logika obrnutih opsega premeštena u `filterUrl.ts`; dodat h2 ispred rezultata | [ ] |
-| [Korpa.tsx](src/views/Korpa.tsx) | Korpa: rezervacije grupisane po statusu, sa akcijama. | ispravljeno: broj u naslovu grupe, fokus posle akcije; nije: fokus posle brisanja poslednje stavke | [ ] |
+| [Korpa.tsx](src/views/Korpa.tsx) | Korpa: rezervacije grupisane po statusu, sa akcijama. | ispravljeno: broj u naslovu grupe, fokus posle akcije i posle brisanja poslednje stavke (završni talas) | [ ] |
 | [Pocetna.tsx](src/views/Pocetna.tsx) | Početna stranica: najbolje ocenjene biljke i ulaz u katalog i agenta. | — | [ ] |
 | [Prijava.tsx](src/views/Prijava.tsx) | Forma za prijavu i lista demo naloga. | ispravljeno: namera se gubila bez router state-a; greška polja (`aria-invalid`, fokus); lista naloga iz stanja | [ ] |
 | [Profil.tsx](src/views/Profil.tsx) | Prikaz i izmena profila prijavljenog korisnika, odjava. | — | [ ] |
@@ -171,8 +171,9 @@ Izvor: `git ls-files`, svi fajlovi koji sadrže `REFLEKSIJA (autor, 50–100 re�
 | [App.tsx](src/App.tsx) | Rute i raspored sa panelom agenta. | ispravljeno: napuštanje prijave briše zapamćenu nameru | [ ] |
 | [styles.css](src/styles.css) | Ručni CSS cele aplikacije (pravac B iz mockupa). | ispravljeno: polje „Do” izlazilo iz filtera; indikator bio jedva vidljiv | [ ] |
 | [index.html](index.html) | HTML ulaz aplikacije. | ispravljeno: naslov je bio isti na svim ekranima | [ ] |
-| [vite.config.ts](vite.config.ts) | Podešavanje Vite-a (React, port 5173). | — | [ ] |
+| [vite.config.ts](vite.config.ts) | Podešavanje Vite-a (React, port 5173; osnova `/rootkit/` za gradnju i preview). | ispravljeno: osnova za GitHub Pages (R39) | [ ] |
 | [favicon.svg](public/favicon.svg) | Ikonica: zelena pločica sa znakom terminala. | — | [ ] |
+| [404.mjs](scripts/404.mjs) | Posle gradnje kopira `index.html` u `404.html` (GitHub Pages rezerva za dubinske linkove). | dodato posle drugog završnog pregleda | [ ] |
 | [snimci.mjs](scripts/snimci.mjs) | Pravi snimke ekrana i PDF preko Chrome-a. | ograničenje: zavisi od ključeva rečnika, Node-a sa `.ts` i putanje do Chrome-a | [ ] |
 | [dokumentacija.html](docs/dokumentacija.html) | Stranica dokumentacije koja se štampa u PDF. | ograničenje: ime, prezime i indeks upisuje autor | [ ] |
 
@@ -188,7 +189,7 @@ Izvor: `git ls-files`, svi fajlovi koji sadrže `REFLEKSIJA (autor, 50–100 re�
 | Podaci i modeli | 4 |
 | Jezici | 5 |
 | Testovi | 20 |
-| Ostalo | 8 |
-| **Ukupno** | **91** |
+| Ostalo | 9 |
+| **Ukupno** | **92** |
 
 Podsetnik: pored refleksija u fajlovima, u `AI-KORISCENJE.md` §5 ide još jedna refleksija od **100–200 reči**.

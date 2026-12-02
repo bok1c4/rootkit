@@ -8,14 +8,16 @@ Radi bez servera i baze: biljke su lokalni podaci, a nalozi, rezervacije i ocene
 
 Potrebni su Node 26 i npm 11.
 
+GitHub Pages: izgrađena verzija je pripremljena za projektnu stranicu pod `/rootkit/` (Vite `base`; posle gradnje se pravi i `dist/404.html`, kopija `index.html`, da dubinski linkovi poput `/rootkit/biljka/3` rade). Zato `npm run preview` služi aplikaciju na `http://localhost:4173/rootkit/`, a `npm run dev` ostaje na `http://localhost:5173/`. Objavljivanje još nije urađeno.
+
 Izgrađena verzija (`dist/`) mora da se služi preko servera, na primer `npm run build`, pa `npm run preview`: aplikacija koristi `BrowserRouter`, pa dvoklik na `dist/index.html` (adresa `file://`) ne radi.
 
 ```
 npm install
 npm run dev        # razvojni server, http://localhost:5173
-npm test           # Vitest: testovi čiste logike (215 testova u 20 fajlova)
-npm run build      # provera tipova i izgrađena verzija u dist/
-npm run preview    # služi izgrađeni dist/ na http://localhost:4173
+npm test           # Vitest: testovi čiste logike (220 testova u 20 fajlova)
+npm run build      # provera tipova i izgrađena verzija u dist/ (plus dist/404.html)
+npm run preview    # služi izgrađeni dist/ na http://localhost:4173/rootkit/
 npm run snimci     # ponovo pravi snimke ekrana u docs/snimci/ (i en/) i proverava konzolu
 ```
 
@@ -28,7 +30,7 @@ npm run snimci     # ponovo pravi snimke ekrana u docs/snimci/ (i en/) i provera
 | Korisničko ime | Lozinka | Korpa |
 |---|---|---|
 | `demo` | `demo123` | po jedna rezervacija u statusima „rezervisano”, „pristiglo” i „otkazano” |
-| `marko` | `marko123` | rezervisano i pristiglo (sa ocenom) |
+| `marko` | `marko123` | rezervisano i pristiglo (neocenjeno) |
 | `jelena` | `jelena123` | rezervisano i otkazano |
 | `stefan` | `stefan123` | prazna korpa |
 
@@ -36,7 +38,7 @@ Dugme „Vrati demo podatke” u podnožju briše sve izmene i vraća sva četir
 
 ## Jezik
 
-Prekidač „SR / EN” u zaglavlju menja jezik interfejsa, podataka o biljkama i odgovora agenta; izbor se pamti u pregledaču. Agent razume srpski i engleski unos nezavisno od izbora. Poruke koje su već prikazane ostaju na jeziku na kom su napisane.
+Prekidač „SR / EN” u zaglavlju menja jezik interfejsa, podataka o biljkama i odgovora agenta; izbor se pamti u pregledaču. Agent razume srpski i engleski unos nezavisno od izbora. Poruke koje su već prikazane ostaju na jeziku na kom su napisane. Ograničenje: nazivi, tipovi, ciljne grupe i brojevi (cena, ocena, godina) rade na oba jezika, ali slobodne reči iz opisa i recenzija porede se samo sa tekstovima na jeziku interfejsa.
 
 ## Šta se gde radi
 
@@ -62,7 +64,7 @@ src/
   stanje/       React kontekst: Stanje (korisnici, rezervacije, obaveštenja), Agent (razgovor), Jezik
   views/        stranice
   components/   zajedničke komponente; agent/ (panel sudo)
-scripts/        snimci.mjs (snimci ekrana, provera konzole)
+scripts/        snimci.mjs (snimci ekrana, provera konzole), 404.mjs (rezervni 404.html za GitHub Pages)
 docs/           dokumentacija.html i snimci/*.png (srpski) i snimci/en/*.png (engleski)
 Dokumentacija.pdf   jedan ekran po stranici, ispod slike opis funkcije
 ```
