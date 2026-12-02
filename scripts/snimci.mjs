@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
- * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto. Zadatak 14: tekstovi dugmadi i polja dolaze iz rečnika interfejsa (src/i18n, Node 26 čita .ts direktno), pa skripta radi na oba jezika; dodati snimci na engleskom (21, 22 i docs/snimci/en/) i provera čiste konzole (Runtime.consoleAPICalled, Runtime.exceptionThrown, Log.entryAdded) na svim stranicama oba jezika.
+ * (2) Upit: ai-log/35-zadatak10-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Skriptu je generisao AI izvršilac u Zadatku 10 prema planu (odluka R11: samo Node, bez npm paketa); pregleda je AI pregledač. Pokretanje i izgled snimaka proverio je izvršilac gledanjem svakog PNG fajla. Ispravka Zadatka 10: greške gradnje su vidljive, putanja do Chrome-a se može zadati promenljivom CHROME_PUTANJA. Zadatak 11: stranice se snimaju sa zatvorenim panelom sudo (sessionStorage), a sudo snimci ga otvaraju; nije ponovo pokrenuto. Zadatak 14: tekstovi dugmadi i polja dolaze iz rečnika interfejsa (src/i18n, Node 26 čita .ts direktno), pa skripta radi na oba jezika; dodati snimci na engleskom (21, 22 i docs/snimci/en/) i provera čiste konzole (Runtime.consoleAPICalled, Runtime.exceptionThrown, Log.entryAdded) na svim stranicama oba jezika. Drugi završni pregled (R39): osnovna adresa uključuje /rootkit.
  * (4) Uočena ograničenja ili greške: skripta zavisi od ključeva rečnika (ako se ključ preimenuje, treba je ažurirati), od Node-a koji čita .ts fajlove i od putanje do instaliranog Chrome-a.
  */
 
@@ -25,7 +25,7 @@ const IZLAZ_EN = join(IZLAZ, 'en')
 const CHROME = process.env.CHROME_PUTANJA ?? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const SERVER_PORT = 4173
 const CHROME_PORT = 9223
-const OSNOVA = `http://localhost:${SERVER_PORT}`
+const OSNOVA = `http://localhost:${SERVER_PORT}/rootkit` // aplikacija je izgrađena za /rootkit/ (Vite base)
 const SIRINA = 1280
 const VISINA = 900
 
@@ -118,7 +118,7 @@ async function pokreni() {
       stdio: 'ignore',
       shell: true,
     })
-    await cekajServer(OSNOVA)
+    await cekajServer(`${OSNOVA}/`)
 
     chrome = spawn(
       CHROME,
