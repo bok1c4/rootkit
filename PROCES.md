@@ -43,7 +43,7 @@ Kad plan nešto ne pokriva ili se dva izvora ne slažu, kontrolor zapiše numeri
 
 **Prvi (posle zadatka 10).** Kontrolor je celo stanje (`89c0f55`) dao Claude Fable 5.2 (upit `ai-log/39`). Ocena je bila „sa ispravkama”: 0 Critical, 6 Important, oko 17 Minor. Najvažniji nalazi: crteži biljaka se birali po `id % 6` pa nisu odgovarali biljkama, sve recenzije su bile 4–5 pa filter ocene nije ništa sužavao, brzi odgovor „kancelarija” davao je 0 pogodaka, a dokumenti su bili zastareli. Ispravke je radio jedan izvršilac (upit 40, commit-i `0161c38..1e1f7ae`), a ponovni pregled (upit 41) je potvrdio da su svi nalazi ispravljeni. Preostali nalazi o dokumentima čekali su Zadatak 14 (R30), da se dokumenti ne pišu dvaput.
 
-**Drugi (posle zadatka 14).** Isti model je (upit `ai-log/55`) pregledao sve što je nastalo od prvog pregleda, na stanju `57d8b0f`: 0 Critical, 5 Important, oko 15 Minor. Najvažniji nalazi: prazan prostor od 260 px u okviru „Samo za demonstraciju” na rezervisanim stavkama korpe (vidljiv i na snimku i u PDF-u), „jeftinije od 1000” koje je agent čitao kao donju granicu cene, zastareli dokumenti (ovaj je bio snimak stanja na `e6f676f`) i recept u `ODBRANA.md` sa starim potpisom funkcije. Ispravke radi jedan izvršilac (upit 56) u četiri commit-a: kod, priprema za GitHub Pages (R39), snimci i PDF, dokumenti. Ponovni pregled tih ispravki (upit 57) je u toku; njegov ishod ovde nije upisan.
+**Drugi (posle zadatka 14).** Isti model je (upit `ai-log/55`) pregledao sve što je nastalo od prvog pregleda, na stanju `57d8b0f`: 0 Critical, 5 Important, oko 15 Minor. Najvažniji nalazi: prazan prostor od 260 px u okviru „Samo za demonstraciju” na rezervisanim stavkama korpe (vidljiv i na snimku i u PDF-u), „jeftinije od 1000” koje je agent čitao kao donju granicu cene, zastareli dokumenti (ovaj je bio snimak stanja na `e6f676f`) i recept u `ODBRANA.md` sa starim potpisom funkcije. Ispravke radi jedan izvršilac (upit 56) u četiri commit-a: kod, priprema za GitHub Pages (R39), snimci i PDF, dokumenti. Ponovni pregled tih ispravki (upit 57) potvrdio je svih 18 stavki, bez novih Critical/Important nalaza.
 
 ## 5. Zahtevi autora usred izrade
 
@@ -61,7 +61,7 @@ Tokom završnog pregleda (2. 12. 2026) autor je tražio: više demo korisnika, s
 | upiti sačuvani u `ai-log/` | 56 (01–56); 57. (ponovni pregled drugog talasa ispravki) tek treba da se napiše | broj fajlova u folderu |
 | od toga izvršioci / pregledači zadataka / ispravke zadataka / ponovni pregledi zadataka | 14 / 14 / 11 / 11 | imena fajlova u `ai-log/` |
 | od toga završni pregledi / ispravke posle njih / ponovni pregled prvog / spisak refleksija | 2 (39, 55) / 2 (40, 56) / 1 (41) / 1 (54) | imena fajlova u `ai-log/` |
-| runde ispravki po zadatku | Z3 1, Z4 1, Z6 2, Z7 1, Z8 2, Z9 1, Z10 1, Z11 1, Z14 1; Z1, Z2, Z5, Z12, Z13 nijedna; ukupno 11, plus 2 talasa posle završnih pregleda (prvi sa čistim ponovnim pregledom, drugi sa ponovnim pregledom u toku) | `ai-log/` i dnevnik |
+| runde ispravki po zadatku | Z3 1, Z4 1, Z6 2, Z7 1, Z8 2, Z9 1, Z10 1, Z11 1, Z14 1; Z1, Z2, Z5, Z12, Z13 nijedna; ukupno 11, plus 2 talasa posle završnih pregleda (oba sa čistim ponovnim pregledom) | `ai-log/` i dnevnik |
 | nalazi koje je kontrolor sam našao proverom u pregledaču | 14 | dnevnik (redovi „FOUND” / „CONFIRMED BUG”): Z6 1, Z7 1, Z8 4, Z9 2, Z10 1, Z11 3, Z12 1, Z13 1; Z14 bez novih (pregled kontaktnog lista snimaka) |
 | odluke (Ruling) | 39 (R1–R39) | dnevnik i upiti za zadatke 12–13 |
 | izveštaji nalaza pregleda | 12 fajlova `nalazi-*.md` | `.sdd/work/` |
@@ -90,7 +90,7 @@ Ukupno: 6 upita (`ai-log/15`–`20`), 3 commit-a koda i 1 commit dnevnika.
 
 | Šta | Gde |
 |---|---|
-| doslovni upiti podagentima | `ai-log/NN-….md` (01–56; 57 u toku) |
+| doslovni upiti podagentima | `ai-log/NN-….md` (01–57) |
 | dnevnik: status zadataka, provere u pregledaču, odluke R1–R39 | `.sdd/progress.md` |
 | pravila koja važe za sve podagente | `.sdd/work/zajednicko.md` i `.sdd/work/opsta-ogranicenja-plan.txt` |
 | zahtevi i izveštaji po zadatku | `.sdd/work/zadatak-N-brief.md`, `zadatak-N-report.md` |

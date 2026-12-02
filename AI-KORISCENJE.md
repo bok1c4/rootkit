@@ -41,7 +41,7 @@ Pre prvog upita podagentu vođen je razgovor autora sa Claude Opus 5.5 u glavnoj
 
 ### 2.2 Upiti podagentima (`ai-log/`)
 
-Svaki upit poslat podagentu sačuvan je doslovno pre slanja (odluka R2). Spisak je napravljen iz sadržaja foldera `ai-log/` (56 fajlova, 01–56, plus 57 koji je u toku); folder `ai-log/` postoji samo na grani `razvoj`, pa linkovi u tabeli rade samo na toj grani. Kolona „Model” navodi model koji je primio upit.
+Svaki upit poslat podagentu sačuvan je doslovno pre slanja (odluka R2). Spisak je napravljen iz sadržaja foldera `ai-log/` (57 fajlova, 01–57); folder `ai-log/` postoji samo na grani `razvoj`, pa linkovi u tabeli rade samo na toj grani. Kolona „Model” navodi model koji je primio upit.
 
 | Br. | Zadatak | Uloga | Model | Fajl |
 |---|---|---|---|---|
@@ -101,9 +101,9 @@ Svaki upit poslat podagentu sačuvan je doslovno pre slanja (odluka R2). Spisak 
 | 54 | spisak refleksija | izvršilac (`REFLEKSIJE-SPISAK.md`, bez teksta refleksija) | Claude Sonnet 5.5 | [54-spisak-refleksija.md](ai-log/54-spisak-refleksija.md) |
 | 55 | drugi završni pregled | pregledač: pregled celog projekta | Claude Fable 5.2 | [55-zavrsni-pregled-2.md](ai-log/55-zavrsni-pregled-2.md) |
 | 56 | drugi završni pregled | izvršilac (ispravke posle pregleda, priprema za GitHub Pages, snimci, PDF, dokumenti) | Claude Sonnet 5.5 | [56-zavrsni-2-ispravke.md](ai-log/56-zavrsni-2-ispravke.md) |
-| 57 | drugi završni pregled | pregledač (ponovni pregled ispravki posle drugog završnog pregleda), **u toku** | Claude Sonnet 5.5 | fajl još nije napisan |
+| 57 | drugi završni pregled | pregledač (ponovni pregled ispravki posle drugog završnog pregleda) | Claude Sonnet 5.5 | [57-zavrsni-2-ponovni-pregled.md](ai-log/57-zavrsni-2-ponovni-pregled.md) |
 
-Upit 50 je završni zadatak (dokumentacija, snimci, PDF, `PROCES.md`, dopune dokumenata); upiti 51–53 su njegov pregled, ispravka i ponovni pregled. Upit 54 je spisak fajlova za refleksije autora (`REFLEKSIJE-SPISAK.md`, samo na grani `razvoj`). Upiti 55–57 su drugi završni pregled, ispravke posle njega (ovaj dokument je u tom talasu osvežen) i ponovni pregled tih ispravki, koji je u toku: red 57 je dodat unapred i dobiće fajl kad pregled bude pokrenut.
+Upit 50 je završni zadatak (dokumentacija, snimci, PDF, `PROCES.md`, dopune dokumenata); upiti 51–53 su njegov pregled, ispravka i ponovni pregled. Upit 54 je spisak fajlova za refleksije autora (`REFLEKSIJE-SPISAK.md`, samo na grani `razvoj`). Upiti 55–57 su drugi završni pregled, ispravke posle njega (ovaj dokument je u tom talasu osvežen) i ponovni pregled tih ispravki (svih 18 stavki potvrđeno, bez novih Critical/Important nalaza).
 
 Zadaci: 1 skelet aplikacije; 2 modeli, katalog od 12 biljaka i pretraga; 3 korisnici, rezervacije i skladište; 4 zajedničko stanje i komponente; 5 početna, katalog, stranica biljke; 6 prijava, registracija, profil; 7 korpa; 8 logika agenta; 9 panel agenta; 10 dokumentacija; 11 više demo naloga, sudo otvoren po podrazumevanju, indikator agenta; 12 srpska i engleska verzija interfejsa i podataka; 13 sudo na srpskom i engleskom; 14 završna dokumentacija, snimci i PDF.
 
@@ -147,7 +147,7 @@ Posle svakog zadatka radio je poseban AI pregledač (spec, kvalitet koda), a kon
 - **Spisak za refleksije (upit 54, Sonnet 5.5).** `REFLEKSIJE-SPISAK.md` (samo na grani `razvoj`): 91 fajl sa kodom u 9 grupa, za svaki jedan red šta radi i šta su pregledi našli, bez teksta refleksija (R38; broj 91 je ispravka ranijih „88/17”).
 - **Drugi završni pregled (Fable 5.2, upit 55).** Na stanju `57d8b0f`: ocena „sa ispravkama”, 0 Critical, 5 Important i oko 15 Minor. Important: (1) prazan prostor od 260 px u okviru „Samo za demonstraciju” na rezervisanim stavkama korpe (vidljiv na snimku 12 i u PDF-u); (2) ovaj dokument ponovo zastareo (nedostaju upiti 51–55, R37–R38, ishod pregleda Zadatka 14, drugi završni pregled, modeli za 40, 41 i 54) i `PROCES.md` je bio snimak stanja na `e6f676f`; (3) R35 nije bio upisan u dnevnik; (4) recept 4 u `ODBRANA.md` poziva `bezPromene` sa starim potpisom; (5) „jeftinije od 1000” i „manje od 1000” čitani su kao donja granica cene, „cheaper than” nije razumljivo. Pregledač je video `npm test` 215/215, `npm run build` u redu i 9 upozorenja `npm run lint`.
 - **Ispravke posle drugog završnog pregleda (upit 56, Sonnet 5.5).** Jedan izvršilac, četiri commit-a: (1) kod: okvir za demonstraciju u korpi sa sopstvenim rasporedom, „jeftinije/manje/niže od N” i „cheaper/less than N” kao gornja granica, „skuplje/više od N” i „more expensive/more than N” kao donja, „ili više / or more” iza ocene, „my name is …” nije pretraga po nazivu, „kaktus” nalazi Mamilariju, katalog pretražuje naziv na oba jezika, potvrda posle prijave na jeziku interfejsa, pozdrav se menja uz jezik dok je jedina poruka, navodnici i rang cene iz rečnika, bez dvostruke tačke posle datuma, recenzija demo rezervacije `marko-2` uklonjena (nije postojala na stranici biljke 5); (2) priprema za GitHub Pages (R39: Vite osnova `/rootkit/`, `basename` za ruter, `404.html`, provera sa `vite preview`); (3) snimci i PDF ponovo napravljeni (23 strane); (4) dokumenti (ovaj dokument, `PROCES.md`, `ODBRANA.md`, `README.md`, `PORTFOLIO.md`, bloci). Izvršilac je izveštaj napisao u `.sdd/work/zavrsni-2-ispravke-report.md`.
-- **Ponovni pregled ispravki (upit 57, Sonnet 5.5): u toku.** Ishod nije upisan; ovaj dokument ga ne tvrdi.
+- **Ponovni pregled ispravki (upit 57, Sonnet 5.5):** svih 18 stavki potvrđeno kao ispravljeno, bez novih Critical/Important nalaza (sitno: brojač id-jeva poruka preskače broj pod StrictMode-om; zamena pozdrava pri promeni jezika nema jedinični test). Kontrolor je zatim proverio 900 px na oba jezika sa otvorenim panelom i build pod `/rootkit/` sa direktnim linkom.
 
 ### Odluke kontrolora (R1–R39)
 
