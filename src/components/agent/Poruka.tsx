@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: „Otvori korpu” samo kad je rezervacija uspela; „Prijavi se” pamti trenutnu stranicu.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 9: posle prijave iz panela korisnik je završavao na /profil, a „Otvori korpu” se prikazivao i kad rezervacija nije uspela; ispravljeno; sitno, nije ispravljeno: uvod() izdvaja blokove biljaka poređenjem teksta (krhko, bez testa).
  */
 
 import { Link, useLocation } from 'react-router-dom'

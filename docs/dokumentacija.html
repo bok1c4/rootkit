@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  AI USE DISCLOSURE
+  (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
+  (2) Upit: ai-log/35-zadatak10-izvrsilac.md
+  (3) Korišćenje i izmene: Stranicu i opise funkcija ekrana napisao je AI izvršilac u Zadatku 10 prema planu, na osnovu koda aplikacije i dizajna; pregleda ih AI pregledač. Snimke ekrana pravi skripta scripts/snimci.mjs, a PDF nastaje štampanjem ove stranice u Chrome-u.
+  (4) Uočena ograničenja ili greške: autor mora sam da upiše ime, prezime i broj indeksa na naslovnoj strani.
+-->
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rootkit: dokumentacija prototipa</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.45;
+        color: #1c2420;
+        background: #fff;
+      }
+      .strana {
+        break-inside: avoid;
+      }
+      .strana:not(:last-child) {
+        page-break-after: always;
+        break-after: page;
+      }
+      .naslovna {
+        min-height: 265mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6mm;
+      }
+      .naslovna h1 {
+        font-size: 34pt;
+        margin: 0;
+      }
+      .naslovna .podnaslov {
+        font-size: 15pt;
+        margin: 0;
+      }
+      .naslovna dl {
+        margin: 10mm 0 0;
+        display: grid;
+        grid-template-columns: 38mm 1fr;
+        gap: 2mm 4mm;
+      }
+      .naslovna dt {
+        font-weight: 700;
+      }
+      .naslovna dd {
+        margin: 0;
+      }
+      .naslovna .opis {
+        max-width: 150mm;
+      }
+      .ekran h2 {
+        font-size: 14pt;
+        margin: 0 0 3mm;
+      }
+      .ekran img {
+        display: block;
+        width: 100%;
+        max-height: 205mm;
+        object-fit: contain;
+        object-position: top center;
+        border: 1px solid #b8c2bb;
+      }
+      .ekran p {
+        margin: 4mm 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="strana naslovna">
+      <h1>Rootkit</h1>
+      <p class="podnaslov">Prototip korisničkog interfejsa prodavnice biljaka sa tekstualnim agentom sudo</p>
+      <p class="opis">
+        Dokumentacija ekrana: jedan ekran po stranici, a ispod slike opis funkcije koju ekran obavlja.
+        Snimci su pravljeni na širini prozora od 1280 piksela.
+      </p>
+      <dl>
+        <dt>Predmet</dt>
+        <dd>Interakcija čovek–računar</dd>
+        <dt>Rad</dt>
+        <dd>Semestralni projekat 2026</dd>
+        <dt>Autor</dt>
+        <dd>Ime i prezime, broj indeksa</dd>
+      </dl>
+    </section>
+
+    <section class="strana ekran">
+      <h2>1. Početna</h2>
+      <img src="snimci/01-pocetna.png" alt="Početna stranica prodavnice Rootkit" />
+      <p>
+        <b>Funkcija:</b> Ulazna stranica prodavnice. Objašnjava čemu prodavnica služi i prikazuje tri najbolje ocenjene
+        biljke (po prosečnoj oceni, pa po broju ocena), svaku sa cenom i rangom cene. Dugme „Pregledaj katalog” vodi na
+        pretragu, „Pitaj sudo” otvara agenta, a „Rezerviši” na kartici otvara dijalog rezervacije. Zaglavlje je isto na
+        svim ekranima: brza pretraga po nazivu, Katalog, Korpa (sa brojem rezervisanih stavki, samo kad je korisnik
+        prijavljen), Prijava ili Profil i dugme sudo.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>2. Katalog</h2>
+      <img src="snimci/02-katalog.png" alt="Katalog sa svih dvanaest biljaka i obrascem za pretragu" />
+      <p>
+        <b>Funkcija:</b> Pregled svih biljaka prodavnice i pretraga. Levo je obrazac sa sedam kriterijuma, od kojih
+        svaki radi i sam: naziv, opis (uključujući sadnju i negu), tip, ciljna grupa, datum proizvodnje, cena i
+        recenzije. Desno je broj pronađenih biljaka i kartice sa nazivom, prosečnom ocenom, oznakama, cenom, rangom cene
+        i dugmadima „Rezerviši” i „Detalji”. Bez zadatih kriterijuma prikazuje se svih dvanaest biljaka.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>3. Katalog sa filterima</h2>
+      <img src="snimci/03-katalog-filteri.png" alt="Katalog sa tri aktivna filtera" />
+      <p>
+        <b>Funkcija:</b> Pretraga biljaka. Koriste se kriterijumi tip „sobna”, cena do 1.500 RSD i najmanja prosečna
+        ocena 4. Pri pokretanju pretrage („Primeni” ili Enter) prikazuju se samo biljke koje zadovoljavaju sve zadate
+        kriterijume. Više izabranih tipova znači „bilo koji od njih”. Aktivni filteri prikazuju se kao oznake iznad
+        rezultata; svaka oznaka se uklanja za sebe, a „Obriši sve” vraća kompletan katalog. Filter je upisan u adresu
+        stranice, pa dugme „nazad” u pregledaču vraća prethodnu pretragu.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>4. Katalog bez rezultata</h2>
+      <img src="snimci/04-katalog-bez-rezultata.png" alt="Pretraga koja nema rezultata sa predlogom šta da se promeni" />
+      <p>
+        <b>Funkcija:</b> Obaveštavanje kad nijedna biljka ne zadovoljava zadate kriterijume. Ekran kaže da nema
+        rezultata, navodi koji su kriterijumi bili zadati, predlaže da se jedan od njih ukloni ili ublaži i nudi dugme
+        „Obriši sve filtere”. Isto se događa i kad je opseg besmislen (na primer cena od veće do manje vrednosti): tada
+        se umesto praznog spiska prikazuje poruka šta treba promeniti.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>5. Biljka</h2>
+      <img src="snimci/05-biljka.png" alt="Stranica biljke Sansevierija sa specifikacijom i recenzijama" />
+      <p>
+        <b>Funkcija:</b> Prikaz svih podataka o jednoj biljki: šifra modela, naziv, opis, tipovi, ciljne grupe, datum
+        proizvodnje, cena i rang cene, prosečna ocena i broj ocena. Tabela specifikacije prikazuje svetlo i zalivanje
+        kao merač uz običan tekst, zatim temperaturu i visinu. Ispod su uputstvo za sadnju i negu i sve recenzije
+        kupaca. Dugme „Rezerviši” otvara dijalog rezervacije, a „Pitaj sudo” otvara agenta. Putanja „Katalog / naziv”
+        iznad sadržaja vraća na katalog.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>6. Dijalog rezervacije</h2>
+      <img src="snimci/06-dijalog-rezervacije.png" alt="Dijalog rezervacije biljke Zamioculcas" />
+      <p>
+        <b>Funkcija:</b> Rezervisanje biljke. Korisnik unosi količinu (podrazumevano 1, od 1 do 99), bira način
+        preuzimanja (dostava na adresu iz profila ili lično preuzimanje u prodavnici) i može da upiše napomenu. Pogrešna
+        količina se prijavljuje porukom pored polja. „Rezerviši” dodaje stavku u korpu, „Odustani” (ili taster Escape)
+        zatvara dijalog bez promene. Ako je ista biljka već u korpi kao „rezervisano”, povećava se količina te stavke i
+        dijalog o tome unapred obaveštava.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>7. Obaveštenje o rezervaciji</h2>
+      <img src="snimci/07-obavestenje-rezervacije.png" alt="Obaveštenje o rezervaciji u donjem desnom uglu" />
+      <p>
+        <b>Funkcija:</b> Potvrda da je rezervacija izvršena. Posle „Rezerviši” u donjem desnom uglu se pojavljuje
+        obaveštenje sa nazivom biljke i količinom i vezom „Otvori korpu”; broj uz „Korpa” u zaglavlju se povećava.
+        Obaveštenje nestaje samo posle šest sekundi, ali odbrojavanje stoji dok je pokazivač miša ili fokus na njemu;
+        može se zatvoriti i dugmetom „×”. Isti mehanizam obaveštenja potvrđuje i ostale radnje (izmenu, otkazivanje,
+        brisanje, ocenu, čuvanje profila).
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>8. Prijava</h2>
+      <img src="snimci/08-prijava.png" alt="Stranica prijave sa objašnjenjem da je prijava potrebna za rezervaciju" />
+      <p>
+        <b>Funkcija:</b> Prijava korisnika korisničkim imenom i lozinkom. Gost koji pokuša da rezerviše biljku ili da
+        otvori korpu ili profil dolazi ovde sa objašnjenjem razloga („Prijavite se da dovršite rezervaciju”). Posle
+        uspešne prijave korisnik se vraća na stranicu na kojoj je bio, a započeta rezervacija se dovršava tačno jednom.
+        Pogrešno korisničko ime ili lozinka daju poruku o grešci, ime ostaje upisano, a lozinka se briše. Okvir „Demo
+        nalog” ispisuje podatke za prijavu, a „Popuni” ih upisuje u polja. Ko nema nalog, ide na registraciju.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>9. Registracija sa greškama</h2>
+      <img src="snimci/09-registracija-greske.png" alt="Obrazac za registraciju sa porukama o greškama pored polja" />
+      <p>
+        <b>Funkcija:</b> Pravljenje naloga. Obavezna su sva polja profila: ime, prezime, email, telefon, adresa, bar
+        jedna omiljena vrsta, korisničko ime i lozinka od najmanje šest znakova. Pri slanju se proverava svako polje i uz
+        svako neispravno polje stoji poruka koja kaže šta nije u redu i kako se ispravlja (na primer „Email nije
+        ispravan. Unesite ga u obliku ime@domen.rs.”); fokus ide na prvo neispravno polje. Korisničko ime mora biti
+        slobodno. Uspešna registracija ujedno prijavljuje korisnika.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>10. Profil</h2>
+      <img src="snimci/10-profil.png" alt="Pregled profila prijavljenog korisnika" />
+      <p>
+        <b>Funkcija:</b> Pregled podataka prijavljenog korisnika: ime, prezime, email, telefon, adresa, omiljene vrste,
+        korisničko ime i lozinka (prikazana tačkicama). Dugme „Izmeni” prelazi na izmenu podataka, a „Odjavi se”
+        odjavljuje korisnika i vraća ga na početnu stranicu. Stranica je dostupna samo prijavljenom korisniku; gost se
+        šalje na prijavu.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>11. Izmena profila</h2>
+      <img src="snimci/11-izmena-profila.png" alt="Obrazac za izmenu profila" />
+      <p>
+        <b>Funkcija:</b> Izmena podataka profila. Sva polja se mogu menjati (uključujući izbor omiljenih vrsta i
+        lozinku) osim korisničkog imena, koje je vezano za rezervacije i zato je samo za čitanje, što je u nazivu polja
+        i napisano. Ista pravila provere kao pri registraciji važe i ovde. „Sačuvaj” upisuje izmene i prikazuje
+        obaveštenje, a „Odustani” vraća pregled bez promena.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>12. Korpa (sva tri statusa)</h2>
+      <img src="snimci/12-korpa.png" alt="Korpa rezervacija sa stavkama u statusima rezervisano, pristiglo i otkazano" />
+      <p>
+        <b>Funkcija:</b> Pregled rezervacija prijavljenog korisnika, razvrstanih po statusu: rezervisano, pristiglo i
+        otkazano, uz broj stavki u naslovu svake grupe. Svaka stavka prikazuje naziv, skraćen opis sa dugmetom „Prikaži
+        sve” (sadnja i nega), tip, ciljnu grupu, datum proizvodnje, cenu, količinu, iznos stavke, preuzimanje, napomenu,
+        status i ocenu. Dugmad zavise od statusa: „rezervisano” se može izmeniti i otkazati, „pristiglo” se može oceniti
+        i obrisati, „otkazano” se samo prikazuje. Ukupna cena sabira samo rezervisane stavke (cena × količina) i
+        izračunava se automatski. Kontrola „demo: označi kao pristiglo” zamenjuje pravu dostavu, kojoj prototip nema
+        server.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>13. Izmena rezervacije</h2>
+      <img src="snimci/13-izmena-rezervacije.png" alt="Dijalog izmene rezervisane stavke" />
+      <p>
+        <b>Funkcija:</b> Izmena stavke u statusu „rezervisano”: količine, načina preuzimanja i napomene. Količina se
+        proverava kao pri rezervaciji. „Sačuvaj izmene” menja stavku, osvežava ukupnu cenu u korpi i prikazuje
+        obaveštenje; „Odustani” zatvara dijalog bez promene. Stavke u drugim statusima nemaju dugme „Izmeni”.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>14. Ocenjivanje</h2>
+      <img src="snimci/14-ocenjivanje.png" alt="Dijalog za ocenjivanje pristigle biljke" />
+      <p>
+        <b>Funkcija:</b> Ocenjivanje biljke koja je stigla (status „pristiglo”). Korisnik bira ocenu od 1 do 5 i
+        može da upiše komentar. Dok ocena nije izabrana, „Sačuvaj ocenu” je isključeno, a ispod stoji razlog. Ocena se
+        čuva u stavci korpe i dodaje se među recenzije biljke pod imenom iz profila, pa menja i njenu prosečnu ocenu.
+        Svaka stavka se ocenjuje jednom; za stavke koje nisu stigle ocena nije moguća.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>15. Potvrda brisanja</h2>
+      <img src="snimci/15-potvrda-brisanja.png" alt="Dijalog potvrde brisanja pristigle stavke" />
+      <p>
+        <b>Funkcija:</b> Zaštita od slučajnog brisanja. Brisanje iz korpe moguće je samo za stavke u statusu
+        „pristiglo” i pre brisanja traži potvrdu sa nazivom biljke i količinom. Fokus je na bezbednijem izboru
+        („Odustani”). Posle potvrde stavka nestaje, a obaveštenje nudi „Poništi”, koje je vraća u korpu. Isto pitanje
+        prethodi i otkazivanju rezervacije.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>16. Prazna korpa</h2>
+      <img src="snimci/16-prazna-korpa.png" alt="Korpa tek registrovanog korisnika bez stavki" />
+      <p>
+        <b>Funkcija:</b> Prikaz korpe korisnika koji još nije ništa rezervisao (ovde tek registrovanog). Umesto
+        praznih grupa ekran kaže da je korpa prazna i nudi vezu „Pogledajte katalog”, da korisnik zna šta je sledeći
+        korak. Broj uz „Korpa” u zaglavlju je nula.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>17. sudo: pozdrav</h2>
+      <img src="snimci/17-sudo-pozdrav.png" alt="Panel agenta sudo sa pozdravom i brzim odgovorima" />
+      <p>
+        <b>Funkcija:</b> Otvaranje agenta sa bilo kog ekrana (dugme „sudo” u zaglavlju ili prečica Ctrl+K). Panel se
+        otvara sa desne strane, sadržaj stranice ostaje upotrebljiv, a zatvaranje panela ne briše razgovor. Agent se
+        predstavlja, kaže šta zna da uradi i nudi brze odgovore „Nađi biljku”, „Naruči biljku” i „Pomoć”, pa se sve može
+        i bez kucanja. Zupčanik otvara podešavanja, u kojima se po želji uključuje Ollama kao zamena za prepoznavanje
+        pravilima.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>18. sudo: pretraga sa pogotkom</h2>
+      <img src="snimci/18-sudo-pretraga.png" alt="Agent sudo odgovara na pretragu sobnih biljaka do 1000 dinara" />
+      <p>
+        <b>Funkcija:</b> Pretraga biljaka kroz razgovor, po istih sedam kriterijuma kao u katalogu. Agent prepoznaje
+        kriterijume u slobodnom tekstu (ovde „sobna do 1000”), ispisuje šta traži i koliko je pogodaka našao i prikazuje
+        do tri biljke. Za svaku daje naziv, kratak opis, tip, ciljnu grupu, datum proizvodnje, cenu sa rangom, prosečnu
+        ocenu i broj ocena, poslednju recenziju i vezu „otvori biljku”, koja vodi na stranicu biljke. Ispod odgovora su
+        brzi odgovori („Još predloga”, dodatni kriterijumi, „nazad”, „ispočetka”).
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>19. sudo: naručivanje</h2>
+      <img src="snimci/19-sudo-narucivanje.png" alt="Agent sudo traži potvrdu rezervacije biljke Lavanda" />
+      <p>
+        <b>Funkcija:</b> Rezervacija kroz razgovor, odvojena od pretrage, u koracima: izbor biljke, količina, način
+        preuzimanja i potvrda. Na slici je poslednji korak: agent ispisuje rezervaciju (količina, biljka, preuzimanje i
+        ukupna cena) i pita „Potvrđujete li?”. „Da” ubacuje rezervaciju u korpu sa statusom „rezervisano” i prikazuje isto
+        obaveštenje kao dijalog rezervacije; „Ne” i „nazad” vraćaju jedan korak (da se količina ili preuzimanje
+        isprave), a „ispočetka” prekida naručivanje u svakom koraku.
+      </p>
+    </section>
+
+    <section class="strana ekran">
+      <h2>20. sudo i prijava</h2>
+      <img src="snimci/20-sudo-prijava.png" alt="Agent sudo traži prijavu pre rezervacije, sa vezom Prijavi se" />
+      <p>
+        <b>Funkcija:</b> Naručivanje bez prijave. Kad gost potvrdi rezervaciju, agent kaže da je za nju potrebna
+        prijava i daje vezu „Prijavi se”. Razgovor se ne gubi: posle prijave (ili registracije) korisnik se vraća na
+        stranicu na kojoj je bio, agent javlja „Prijavljeni ste. Nastavljam od potvrde.” i rezervacija se izvršava
+        tačno jednom.
+      </p>
+    </section>
+  </body>
+</html>
+<!-- REFLEKSIJA (autor, 50–100 reči): -->

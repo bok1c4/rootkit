@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 2: tipovi su se poredili bez normalizuj, localeCompare je koristio 'sr', a u funkcijama su stajali operatori „!”; ispravljeno u Zadatku 3.
  */
 
 import type { Biljka, Filter, Nivo } from '../models/modeli.ts'

@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/31-zadatak9-izvrsilac.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije. Ispravka 2: „nazad” u pretrazi počinje sa „Tražim: …”, bez duplog reda kad nema ocena. Zadatak 9: „Našao sam 1 biljku” (akuzativ); izvezeni redoviBiljke i blokBiljke za panel agenta.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 8: sudo nije mogao da kaže ime korisnika, kriterijumi pretrage su se tiho sabirali bez prikaza, a „nazad” je brisao celu pretragu; ispravljeno (R26); sitno, nije ispravljeno: korak.ts uvozi pomoćnike za množinu iz src/components, odricanje u početku i pretrazi samo odgovara „U redu.”, pokaziPretragu ima pozicione parametre.
  */
 
 import type { Biljka, Filter, Preuzimanje } from '../../models/modeli.ts'

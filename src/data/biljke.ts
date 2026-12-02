@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom).
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 2: nega Havortije i Tulipana nije se slagala sa nivoom vode, a recenzija Mamilarije sa datumom; ispravljeno u Zadatku 3.
  */
 
 import type { Biljka } from '../models/modeli.ts'

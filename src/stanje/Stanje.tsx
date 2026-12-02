@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač.
- * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne identitete funkcija konteksta; ispravljeno.
+ * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
  */
 
 

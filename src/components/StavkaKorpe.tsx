@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 7: ocena se nije prikazivala za neocenjene stavke, a posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: zastavica cekaFokusOcene ostaje postavljena posle otkazane ocene.
  */
 
 import { useEffect, useId, useRef, useState } from 'react'

@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: tajmer staje dok je obaveštenje pod mišem ili fokusom.
- * (4) Uočena ograničenja ili greške: pregled je našao da tajmer od 6 s ne staje za „Poništi” kod korisnika tastature; ispravljeno.
+ * (4) Uočena ograničenja ili greške: pregled je našao da tajmer od 6 s ne staje za „Poništi” kod korisnika tastature; ispravljeno; sitno, nije ispravljeno: pauzirano obaveštenje ostaje dok je fokus u njemu.
  */
 
 import { useEffect, useState } from 'react'

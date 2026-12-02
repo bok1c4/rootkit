@@ -3,7 +3,7 @@
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
  * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
  * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu. Ispravka posle pregleda: razlog u zapamćenoj nameri, pravilo dodavanja iz rezervacije.ts. Zadatak 7: proveriKolicinu uvezen iz rezervacije.ts. Ispravka Zadatka 7: useModalniDijalog i PoljePreuzimanja.
- * (4) Uočena ograničenja ili greške: nisu uočena
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 5: klik na pozadinu ne zatvara dijalog (prihvatljivo); pregled Zadatka 6: pravilo „najviše 99 po stavci” bilo je duplirano u dijalogu i pri povratku posle prijave; ispravljeno.
  */
 
 import { useId, useState, type FormEvent } from 'react'
