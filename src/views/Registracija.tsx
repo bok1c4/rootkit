@@ -1,15 +1,15 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a.
- * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a; ispravljeno.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/19-zadatak6-ispravka2.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: objašnjenje se čita iz zapamćene namere, ne iz router state-a. Ispravka 2 posle pregleda: objašnjenje u rečima registracije.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se namera gubi kad gost stigne na prijavu bez router state-a; ispravljeno; nisu uočena dalja
  */
 
 import { Link } from 'react-router-dom'
 import FormaKorisnika from '../components/FormaKorisnika.tsx'
 import { useState } from 'react'
-import { OBJASNJENJA, useNastavak } from '../components/useNastavak.ts'
+import { OBJASNJENJA_REGISTRACIJA, useNastavak } from '../components/useNastavak.ts'
 import { procitaj } from '../services/namera.ts'
 import type { Korisnik } from '../models/modeli.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
@@ -37,7 +37,7 @@ export default function Registracija() {
   return (
     <div className="forma-uska">
       <h1>Registracija</h1>
-      {razlog && <p className="objasnjenje">{OBJASNJENJA[razlog]}</p>}
+      {razlog && <p className="objasnjenje">{OBJASNJENJA_REGISTRACIJA[razlog]}</p>}
       <p className="mute">Sva polja su obavezna.</p>
       <FormaKorisnika
         pocetno={PRAZAN_KORISNIK}

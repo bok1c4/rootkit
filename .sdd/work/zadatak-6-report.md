@@ -39,3 +39,8 @@ Test Files 10 passed (10); Tests 64 passed (64).
 4. `Prijava.tsx`: pri grešci oba polja imaju `aria-invalid="true"`, lozinka dobija fokus.
 
 Pokrenuto: `npm test` (Test Files 10 passed (10); Tests 68 passed (68); obuhvata namera.test.ts i rezervacije.test.ts) i `npm run build` (tsc -b && vite build, "built in 92ms", bez grešaka). Ponašanje u pregledaču (odjava, link bez state-a) nije proveravano; to radi kontroler.
+
+## Ispravka 2 (ai-log/19-zadatak6-ispravka2.md)
+- `Zasticeno.tsx`: kad aktivnog korisnika nema, a bio je prijavljen (odjava, „Vrati demo podatke”), preusmerava na `/` bez pamćenja namere i bez objašnjenja; gost koji sam otvori zaštićenu rutu i dalje pamti nameru sa razlogom i ide na `/prijava`. Prazna stranica više ne ostaje. Odjava iz profila i dalje završava na `/` sa „Odjavljeni ste.”.
+- `useNastavak.ts`: `OBJASNJENJA_REGISTRACIJA` („Registrujte se da …”); `Registracija.tsx` ga koristi.
+- Pokrenuto: `npm test` (Test Files 10 passed (10); Tests 68 passed (68)), `npm run build` (built in 87ms, bez grešaka). Izmena je u komponentama bez testova u node okruženju; ponašanje u pregledaču proverava kontroler.

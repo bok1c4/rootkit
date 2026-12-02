@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: namera se više ne vezuje za router state, a pravilo dodavanja je u rezervacije.ts.
- * (4) Uočena ograničenja ili greške: pregled je našao da se rezervacija gubi ako gost na prijavu stigne bez router state-a; ispravljeno.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/19-zadatak6-ispravka2.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Ispravljeno posle pregleda: namera se više ne vezuje za router state, a pravilo dodavanja je u rezervacije.ts. Ispravka 2 posle pregleda: dodata OBJASNJENJA_REGISTRACIJA.
+ * (4) Uočena ograničenja ili greške: pregled je našao da se rezervacija gubi ako gost na prijavu stigne bez router state-a; ispravljeno; na registraciji je objašnjenje glasilo „Prijavite se”; ispravljeno.
  */
 
 import { useEffect, useRef } from 'react'
@@ -16,6 +16,13 @@ export const OBJASNJENJA: Record<Razlog, string> = {
   rezervacija: 'Prijavite se da dovršite rezervaciju.',
   korpa: 'Prijavite se da vidite korpu.',
   profil: 'Prijavite se da vidite profil.',
+}
+
+// Isto objašnjenje na stranici registracije.
+export const OBJASNJENJA_REGISTRACIJA: Record<Razlog, string> = {
+  rezervacija: 'Registrujte se da dovršite rezervaciju.',
+  korpa: 'Registrujte se da vidite korpu.',
+  profil: 'Registrujte se da vidite profil.',
 }
 
 // Koristi je Prijava i Registracija. Čim postoji prijavljen korisnik:
