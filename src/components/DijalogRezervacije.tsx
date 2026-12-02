@@ -1,17 +1,19 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu. Ispravka posle pregleda: razlog u zapamćenoj nameri, pravilo dodavanja iz rezervacije.ts. Zadatak 7: proveriKolicinu uvezen iz rezervacije.ts.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 6: gost pamti rezervaciju (zapamti) i ide na prijavu. Ispravka posle pregleda: razlog u zapamćenoj nameri, pravilo dodavanja iz rezervacije.ts. Zadatak 7: proveriKolicinu uvezen iz rezervacije.ts. Ispravka Zadatka 7: useModalniDijalog i PoljePreuzimanja.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { Biljka, Preuzimanje } from '../models/modeli.ts'
 import { zapamti } from '../services/namera.ts'
 import { proveriDodavanje, proveriKolicinu, tekstDodavanja } from '../services/rezervacije.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
+import PoljePreuzimanja from './PoljePreuzimanja.tsx'
+import { useModalniDijalog } from './useModalniDijalog.ts'
 
 interface Props {
   biljka: Biljka
@@ -23,11 +25,10 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
   const { aktivni, rezervacije, rezervisi, obavesti } = useStanje()
   const navigate = useNavigate()
   const location = useLocation()
-  const ref = useRef<HTMLDialogElement>(null)
+  const { ref, naCancel } = useModalniDijalog(naZatvori) // Escape je isto što i „Odustani”
   const naslovId = useId()
   const kolicinaId = useId()
   const kolicinaGreskaId = useId()
-  const adresaId = useId()
   const napomenaId = useId()
 
   const [kolicina, postaviKolicinu] = useState('1')
@@ -38,17 +39,6 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
   // Ista biljka već u korpi kao „rezervisano”: rezervacija će samo povećati količinu.
   const trenutno = aktivni ? proveriDodavanje(rezervacije, aktivni.korisnickoIme, biljka.id, 1) : null
   const postojeca = trenutno?.povecava ? trenutno.postojeca : null
-
-  useEffect(() => {
-    const dijalog = ref.current
-    if (!dijalog) return
-    const otvorio = document.activeElement as HTMLElement | null // fokus se vraća na dugme koje je otvorilo dijalog
-    if (!dijalog.open) dijalog.showModal()
-    return () => {
-      dijalog.close()
-      otvorio?.focus()
-    }
-  }, [])
 
   const greskaKolicine = proveriKolicinu(kolicina) ?? zbirGreska
 
@@ -90,10 +80,7 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
       ref={ref}
       className="potvrda dijalog-rezervacije"
       aria-labelledby={naslovId}
-      onCancel={(e) => {
-        e.preventDefault() // Escape je isto što i „Odustani”
-        naZatvori()
-      }}
+      onCancel={naCancel}
     >
       <form onSubmit={naSlanje} noValidate>
         <h2 id={naslovId}>Rezervacija: {biljka.naziv}</h2>
@@ -127,24 +114,7 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
           </p>
         )}
 
-        <fieldset className="polje grupa" aria-describedby={adresaId}>
-          <legend>Preuzimanje</legend>
-          <label className="red">
-            <input type="radio" name="preuzimanje" value="dostava" checked={preuzimanje === 'dostava'} onChange={() => postaviPreuzimanje('dostava')} />
-            Dostava
-          </label>
-          <label className="red">
-            <input type="radio" name="preuzimanje" value="licno" checked={preuzimanje === 'licno'} onChange={() => postaviPreuzimanje('licno')} />
-            Lično preuzimanje
-          </label>
-          <p id={adresaId} className="mute">
-            {preuzimanje === 'licno'
-              ? 'Biljku preuzimate lično u prodavnici.'
-              : aktivni
-                ? `Adresa za dostavu (iz profila): ${aktivni.adresa}`
-                : 'Adresa za dostavu se uzima iz profila posle prijave.'}
-          </p>
-        </fieldset>
+        <PoljePreuzimanja vrednost={preuzimanje} naPromenu={postaviPreuzimanje} adresa={aktivni ? aktivni.adresa : null} />
 
         <div className="polje">
           <label htmlFor={napomenaId}>Napomena (nije obavezna)</label>

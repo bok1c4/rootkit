@@ -1,26 +1,26 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { Biljka, Rezervacija } from '../models/modeli.ts'
+import type { Biljka, Rezervacija, Status } from '../models/modeli.ts'
 import { formatCene, formatDatuma, skrati } from '../services/format.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 import CrtezBiljke from './CrtezBiljke.tsx'
 import DijalogIzmene from './DijalogIzmene.tsx'
 import DijalogOcene from './DijalogOcene.tsx'
-import Ocena from './Ocena.tsx'
 import Potvrda from './Potvrda.tsx'
 import StatusOznaka from './StatusOznaka.tsx'
 
 interface Props {
   rezervacija: Rezervacija
   biljka: Biljka
+  naFokus: (grupa: Status) => void // traži od korpe da fokusira naslov grupe
 }
 
 type Otvoreno = 'izmena' | 'otkazivanje' | 'ocena' | 'brisanje' | null
@@ -28,27 +28,41 @@ type Otvoreno = 'izmena' | 'otkazivanje' | 'ocena' | 'brisanje' | null
 const SKRACENO = 110 // toliko znakova opisa se vidi dok nije „Prikaži sve”
 
 // Jedna stavka korpe. Dugmad zavise od statusa: izmena i otkazivanje samo za „rezervisano”, ocena i brisanje samo za „pristiglo”.
-export default function StavkaKorpe({ rezervacija: r, biljka }: Props) {
+export default function StavkaKorpe({ rezervacija: r, biljka, naFokus }: Props) {
   const { aktivni, otkazi, oznaciPristiglo, obrisi, vratiObrisano, obavesti } = useStanje()
   const [otvoreno, postaviOtvoreno] = useState<Otvoreno>(null)
   const [prosireno, postaviProsireno] = useState(false)
   const detaljiId = useId()
   const zatvori = () => postaviOtvoreno(null)
 
+  // Posle čuvanja ocene dugme „Oceni” nestaje, pa fokus ide na red sa ocenom (isto pravilo kao u Korpi:
+  // fokus ide tamo gde se vidi rezultat akcije).
+  const redOcene = useRef<HTMLElement>(null)
+  const cekaFokusOcene = useRef(false)
+  useEffect(() => {
+    if (r.recenzija && cekaFokusOcene.current) {
+      cekaFokusOcene.current = false
+      redOcene.current?.focus()
+    }
+  }, [r.recenzija])
+
   function potvrdiOtkazivanje() {
     zatvori()
     otkazi(r.id)
+    naFokus('otkazano')
     obavesti(`Otkazano: ${biljka.naziv}`)
   }
 
   function potvrdiBrisanje() {
     zatvori()
     obrisi(r.id)
+    naFokus('pristiglo')
     obavesti(`Obrisano iz korpe: ${biljka.naziv}`, { tekst: 'Poništi', na: vratiObrisano })
   }
 
   function oznaci() {
     oznaciPristiglo(r.id)
+    naFokus('pristiglo')
     obavesti(`Označeno kao pristiglo: ${biljka.naziv}`)
   }
 
@@ -121,15 +135,26 @@ export default function StavkaKorpe({ rezervacija: r, biljka }: Props) {
           <dd>{r.preuzimanje === 'dostava' ? `Dostava na adresu: ${aktivni?.adresa ?? ''}` : 'Lično preuzimanje u prodavnici'}</dd>
           <dt>Napomena</dt>
           <dd>{r.napomena === '' ? <span className="mute">nema</span> : r.napomena}</dd>
-          {r.status === 'pristiglo' && r.recenzija && (
-            <>
-              <dt>Vaša ocena</dt>
-              <dd>
-                <Ocena vrednost={r.recenzija.ocena} broj={1} />
+          <dt>Vaša ocena</dt>
+          <dd ref={redOcene} tabIndex={-1}>
+            {r.recenzija ? (
+              <>
+                <b>{r.recenzija.ocena} / 5</b>
                 {r.recenzija.tekst !== '' && <div>„{r.recenzija.tekst}”</div>}
-              </dd>
-            </>
-          )}
+              </>
+            ) : r.status === 'pristiglo' ? (
+              <>
+                <span className="mute">još niste ocenili</span>{' '}
+                <button type="button" onClick={() => { cekaFokusOcene.current = true; postaviOtvoreno('ocena') }}>
+                  Oceni
+                </button>
+              </>
+            ) : r.status === 'rezervisano' ? (
+              <span className="mute">moguća kad biljka stigne</span>
+            ) : (
+              <span className="mute">—</span>
+            )}
+          </dd>
         </dl>
 
         {r.status === 'rezervisano' && (
@@ -156,11 +181,6 @@ export default function StavkaKorpe({ rezervacija: r, biljka }: Props) {
 
         {r.status === 'pristiglo' && (
           <div className="stavka-akcije">
-            {!r.recenzija && (
-              <button type="button" onClick={() => postaviOtvoreno('ocena')}>
-                Oceni
-              </button>
-            )}
             <button type="button" className="sporedno" onClick={() => postaviOtvoreno('brisanje')}>
               Obriši
             </button>

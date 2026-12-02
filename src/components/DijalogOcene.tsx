@@ -1,15 +1,16 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka: useModalniDijalog.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import type { Biljka, Rezervacija } from '../models/modeli.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
 import Ocena from './Ocena.tsx'
+import { useModalniDijalog } from './useModalniDijalog.ts'
 
 interface Props {
   rezervacija: Rezervacija
@@ -20,24 +21,13 @@ interface Props {
 // Ocena „pristigle” stavke: izbor 1–5 i tekst. Dok ocena nije izabrana, „Sačuvaj ocenu” je isključeno, a razlog se vidi.
 export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) {
   const { oceni, obavesti } = useStanje()
-  const ref = useRef<HTMLDialogElement>(null)
+  const { ref, naCancel } = useModalniDijalog(naZatvori) // Escape je isto što i „Odustani”
   const naslovId = useId()
   const tekstId = useId()
   const razlogId = useId()
 
   const [ocena, postaviOcenu] = useState(0) // 0 = još nije izabrana
   const [tekst, postaviTekst] = useState('')
-
-  useEffect(() => {
-    const dijalog = ref.current
-    if (!dijalog) return
-    const otvorio = document.activeElement as HTMLElement | null // fokus se vraća na dugme koje je otvorilo dijalog
-    if (!dijalog.open) dijalog.showModal()
-    return () => {
-      dijalog.close()
-      otvorio?.focus()
-    }
-  }, [])
 
   function naSlanje(e: FormEvent) {
     e.preventDefault()
@@ -52,10 +42,7 @@ export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) 
       ref={ref}
       className="potvrda dijalog-rezervacije"
       aria-labelledby={naslovId}
-      onCancel={(e) => {
-        e.preventDefault() // Escape je isto što i „Odustani”
-        naZatvori()
-      }}
+      onCancel={naCancel}
     >
       <form onSubmit={naSlanje} noValidate>
         <h2 id={naslovId}>Ocena: {biljka.naziv}</h2>

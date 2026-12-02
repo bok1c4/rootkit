@@ -1,15 +1,17 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka: useModalniDijalog i PoljePreuzimanja.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import type { Biljka, Preuzimanje, Rezervacija } from '../models/modeli.ts'
 import { proveriKolicinu } from '../services/rezervacije.ts'
 import { useStanje } from '../stanje/Stanje.tsx'
+import PoljePreuzimanja from './PoljePreuzimanja.tsx'
+import { useModalniDijalog } from './useModalniDijalog.ts'
 
 interface Props {
   rezervacija: Rezervacija
@@ -20,28 +22,15 @@ interface Props {
 // Izmena „rezervisane” stavke: količina, preuzimanje, napomena. Roditelj je montira i skida (isto kao DijalogRezervacije).
 export default function DijalogIzmene({ rezervacija, biljka, naZatvori }: Props) {
   const { aktivni, izmeni, obavesti } = useStanje()
-  const ref = useRef<HTMLDialogElement>(null)
+  const { ref, naCancel } = useModalniDijalog(naZatvori) // Escape je isto što i „Odustani”
   const naslovId = useId()
   const kolicinaId = useId()
   const kolicinaGreskaId = useId()
-  const adresaId = useId()
   const napomenaId = useId()
-  const ime = useId() // ime grupe radio dugmadi
 
   const [kolicina, postaviKolicinu] = useState(String(rezervacija.kolicina))
   const [preuzimanje, postaviPreuzimanje] = useState<Preuzimanje>(rezervacija.preuzimanje)
   const [napomena, postaviNapomenu] = useState(rezervacija.napomena)
-
-  useEffect(() => {
-    const dijalog = ref.current
-    if (!dijalog) return
-    const otvorio = document.activeElement as HTMLElement | null // fokus se vraća na dugme koje je otvorilo dijalog
-    if (!dijalog.open) dijalog.showModal()
-    return () => {
-      dijalog.close()
-      otvorio?.focus()
-    }
-  }, [])
 
   const greskaKolicine = proveriKolicinu(kolicina)
 
@@ -59,10 +48,7 @@ export default function DijalogIzmene({ rezervacija, biljka, naZatvori }: Props)
       ref={ref}
       className="potvrda dijalog-rezervacije"
       aria-labelledby={naslovId}
-      onCancel={(e) => {
-        e.preventDefault() // Escape je isto što i „Odustani”
-        naZatvori()
-      }}
+      onCancel={naCancel}
     >
       <form onSubmit={naSlanje} noValidate>
         <h2 id={naslovId}>Izmena rezervacije: {biljka.naziv}</h2>
@@ -87,22 +73,7 @@ export default function DijalogIzmene({ rezervacija, biljka, naZatvori }: Props)
           )}
         </div>
 
-        <fieldset className="polje grupa" aria-describedby={adresaId}>
-          <legend>Preuzimanje</legend>
-          <label className="red">
-            <input type="radio" name={ime} value="dostava" checked={preuzimanje === 'dostava'} onChange={() => postaviPreuzimanje('dostava')} />
-            Dostava
-          </label>
-          <label className="red">
-            <input type="radio" name={ime} value="licno" checked={preuzimanje === 'licno'} onChange={() => postaviPreuzimanje('licno')} />
-            Lično preuzimanje
-          </label>
-          <p id={adresaId} className="mute">
-            {preuzimanje === 'licno'
-              ? 'Biljku preuzimate lično u prodavnici.'
-              : `Adresa za dostavu (iz profila): ${aktivni?.adresa ?? ''}`}
-          </p>
-        </fieldset>
+        <PoljePreuzimanja vrednost={preuzimanje} naPromenu={postaviPreuzimanje} adresa={aktivni?.adresa ?? ''} />
 
         <div className="polje">
           <label htmlFor={napomenaId}>Napomena (nije obavezna)</label>

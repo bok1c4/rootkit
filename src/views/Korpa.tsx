@@ -1,11 +1,12 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import StavkaKorpe from '../components/StavkaKorpe.tsx'
 import type { Rezervacija, Status } from '../models/modeli.ts'
@@ -23,6 +24,17 @@ const GRUPE: { status: Status; naslov: string; prazno: string }[] = [
 // Korpa je iza <Zasticeno>, pa je korisnik ovde uvek prijavljen; provera ispod je samo za tipove.
 export default function Korpa() {
   const { aktivni, rezervacije, biljke } = useStanje()
+
+  // Pravilo za fokus: kad akcija ukloni dugme koje je imalo fokus (otkazi, obriši, „demo”),
+  // fokus ide na naslov grupe u koju je stavka otišla (kod brisanja: grupe iz koje je otišla).
+  const [fokusGrupa, postaviFokusGrupu] = useState<Status | null>(null)
+  const naslovi = useRef<Partial<Record<Status, HTMLHeadingElement | null>>>({})
+  useEffect(() => {
+    if (fokusGrupa === null) return
+    naslovi.current[fokusGrupa]?.focus()
+    postaviFokusGrupu(null)
+  }, [fokusGrupa])
+
   if (!aktivni) return null
 
   const moje: Rezervacija[] = rezervacije.filter((r) => r.korisnickoIme === aktivni.korisnickoIme)
@@ -48,20 +60,25 @@ export default function Korpa() {
       <h1>Korpa rezervacija</h1>
 
       {GRUPE.map((g) => {
-        const stavke = moje.filter((r) => r.status === g.status)
+        // samo stavke čija biljka postoji: broj u naslovu i spisak se uvek slažu
+        const stavke = moje
+          .filter((r) => r.status === g.status)
+          .flatMap((r) => {
+            const biljka = biljke.find((b) => b.id === r.biljkaId)
+            return biljka ? [{ r, biljka }] : []
+          })
         return (
           <section key={g.status} className="grupa-stavki">
-            <h2>
+            <h2 tabIndex={-1} ref={(el) => { naslovi.current[g.status] = el }}>
               {g.naslov} ({stavke.length})
             </h2>
             {stavke.length === 0 ? (
               <p className="mute">{g.prazno}</p>
             ) : (
               <ul className="stavke">
-                {stavke.map((r) => {
-                  const biljka = biljke.find((b) => b.id === r.biljkaId)
-                  return biljka ? <StavkaKorpe key={r.id} rezervacija={r} biljka={biljka} /> : null
-                })}
+                {stavke.map(({ r, biljka }) => (
+                  <StavkaKorpe key={r.id} rezervacija={r} biljka={biljka} naFokus={postaviFokusGrupu} />
+                ))}
               </ul>
             )}
           </section>

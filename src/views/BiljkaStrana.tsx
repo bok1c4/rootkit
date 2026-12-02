@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -143,8 +143,8 @@ export default function BiljkaStrana() {
         <p className="mute">Ova biljka još nema recenzija.</p>
       ) : (
         <ul className="recenzije">
-          {recenzije.map((r) => (
-            <li key={`${r.autor}-${r.datum}-${r.tekst}`} className="recenzija">
+          {recenzije.map((r, i) => (
+            <li key={`${i}-${r.autor}-${r.datum}-${r.tekst}`} className="recenzija">
               <b>{r.autor}</b>
               <small className="mute">
                 {' '}
