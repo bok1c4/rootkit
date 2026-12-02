@@ -817,4 +817,109 @@ fieldset.grupa > label:not(.red) {
   justify-content: flex-start;
 }
 
+/* ---- korpa (Zadatak 7) ---- */
+.grupa-stavki {
+  margin-bottom: 24px;
+}
+
+.stavke {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stavka {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.stavka-telo {
+  min-width: 0;
+}
+
+.stavka-glava {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.stavka h3 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.stavka-opis {
+  margin: 8px 0;
+}
+
+.stavka .pregled {
+  margin: 12px 0;
+}
+
+.stavka .oznaka {
+  margin: 0 6px 4px 0;
+}
+
+.stavka-akcije {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.demo-stavka {
+  margin: 14px 0 0;
+  flex-wrap: wrap;
+}
+
+.demo-stavka > div {
+  flex: 1 1 260px;
+}
+
+.demo-naslov {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.ukupno {
+  margin-top: 8px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.ukupno p {
+  margin: 0;
+}
+
+.ukupno-iznos {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .stavka {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stavka .crtez {
+    max-width: 140px;
+  }
+}
+
 /* REFLEKSIJA (autor, 50–100 reči): */

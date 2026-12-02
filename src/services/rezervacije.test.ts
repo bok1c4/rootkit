@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id. Zadatak 6: testovi za proveriDodavanje i tekstDodavanja.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: test da izmeni ne prepisuje status i id. Zadatak 6: testovi za proveriDodavanje i tekstDodavanja. Zadatak 7: test za proveriKolicinu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -15,6 +15,7 @@ import {
   otkazi,
   oznaciPristiglo,
   proveriDodavanje,
+  proveriKolicinu,
   rezervisi,
   tekstDodavanja,
   ukupno,
@@ -115,6 +116,13 @@ test('proveriDodavanje: tuđa stavka ili druga biljka ne računa', () => {
 test('tekstDodavanja: nova stavka i povećanje', () => {
   expect(tekstDodavanja('Kaktus', { povecava: false, ukupno: 2 })).toBe('Rezervisano: Kaktus × 2')
   expect(tekstDodavanja('Kaktus', { povecava: true, ukupno: 5 })).toBe('Količina povećana: Kaktus × 5 u korpi')
+})
+
+test('proveriKolicinu: ceo broj od 1 do 99, inače poruka', () => {
+  expect(proveriKolicinu('1')).toBeNull()
+  expect(proveriKolicinu('99')).toBeNull()
+  const poruka = 'Unesite ceo broj od 1 do 99.'
+  for (const lose of ['', '  ', '0', '100', '2.5', 'abc', '-3']) expect(proveriKolicinu(lose)).toBe(poruka)
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

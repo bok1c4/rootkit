@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6: dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda).
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6: dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7: proveriKolicinu izdvojen iz DijalogRezervacije.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u dijalogu i u povratku posle prijave; izdvojeno i testirano.
  */
 
@@ -11,6 +11,13 @@ import type { Biljka, Preuzimanje, Rezervacija } from '../models/modeli.ts'
 // Količina mora biti ceo broj od 1 do 99.
 function ispravnaKolicina(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 99
+}
+
+// Količina iz polja za unos: poruka o grešci ili null. Koriste je oba dijaloga (rezervacija i izmena).
+export function proveriKolicinu(tekst: string): string | null {
+  const n = Number(tekst)
+  if (tekst.trim() === '' || !ispravnaKolicina(n)) return 'Unesite ceo broj od 1 do 99.'
+  return null
 }
 
 // Menja jednu rezervaciju (po id-u) samo ako zadovoljava uslov; inače vraća ISTI niz.
