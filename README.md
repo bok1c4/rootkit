@@ -2,25 +2,41 @@
 
 Prototip korisničkog interfejsa digitalne prodavnice biljaka za ljude koji sede za računarom (programere i gejmere). Svaka biljka je predstavljena kao hardverska komponenta, sa šifrom modela i tabelom specifikacije, a tekstualni agent **sudo** (`>_`) traži biljke i prima rezervacije. Semestralni projekat iz predmeta Interakcija čovek–računar, 2026.
 
-Radi bez servera i baze: biljke su lokalni podaci, a nalozi, rezervacije i ocene čuvaju se u `localStorage` pregledača.
+Radi bez servera i baze: biljke su lokalni podaci, a nalozi, rezervacije i ocene čuvaju se u `localStorage` pregledača. Interfejs i agent rade na srpskom i engleskom (prekidač „SR / EN” u zaglavlju); agent razume oba jezika.
 
 ## Pokretanje
 
 Potrebni su Node 26 i npm 11.
 
+Izgrađena verzija (`dist/`) mora da se služi preko servera, na primer `npm run build`, pa `npm run preview`: aplikacija koristi `BrowserRouter`, pa dvoklik na `dist/index.html` (adresa `file://`) ne radi.
+
 ```
 npm install
 npm run dev        # razvojni server, http://localhost:5173
-npm test           # Vitest: testovi čiste logike (140 testova)
+npm test           # Vitest: testovi čiste logike (215 testova u 20 fajlova)
 npm run build      # provera tipova i izgrađena verzija u dist/
-npm run snimci     # ponovo pravi snimke ekrana u docs/snimci/
+npm run preview    # služi izgrađeni dist/ na http://localhost:4173
+npm run snimci     # ponovo pravi snimke ekrana u docs/snimci/ (i en/) i proverava konzolu
 ```
 
 `npm run snimci` sam gradi aplikaciju, pokreće `vite preview` na portu 4173 i instalirani Chrome bez prozora (`C:\Program Files\Google\Chrome\Application\chrome.exe`), pa ih na kraju zaustavlja. Ne koristi nijedan dodatni paket. Ako je Chrome na drugoj putanji, zadajte je promenljivom okruženja `CHROME_PUTANJA` (na primer `CHROME_PUTANJA="D:\Chrome\chrome.exe" npm run snimci`).
 
-## Demo nalog
+## Demo nalozi
 
-Korisničko ime `demo`, lozinka `demo123` (podaci su ispisani i na stranici prijave, dugme „Popuni”). Demo nalog ima po jednu rezervaciju u statusima „rezervisano”, „pristiglo” i „otkazano”. Dugme „Vrati demo podatke” u podnožju briše sve izmene.
+Četiri naloga (lozinka je ime + `123`; svi su ispisani i na stranici prijave, dugme „Popuni” pored naloga):
+
+| Korisničko ime | Lozinka | Korpa |
+|---|---|---|
+| `demo` | `demo123` | po jedna rezervacija u statusima „rezervisano”, „pristiglo” i „otkazano” |
+| `marko` | `marko123` | rezervisano i pristiglo (sa ocenom) |
+| `jelena` | `jelena123` | rezervisano i otkazano |
+| `stefan` | `stefan123` | prazna korpa |
+
+Dugme „Vrati demo podatke” u podnožju briše sve izmene i vraća sva četiri naloga.
+
+## Jezik
+
+Prekidač „SR / EN” u zaglavlju menja jezik interfejsa, podataka o biljkama i odgovora agenta; izbor se pamti u pregledaču. Agent razume srpski i engleski unos nezavisno od izbora. Poruke koje su već prikazane ostaju na jeziku na kom su napisane.
 
 ## Šta se gde radi
 
@@ -32,25 +48,30 @@ Korisničko ime `demo`, lozinka `demo123` (podaci su ispisani i na stranici prij
 | `/korpa` | Korpa rezervacija (samo prijavljeni) |
 | `/prijava`, `/registracija` | Prijava i registracija |
 | `/profil` | Profil i izmena podataka (samo prijavljeni) |
-| (panel) | sudo: dugme u zaglavlju ili Ctrl+K |
+| (panel) | sudo: otvoren po podrazumevanju; dugme u zaglavlju ili Ctrl+K ga otvara i zatvara, a ikona pored dugmeta pokazuje stanje agenta |
 
 ## Struktura foldera
 
 ```
 src/
   models/       tipovi (Biljka, Filter, Korisnik, Rezervacija, Namera…)
-  data/         12 biljaka i demo nalog
+  data/         12 biljaka (srpski i engleski) i četiri demo naloga
+  i18n/         rečnici sr/en za interfejs i za agenta
   services/     PlantService, UserService, ChatService, rezervacije, skladiste,
                 filterUrl, stanje (reducer), namera; agent/ (pravila, korak, ollama)
-  stanje/       React kontekst: Stanje (korisnici, rezervacije, obaveštenja), Agent (razgovor)
+  stanje/       React kontekst: Stanje (korisnici, rezervacije, obaveštenja), Agent (razgovor), Jezik
   views/        stranice
   components/   zajedničke komponente; agent/ (panel sudo)
-scripts/        snimci.mjs (snimci ekrana)
-docs/           dokumentacija.html i snimci/*.png
+scripts/        snimci.mjs (snimci ekrana, provera konzole)
+docs/           dokumentacija.html i snimci/*.png (srpski) i snimci/en/*.png (engleski)
 Dokumentacija.pdf   jedan ekran po stranici, ispod slike opis funkcije
 ```
 
-Uz kod stoje i dokumenti: `DIZAJN.md` (dizajn), `PLAN.md` (plan izrade), `ODBRANA.md` (gde je šta u kodu, priprema za odbranu), `AI-KORISCENJE.md` (prijava korišćenja AI), `PORTFOLIO.md` (opis za portfolio, na engleskom), `mockup-izgled.html` (tri pravca izgleda). Folder `ai-log/` sadrži doslovne upite poslate AI agentima, a `.sdd/` dnevnik rada i izveštaje po zadacima.
+## Grane i proces izrade
+
+Repozitorijum ima dve grane. `razvoj` je cela stvarna istorija: sadrži i proces izrade, tj. `ai-log/` (doslovni upiti poslati AI agentima), `.sdd/` (dnevnik rada `progress.md`, upiti i izveštaji po zadacima), `PLAN.md`, `DIZAJN.md`, `ODBRANA.md`, `PORTFOLIO.md` i `mockup-izgled.html`. `main` je čista grana samo sa proizvodom (kod, dokumentacija, snimci, PDF, `AI-KORISCENJE.md` i `PROCES.md`). Kako je projekat nastao, korak po korak, opisano je u [PROCES.md](PROCES.md); linkovi u `AI-KORISCENJE.md` na `ai-log/` vode u granu `razvoj`.
+
+Dokumenti uz kod: `DIZAJN.md` (dizajn), `PLAN.md` (plan izrade), `ODBRANA.md` (gde je šta u kodu, priprema za odbranu), `AI-KORISCENJE.md` (prijava korišćenja AI), `PROCES.md` (kako je projekat napravljen), `PORTFOLIO.md` (opis za portfolio, na engleskom), `mockup-izgled.html` (tri pravca izgleda); `DIZAJN.md`, `PLAN.md`, `ODBRANA.md`, `PORTFOLIO.md` i `mockup-izgled.html` postoje samo na grani `razvoj`.
 
 ## Korišćenje veštačke inteligencije
 
