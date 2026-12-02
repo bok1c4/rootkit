@@ -42,3 +42,12 @@ dist/assets/index-D7HzIYLz.js   398.15 kB │ gzip: 124.75 kB
 - `.sdd/progress.md` je modifikovan u radnom folderu (nisam ga ja menjao); `CLAUDE.md` i `ai-log/50-…` nisu commit-ovani.
 - `ai-log/50` pominje se u blokovima, a u gitu još ne postoji (kontrolor ga dodaje u „Dnevnik i AI upiti”).
 - Ime modela za ponovni pregled 41 nije upisano u dnevniku; AI-KORISCENJE to ne tvrdi.
+
+# Ispravka 1 (ai-log/52)
+1. REFLEKSIJA dodata u `demo.test.ts`, `recnik.test.ts`, `biljkeNaJeziku.test.ts`. Provera nad svim fajlovima (`git ls-files`, .ts/.tsx/.css/.js/.mjs/.html/.svg, bez `mockup-izgled.html`, `.sdd/`, `ai-log/`): `proveren: 91 neispravni: nema` (četiri stavke bloka + prazna REFLEKSIJA na kraju).
+2. `PlantService.ts` stavka (3): uklonjena generička rečenica; `korak.ts`: dve rečenice „Zadatak 13:” spojene.
+3. AI-KORISCENJE R36 i opis Zadatka 11: „Escape zatvara panel samo kad je fokus u panelu”. Provereno prema dnevniku i kodu: R19, R22, R26, R33 (i R29–R32) nisu izvrnuti. (R36 u dnevniku kaže „page-wide Escape”; kod i Panel.tsx potvrđuju ograničenje na fokus u panelu.)
+4. PORTFOLIO: `22-sudo-en.png` navedena jednom (uz napomenu da je isto što i `en/03-sudo-search.png`).
+5. `scripts/snimci.mjs`: jednokratna negativna kontrola (`console.error('kontrola')` mora biti uhvaćen, inače skripta pada; zatim se briše iz liste); `A_poruka` uklonjen (koristi se `T().agent.poruka`). Skripta ponovo pokrenuta: kontrola uhvaćena, `Konzola: čista (0 grešaka, oba jezika)`. Snimak 18 se promenio u bajtovima pri ponovnom pokretanju pa je vraćen iz gita (PDF nije menjan).
+6. Stavke (4) dopunjene nalazima Zadataka 11–13 iz dnevnika u: Prijava.tsx, styles.css, Indikator.tsx, Zaglavlje.tsx, Panel.tsx, skladiste.ts, biljke.ts, pravila.ts. Stavka (2) svih dodirnutih fajlova ima `ai-log/52-… (grana razvoj)`.
+`npm test`: 20 fajlova, 215 testova prolazi; `npm run build`: OK (JS 398,15 kB).
