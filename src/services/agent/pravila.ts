@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu. Završne ispravke: „od 2025” i „do 2026” su datumske granice, a ne cena; „od X do Y” se čita kao opseg. Zadatak 13: prepoznavač razume i engleski (ključne reči, nazivi biljaka, tipova i grupa na oba jezika, cele reči, množina sa „s”); godina je samo 2020–2035 (R34), a broj uz „dinara/rsd” je cena.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu. Završne ispravke: „od 2025” i „do 2026” su datumske granice, a ne cena; „od X do Y” se čita kao opseg. Zadatak 13: prepoznavač razume i engleski (ključne reči, nazivi biljaka, tipova i grupa na oba jezika, cele reči, množina sa „s”); godina je samo 2020–2035 (R34), a broj uz „dinara/rsd” je cena. Drugi završni pregled: „jeftinije/manje/niže od N” i „cheaper/less than N” su gornja granica, „skuplje/više od N” i „more expensive/more than N” donja; „ili više / or more” iza ocene je deo ocene; „my name is …” nije pretraga po nazivu; „kaktus” nalazi Mamilariju.
  * (4) Uočena ograničenja ili greške: pregled je našao da „za sobu bez sunca” i „za iskusne” nisu prepoznati i da „kup” pogađa „kupus” i „kupatilo”; ispravljeno. Ispravka 2: zapis ovog bloka dopunjen; Zadatak 13: godina je datum samo 2020–2035 i nikad uz „din/dinara/rsd” (R34); sitno, nije ispravljeno: opšte reči („back”, „name”) u oba jezika mogu da se poklope sa običnim rečima, a sam broj „2000” je nerazumevanje.
  */
 
@@ -95,6 +95,9 @@ function pominjeNaziv(tokeni: string[], naziv: string): boolean {
   return kljucne.some((r) => sadrziFrazu(tokeni, r))
 }
 
+// Uobičajena reč koja označava biljku, a nije u nazivu: srpski „kaktus” nalazi Mamilariju kao engleski „cactus”.
+const NADIMCI: Record<number, string[]> = { 6: ['kaktus'] }
+
 function prvaRec(naziv: string): string {
   return reci(naziv)[0] ?? ''
 }
@@ -103,7 +106,11 @@ function prvaRec(naziv: string): string {
 // Nazive na oba jezika daje sviNazivi, pa je svejedno na kom je jeziku interfejs.
 export function pronadjiBiljku(tekst: string, biljke: Biljka[]): Biljka | undefined {
   const tokeni = tekst.split(' ')
-  return biljke.find((b) => sviNazivi(b).some((naziv) => sadrziOsnovu(tekst, prvaRec(naziv)) || pominjeNaziv(tokeni, naziv)))
+  return biljke.find(
+    (b) =>
+      sviNazivi(b).some((naziv) => sadrziOsnovu(tekst, prvaRec(naziv)) || pominjeNaziv(tokeni, naziv)) ||
+      (NADIMCI[b.id] ?? []).some((nadimak) => sadrziOsnovu(tekst, nadimak)),
+  )
 }
 
 // Iz teksta izvlači kriterijume pretrage. Svaki prepoznat deo se uklanja iz teksta,
@@ -121,9 +128,13 @@ export function izvuciFilter(poruka: string, biljke: Biljka[]): Filter {
   if (opis) filter.opis = opis[1]
   const recenzija = uzmi(/\b(?:recenzij[a-z]*|reviews?)\s+([a-z0-9]+)/)
   if (recenzija) filter.tekstRecenzije = recenzija[1]
-  const naziv = uzmi(/\b(?:naziv|name)\s+([a-z0-9]+)/)
+  const naziv = uzmi(/\b(?:naziv|name)\s+(?!(?:is|for|of|and|about|the|a|an)\b)([a-z0-9]+)/)
   if (naziv) filter.naziv = naziv[1]
-  const ocena = uzmi(/\b(?:ocena|ocene|bar|najmanje|rating|ratings|at least|minimum)\s+(?:(?:ocena|bar|najmanje|rating|at least|minimum)\s+)?([1-5])\b/)
+  // „ili više / or more” iza ocene je deo ocene, ne naredba „još / more”.
+  const iliVise = '(?:\\s+(?:ili vise|i vise|or more|and more|and up|or higher|or above))?'
+  const ocena =
+    uzmi(new RegExp(`\\b(?:ocena|ocene|bar|najmanje|rating|ratings|at least|minimum)\\s+(?:(?:ocena|bar|najmanje|rating|at least|minimum)\\s+)?([1-5])\\b${iliVise}`)) ??
+    uzmi(new RegExp(`\\b([1-5])\\s+(?:stars?|zvezdic[a-z]*|zvezd[a-z]*)\\b${iliVise}`))
   if (ocena) filter.minOcena = Number(ocena[1])
   // Godina je broj 2020–2035 iza „od/do” („from/up to”) ili sam (Ruling R34). Svaki drugi broj je cena,
   // a broj iza „ispod/preko/under/over…” ili sa „dinara/rsd” iza sebe je uvek cena.
@@ -139,13 +150,13 @@ export function izvuciFilter(poruka: string, biljke: Biljka[]): Filter {
       filter.cenaDo = Number(raspon[2])
     }
   }
-  const doBroja = uzmi(new RegExp(`\\b(do|up to|ispod|under|below|less than)\\s+(\\d+)(${jedinica})\\b`))
+  const doBroja = uzmi(new RegExp(`\\b(do|up to|ispod|under|below|less than|cheaper than|jeftinij[aei] od|manje od|nize od|nizi od|niza od)\\s+(\\d+)(${jedinica})\\b`))
   if (doBroja) {
     const mozeGodina = (doBroja[1] === 'do' || doBroja[1] === 'up to') && doBroja[3] === ''
     if (mozeGodina && jeGodina(doBroja[2])) filter.datumDo = `${doBroja[2]}-12-31`
     else filter.cenaDo = Number(doBroja[2])
   }
-  const odBroja = uzmi(new RegExp(`\\b(od|from|preko|iznad|over|above|more than)\\s+(\\d+)(${jedinica})\\b`))
+  const odBroja = uzmi(new RegExp(`\\b(od|from|preko|iznad|over|above|more than|more expensive than|skuplj[aei] od|vise od|veca od|vece od|veci od)\\s+(\\d+)(${jedinica})\\b`))
   if (odBroja) {
     const mozeGodina = (odBroja[1] === 'od' || odBroja[1] === 'from') && odBroja[3] === ''
     if (mozeGodina && jeGodina(odBroja[2])) filter.datumOd = `${odBroja[2]}-01-01`

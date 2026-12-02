@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija): engleski prevod rečnika iz sr.ts; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 12 (srpska i engleska verzija): engleski prevod rečnika iz sr.ts; pregleda ga AI pregledač. Drugi završni pregled: engleske navodnike za recenziju u korpi; rang cene se svuda piše „low/mid/high range”.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -44,9 +44,9 @@ export const en: Recnik = {
     otkazano: 'cancelled',
   },
   rang: {
-    niži: 'low',
-    srednji: 'mid',
-    viši: 'high',
+    niži: 'low range',
+    srednji: 'mid range',
+    viši: 'high range',
   },
   statusBroj: (status, n) => {
     if (status === 'rezervisano') return `${n} reserved`
@@ -280,6 +280,7 @@ export const en: Recnik = {
   },
 
   stavka: {
+    navodnici: (tekst) => `“${tekst}”`,
     sadnja: 'Planting.',
     nega: 'Care.',
     prikaziSve: 'Show all',

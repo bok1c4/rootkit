@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija. Završne ispravke: „Poništi” vraća baš ovu obrisanu stavku. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka posle pregleda: red „Vaša ocena” za svaku stavku, fokus posle akcija. Završne ispravke: „Poništi” vraća baš ovu obrisanu stavku. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi završni pregled: navodnici oko recenzije dolaze iz rečnika (srpski „…”, engleski “…”).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: ocena se nije prikazivala za neocenjene stavke, a posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: zastavica cekaFokusOcene ostaje postavljena posle otkazane ocene.
  */
 
@@ -145,7 +145,7 @@ export default function StavkaKorpe({ rezervacija: r, biljka, naFokus }: Props) 
             {r.recenzija ? (
               <>
                 <b>{r.recenzija.ocena} / 5</b>
-                {r.recenzija.tekst !== '' && <div>„{r.recenzija.tekst}”</div>}
+                {r.recenzija.tekst !== '' && <div>{t.stavka.navodnici(r.recenzija.tekst)}</div>}
               </>
             ) : r.status === 'pristiglo' ? (
               <>

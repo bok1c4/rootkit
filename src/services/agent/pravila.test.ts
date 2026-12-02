@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/40-zavrsni-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda. Završne ispravke: testovi za godinu kao datumsku granicu, obrnut opseg i da svaki brzi kriterijum daje pogotke.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda. Završne ispravke: testovi za godinu kao datumsku granicu, obrnut opseg i da svaki brzi kriterijum daje pogotke. Drugi završni pregled: testovi za „jeftinije/skuplje od N” i „cheaper/more expensive than N”, „4 stars or more”, „my name is Bob” i „kaktus”.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -143,6 +143,42 @@ test('svi brzi odgovori za kriterijume prepoznaju se kao pretraga i daju bar jed
     const r = sledeciKorak(POCETNO_STANJE, namera, BILJKE, true)
     expect(r.stanje.pogoci.length, b).toBeGreaterThan(0)
   }
+})
+
+test('„jeftinije/manje/niže od N” je gornja granica cene, „skuplje/više od N” donja (srpski)', () => {
+  expect(p('jeftinije od 1000')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('nešto jeftinija od 1000 dinara')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('manje od 1000')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('manje od 1000 dinara')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('niže od 1000')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('skuplje od 1000')).toEqual({ intent: 'search', filter: { cenaOd: 1000 } })
+  expect(p('više od 1000')).toEqual({ intent: 'search', filter: { cenaOd: 1000 } })
+  expect(p('od 1000')).toEqual({ intent: 'search', filter: { cenaOd: 1000 } })
+})
+
+test('„cheaper/less than N” je gornja granica cene, „more expensive/more than N” donja (engleski)', () => {
+  expect(p('cheaper than 1000')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('less than 1000')).toEqual({ intent: 'search', filter: { cenaDo: 1000 } })
+  expect(p('more expensive than 1000')).toEqual({ intent: 'search', filter: { cenaOd: 1000 } })
+  expect(p('more than 1000')).toEqual({ intent: 'search', filter: { cenaOd: 1000 } })
+  expect(p('more')).toEqual({ intent: 'more' })
+})
+
+test('„ili više / or more” iza ocene je deo ocene, a ne naredba „još”', () => {
+  expect(p('4 stars or more')).toEqual({ intent: 'search', filter: { minOcena: 4 } })
+  expect(p('rating 4 or more')).toEqual({ intent: 'search', filter: { minOcena: 4 } })
+  expect(p('ocena 4 ili više')).toEqual({ intent: 'search', filter: { minOcena: 4 } })
+})
+
+test('„my name is Bob” nije pretraga po nazivu, a „name lavender” jeste', () => {
+  expect(p('my name is Bob').intent).toBe('nlu_fallback')
+  expect(p('name lavanda')).toEqual({ intent: 'search', filter: { naziv: 'lavanda' } })
+})
+
+test('srpski „kaktus” nalazi Mamilariju kao engleski „cactus”', () => {
+  expect(pk('kaktus')).toEqual({ intent: 'search', filter: { naziv: 'mamilarija' } })
+  expect(pk('imate li kaktuse')).toEqual({ intent: 'search', filter: { naziv: 'mamilarija' } })
+  expect(pk('cactus')).toEqual({ intent: 'search', filter: { naziv: 'mamilarija' } })
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

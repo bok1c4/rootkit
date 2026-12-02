@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravim katalogom sa pretragom po sedam kriterijuma. Zadatak 7: obrnutiOpsezi premešten u services/filterUrl.ts; dodat h2 ispred rezultata. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom. Drugi završni pregled: filtrira se sa filtrirajBiljke, pa naziv u adresi (?naziv=) pogađa biljku na oba jezika.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: logika obrnutih opsega bila je u prikazu i bez testa; premeštena u services/filterUrl.ts u Zadatku 7.
  */
 
@@ -14,7 +14,7 @@ import KarticaBiljke from '../components/KarticaBiljke.tsx'
 import { useNaslov } from '../components/useNaslov.ts'
 import type { Biljka, Filter } from '../models/modeli.ts'
 import { oznakaGrupe, oznakaTipa, poredjajPoOznaci } from '../i18n/index.ts'
-import { filtriraj, sveCiljneGrupe, sviTipovi } from '../services/PlantService.ts'
+import { filtrirajBiljke, sveCiljneGrupe, sviTipovi } from '../services/PlantService.ts'
 import { aktivniFilteri, filterIzAdrese, filterUAdresu, obrnutiOpsezi } from '../services/filterUrl.ts'
 import { useJezik } from '../stanje/Jezik.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
@@ -30,7 +30,7 @@ export default function Katalog() {
   const upit = params.toString()
   const filter = useMemo(() => filterIzAdrese(upit), [upit])
 
-  const rezultat = useMemo(() => filtriraj(biljke, filter), [biljke, filter])
+  const rezultat = useMemo(() => filtrirajBiljke(biljke, filter), [biljke, filter])
   const oznake = aktivniFilteri(filter, jezik)
   const opsezi = obrnutiOpsezi(filter, jezik)
   // Tipovi i grupe su srpski ključevi, ali se nude po abecedi oznaka na izabranom jeziku.

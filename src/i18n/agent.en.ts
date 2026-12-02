@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/48-zadatak13-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: engleski parnjak agent.sr.ts, istog tipa (AgentRecnik); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/48-zadatak13-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 13: engleski parnjak agent.sr.ts, istog tipa (AgentRecnik); pregleda ga AI pregledač. Drugi završni pregled: cena u odgovoru uzima ceo naziv ranga iz glavnog rečnika („mid range”).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -33,7 +33,7 @@ export const agentEn: AgentRecnik = {
     tip: 'Type',
     za: 'For',
     proizvedeno: 'Produced',
-    cena: (iznos, rang) => `Price: ${iznos} (${rang} range)`,
+    cena: (iznos, rang) => `Price: ${iznos} (${rang})`,
     ocena: 'Rating',
     poslednjaRecenzija: 'Latest review',
     navodnici: (tekst) => `“${tekst}”`,

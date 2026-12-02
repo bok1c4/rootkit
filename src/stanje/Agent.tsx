@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu. Zadatak 12: okvirni tekstovi agenta (ishod rezervacije, prazan unos, greška, nastavak posle prijave) idu kroz rečnik. Zadatak 13: poruke pamte jezik na kome su napisane (PorukaAgenta.jezik); jezik se šalje agentu; pozdrav i greška na jeziku slanja. Zadatak 14: nazadIIspocetka se uvozi iz korak.ts umesto duplikata.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/50-zadatak14-izvrsilac.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu. Zadatak 12: okvirni tekstovi agenta (ishod rezervacije, prazan unos, greška, nastavak posle prijave) idu kroz rečnik. Zadatak 13: poruke pamte jezik na kome su napisane (PorukaAgenta.jezik); jezik se šalje agentu; pozdrav i greška na jeziku slanja. Zadatak 14: nazadIIspocetka se uvozi iz korak.ts umesto duplikata. Drugi završni pregled: automatska potvrda posle prijave šalje reč „da/yes” iz rečnika tekućeg jezika; ako je pozdrav jedina poruka, promena jezika ga zamenjuje pozdravom na novom jeziku.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.; Zadatak 12: najnovije.current se i dalje piše tokom renderovanja (samo otvorenRef je prebačen u efekat).
  */
 
@@ -15,7 +15,7 @@ import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
 import { postaviSudoZatvoren, sacuvajOllamu, sudoZatvoren, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
 import { useJezik } from './Jezik.tsx'
 import { useStanje, type StanjeVrednost } from './Stanje.tsx'
-import { type Jezik, type Recnik } from '../i18n/index.ts'
+import { agentRecnici, type Jezik, type Recnik } from '../i18n/index.ts'
 
 // Id-jevi elemenata koje povezuju zaglavlje (dugme) i panel.
 export const PANEL_ID = 'agent-panel'
@@ -129,6 +129,16 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     postaviPoruke((stare) => (stare.length > 0 ? stare : [{ id: ++brojac.current, od: 'sudo', tekst: p.tekst, odgovor: p, jezik: jezikPoruke }]))
   }, [otvoren, poruke.length])
 
+  // Ako je pozdrav jedina poruka, promena jezika ga zamenjuje pozdravom (i brzim odgovorima) na novom jeziku.
+  // Prave poruke razgovora ostaju na jeziku na kome su napisane.
+  useEffect(() => {
+    postaviPoruke((stare) => {
+      if (stare.length !== 1 || stare[0].od !== 'sudo' || stare[0].jezik === jezik) return stare
+      const p = pozdrav(jezik)
+      return [{ id: ++brojac.current, od: 'sudo', tekst: p.tekst, odgovor: p, jezik }]
+    })
+  }, [jezik])
+
   // „Vrati demo podatke” menja demoEpoha: razgovor počinje ispočetka (Ruling R10).
   useEffect(() => {
     if (epohaRef.current === stanjeApp.demoEpoha) return
@@ -210,7 +220,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     cekaPrijavuRef.current = false
     if (stanjeRef.current.korak !== 'nar_potvrda') return
     dodaj([{ od: 'sistem', tekst: najnovije.current.t.agent.nastavljam }])
-    void posalji('da')
+    void posalji(agentRecnici[najnovije.current.jezik].brzi.da)
   }, [aktivniIme, posalji, dodaj])
 
   const postaviPodesavanja = useCallback((p: OllamaPodesavanja) => {
