@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -929,11 +929,10 @@ fieldset.grupa > label:not(.red) {
   left: 16px;
 }
 
-/* Na širokom ekranu sadržaj se pomera da panel ne preklapa stranicu; na užem panel je preko desnog dela. */
-@media (min-width: 1200px) {
-  .aplikacija.agent-otvoren {
-    padding-right: 400px;
-  }
+/* Dok je panel otvoren, zaglavlje, sadržaj i podnožje pomeraju se ulevo za širinu panela (na svim širinama), pa ništa ne ostaje ispod njega. */
+.aplikacija.agent-otvoren {
+  --agent-sirina: min(400px, 45vw);
+  padding-right: var(--agent-sirina);
 }
 
 /* REFLEKSIJA (autor, 50–100 reči): */

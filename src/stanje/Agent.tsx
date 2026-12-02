@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -24,6 +24,7 @@ export interface PorukaAgenta {
   od: 'korisnik' | 'sudo' | 'sistem'
   tekst: string
   odgovor?: Odgovor // kod poruka sudo: prilog i brzi odgovori
+  uspeh?: boolean // kod create_order: da li je rezervacija zaista dodata
 }
 
 interface AgentVrednost {
@@ -45,17 +46,17 @@ function izvrsiNarudzbu(
   prilog: Extract<Prilog, { tip: 'create_order' }>,
   s: StanjeVrednost,
   otvoriKorpu: () => void,
-): string {
+): { tekst: string; uspeh: boolean } {
   const biljka = s.biljke.find((b) => b.id === prilog.biljkaId)
-  if (!biljka || !s.aktivni) return 'Rezervacija nije dodata: niste prijavljeni.'
+  if (!biljka || !s.aktivni) return { tekst: 'Rezervacija nije dodata: niste prijavljeni.', uspeh: false }
   const d = proveriDodavanje(s.rezervacije, s.aktivni.korisnickoIme, biljka.id, prilog.kolicina)
   if (!d.moze) {
-    return `Rezervacija nije dodata: ${biljka.naziv} već imate × ${d.postojeca}, a ukupno može najviše 99.`
+    return { tekst: `Rezervacija nije dodata: ${biljka.naziv} već imate × ${d.postojeca}, a ukupno može najviše 99.`, uspeh: false }
   }
   s.rezervisi(biljka.id, prilog.kolicina, prilog.preuzimanje, '')
   const tekst = tekstDodavanja(biljka.naziv, d)
   s.obavesti(tekst, { tekst: 'Otvori korpu', na: otvoriKorpu })
-  return `${tekst}. Stavka je u korpi sa statusom „rezervisano”.`
+  return { tekst: `${tekst}. Stavka je u korpi sa statusom „rezervisano”.`, uspeh: true }
 }
 
 export function AgentProvider({ children }: { children: ReactNode }) {
@@ -84,18 +85,22 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const otvori = useCallback(() => {
-    if (!document.getElementById(PANEL_ID)?.contains(document.activeElement)) {
-      otvorio.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const a = document.activeElement
+    if (!document.getElementById(PANEL_ID)?.contains(a)) {
+      // Pamti se samo pravi element; za body (ništa nije u fokusu) fokus će se vratiti na dugme sudo.
+      otvorio.current = a instanceof HTMLElement && a !== document.body && a !== document.documentElement ? a : null
     }
     postaviOtvoren(true)
   }, [])
 
   // Zatvaranje: ako je fokus u panelu, vraća se na element koji ga je otvorio (ili na dugme sudo ako ga više nema).
   const zatvori = useCallback(() => {
-    if (document.getElementById(PANEL_ID)?.contains(document.activeElement)) {
+    // Fokus u panelu ili na body (polje je bilo onemogućeno dok se čekalo): vraća se otvaraču, a bez njega na dugme sudo.
+    const a = document.activeElement
+    if (document.getElementById(PANEL_ID)?.contains(a) || a === document.body || a === null) {
       const el = otvorio.current
-      const cilj = el && el.isConnected ? el : document.getElementById(SUDO_DUGME_ID)
-      cilj?.focus()
+      const upotrebljiv = el && el.isConnected && !el.matches(':disabled')
+      ;(upotrebljiv ? el : document.getElementById(SUDO_DUGME_ID))?.focus()
     }
     postaviOtvoren(false)
   }, [])
@@ -155,12 +160,15 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       const sada = najnovije.current
       for (const odgovor of ishod.odgovori) {
         let tekstPoruke = odgovor.tekst
+        let uspeh: boolean | undefined
         if (odgovor.prilog?.tip === 'create_order') {
           // Rezervacija se izvršava tačno ovde, jednom po prilogu: ne u renderovanju i ne u efektu.
-          tekstPoruke = izvrsiNarudzbu(odgovor.prilog, sada.stanjeApp, () => sada.navigate('/korpa'))
+          const ishodNarudzbe = izvrsiNarudzbu(odgovor.prilog, sada.stanjeApp, () => sada.navigate('/korpa'))
+          tekstPoruke = ishodNarudzbe.tekst
+          uspeh = ishodNarudzbe.uspeh
         }
         if (odgovor.prilog?.tip === 'login_required') cekaPrijavuRef.current = true
-        nove.push({ od: 'sudo', tekst: tekstPoruke, odgovor })
+        nove.push({ od: 'sudo', tekst: tekstPoruke, odgovor, uspeh })
       }
       stanjeRef.current = ishod.stanje
       postaviStanjeAgenta(ishod.stanje)

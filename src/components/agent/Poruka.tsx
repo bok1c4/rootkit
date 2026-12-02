@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: „Otvori korpu” samo kad je rezervacija uspela; „Prijavi se” pamti trenutnu stranicu.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import type { Biljka } from '../../models/modeli.ts'
+import { zapamti } from '../../services/namera.ts'
 import { blokBiljke, redoviBiljke } from '../../services/agent/korak.ts'
 import type { PorukaAgenta } from '../../stanje/Agent.tsx'
 
@@ -42,7 +43,14 @@ function Kartica({ biljka }: { biljka: Biljka }) {
   )
 }
 
+// „Prijavi se” pamti stranicu na kojoj je korisnik (bez rezervacije), da ga prijava vrati ovamo. Isti mehanizam kao Zasticeno.
+function zapamtiStranicu(putanja: string) {
+  if (putanja.startsWith('/prijava') || putanja.startsWith('/registracija')) return
+  zapamti({ putanja })
+}
+
 export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props) {
+  const lokacija = useLocation()
   const prilog = poruka.odgovor?.prilog
   const tekst = prilog?.tip === 'plant_list' ? uvod(poruka.tekst, prilog.biljke) : poruka.tekst
   const brzi = poslednja ? poruka.odgovor?.brzi : undefined
@@ -63,14 +71,16 @@ export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props
           ))}
         </ul>
       )}
-      {prilog?.tip === 'create_order' && (
+      {prilog?.tip === 'create_order' && poruka.uspeh && (
         <p className="agent-veza">
           <Link to="/korpa">Otvori korpu</Link>
         </p>
       )}
       {prilog?.tip === 'login_required' && (
         <p className="agent-veza">
-          <Link to="/prijava">Prijavi se</Link>
+          <Link to="/prijava" onClick={() => zapamtiStranicu(lokacija.pathname + lokacija.search)}>
+            Prijavi se
+          </Link>
         </p>
       )}
       {brzi && brzi.length > 0 && (

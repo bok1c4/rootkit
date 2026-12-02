@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana (pravac A iz mockupa); pregleda ga AI pregledač.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana (pravac A iz mockupa); pregleda ga AI pregledač. Ispravka 1 Zadatka 9: širina panela, REFLEKSIJA.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -28,7 +28,7 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  width: min(400px, 100vw);
+  width: var(--agent-sirina, min(400px, 45vw));
   background: var(--bg);
   color: var(--ink);
   font-family: var(--mono);
@@ -186,3 +186,4 @@
 .agent-unos .agent-prefiks {
   color: var(--acc);
 }
+/* REFLEKSIJA (autor, 50–100 reči): */
