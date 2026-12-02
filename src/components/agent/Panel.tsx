@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju). Ispravka 1: Escape zatvara panel samo kad je fokus u panelu.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 11: fokus u polje samo kad korisnik sam otvori panel (ne pri učitavanju). Ispravka 1: Escape zatvara panel samo kad je fokus u panelu. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { PANEL_ID, useAgent } from '../../stanje/Agent.tsx'
+import { useJezik } from '../../stanje/Jezik.tsx'
 import Podesavanja from './Podesavanja.tsx'
 import Poruka from './Poruka.tsx'
 import './agent.css'
@@ -16,6 +17,7 @@ const PODESAVANJA_ID = 'agent-podesavanja'
 
 export default function Panel() {
   const { otvoren, poruke, ceka, podesavanja, otvori, zatvori, posalji, postaviPodesavanja } = useAgent()
+  const { t } = useJezik()
   const [unos, postaviUnos] = useState('')
   const [podOtvorena, postaviPodOtvorena] = useState(false)
   const ulaz = useRef<HTMLInputElement>(null)
@@ -73,20 +75,20 @@ export default function Panel() {
   }
 
   return (
-    <aside id={PANEL_ID} className="agent-panel" aria-label="sudo, asistent" hidden={!otvoren}>
+    <aside id={PANEL_ID} className="agent-panel" aria-label={t.agent.oznaka} hidden={!otvoren}>
       <div className="agent-zaglavlje">
         <span className="agent-naslov">&gt;_ sudo</span>
         <button
           type="button"
           className="sporedno agent-ikona"
-          aria-label="Podešavanja"
+          aria-label={t.agent.podesavanja}
           aria-expanded={podOtvorena}
           aria-controls={PODESAVANJA_ID}
           onClick={() => postaviPodOtvorena(!podOtvorena)}
         >
           <span aria-hidden="true">⚙</span>
         </button>
-        <button type="button" className="sporedno agent-ikona" aria-label="Zatvori sudo" onClick={zatvori}>
+        <button type="button" className="sporedno agent-ikona" aria-label={t.agent.zatvori} onClick={zatvori}>
           <span aria-hidden="true">×</span>
         </button>
       </div>
@@ -97,12 +99,12 @@ export default function Panel() {
         {poruke.map((p, i) => (
           <Poruka key={p.id} poruka={p} poslednja={i === poruke.length - 1} onemoguceno={ceka} naBrzi={salji} />
         ))}
-        {ceka && <p className="agent-ceka">sudo razmišlja…</p>}
+        {ceka && <p className="agent-ceka">{t.agent.razmislja}</p>}
       </div>
 
       <form className="agent-unos" onSubmit={naSlanje}>
         <label htmlFor="agent-poruka" className="samo-citac">
-          Poruka za sudo
+          {t.agent.poruka}
         </label>
         <span className="agent-prefiks" aria-hidden="true">
           $
@@ -117,7 +119,7 @@ export default function Panel() {
           onChange={(e) => postaviUnos(e.target.value)}
         />
         <button type="submit" disabled={ceka}>
-          Pošalji
+          {t.agent.posalji}
         </button>
       </form>
     </aside>

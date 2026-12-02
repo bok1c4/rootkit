@@ -1,13 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useId } from 'react'
-import { mnozinaOcena } from './mnozina.ts'
+import { useJezik } from '../stanje/Jezik.tsx'
 
 // Jedan listić: pun kad je ocena dostignuta, inače samo kontura.
 function List({ pun }: { pun: boolean }) {
@@ -28,12 +28,13 @@ type Props =
   | { izbor?: false; vrednost: number; broj: number }
   | { izbor: true; vrednost: number; naPromenu: (ocena: number) => void; naslov?: string }
 
-// Prikaz: pet listića + „4,6 / 5 (23 ocene)”. Izbor: grupa radio dugmadi 1–5.
+// Prikaz: pet listića + „4,6 / 5 (23 ocene)” (ili „4.6 / 5 (23 ratings)”). Izbor: grupa radio dugmadi 1–5.
 export default function Ocena(props: Props) {
   const ime = useId()
+  const { t } = useJezik()
 
   if (props.izbor) {
-    const { vrednost, naPromenu, naslov = 'Vaša ocena' } = props
+    const { vrednost, naPromenu, naslov = t.ocena.vasaOcena } = props
     return (
       <fieldset className="ocena-izbor">
         <legend>{naslov}</legend>
@@ -43,7 +44,7 @@ export default function Ocena(props: Props) {
             <span className="ocena-stavka">
               <List pun={n <= vrednost} />
               {n}
-              <span className="samo-citac"> od 5</span>
+              <span className="samo-citac">{t.ocena.od5}</span>
             </span>
           </label>
         ))}
@@ -56,7 +57,7 @@ export default function Ocena(props: Props) {
   return (
     <span className="ocena">
       {broj === 0 ? (
-        <span className="mute">još nema ocena</span>
+        <span className="mute">{t.ocena.nema}</span>
       ) : (
         <>
           <span className="ocena-listici">
@@ -64,10 +65,8 @@ export default function Ocena(props: Props) {
               <List key={n} pun={n <= popunjeno} />
             ))}
           </span>
-          <b>{vrednost.toFixed(1).replace('.', ',')} / 5</b>
-          <span className="mute">
-            ({broj} {mnozinaOcena(broj)})
-          </span>
+          <b>{t.ocena.prosek(vrednost)}</b>
+          <span className="mute">{t.ocena.broj(broj)}</span>
         </>
       )}
     </span>

@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: posle brisanja poslednje stavke fokus ide na h1.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 7 (AI izvršilac) ga je zamenio pravom korpom. Ispravka posle pregleda: broj u naslovu grupe broji samo prikazane stavke; fokus posle akcije ide na naslov grupe. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Završne ispravke: posle brisanja poslednje stavke fokus ide na h1. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 7: posle otkazivanja i brisanja fokus je padao na body; ispravljeno; sitno, nije ispravljeno: posle brisanja poslednje stavke fokus nema cilj (prazna korpa).
  */
 
@@ -13,19 +13,17 @@ import { useNaslov } from '../components/useNaslov.ts'
 import type { Rezervacija, Status } from '../models/modeli.ts'
 import { formatCene } from '../services/format.ts'
 import { ukupno } from '../services/rezervacije.ts'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 
-// Redosled grupa je stalan.
-const GRUPE: { status: Status; naslov: string; prazno: string }[] = [
-  { status: 'rezervisano', naslov: 'Rezervisano', prazno: 'Nema rezervisanih stavki.' },
-  { status: 'pristiglo', naslov: 'Pristiglo', prazno: 'Nema pristiglih stavki.' },
-  { status: 'otkazano', naslov: 'Otkazano', prazno: 'Nema otkazanih stavki.' },
-]
+// Redosled grupa je stalan; naslovi i poruke za praznu grupu su u rečniku.
+const GRUPE: Status[] = ['rezervisano', 'pristiglo', 'otkazano']
 
 // Korpa je iza <Zasticeno>, pa je korisnik ovde uvek prijavljen; provera ispod je samo za tipove.
 export default function Korpa() {
   const { aktivni, rezervacije, biljke } = useStanje()
-  useNaslov('Korpa')
+  const { jezik, t } = useJezik()
+  useNaslov(t.korpa.naslovStranice)
 
   // Pravilo za fokus: kad akcija ukloni dugme koje je imalo fokus (otkazi, obriši, „demo”),
   // fokus ide na naslov grupe u koju je stavka otišla (kod brisanja: grupe iz koje je otišla).
@@ -46,14 +44,15 @@ export default function Korpa() {
     return (
       <>
         <h1 tabIndex={-1} ref={glavniNaslov}>
-          Korpa rezervacija
+          {t.korpa.naslov}
         </h1>
         <div className="prazno">
           <p>
-            <b>Korpa je prazna.</b> Još niste rezervisali nijednu biljku.
+            <b>{t.korpa.praznaNaslov}</b> {t.korpa.praznaTekst}
           </p>
           <p>
-            <Link to="/katalog">Pogledajte katalog</Link> i rezervišite prvu biljku.
+            <Link to="/katalog">{t.korpa.praznaLink}</Link>
+            {t.korpa.praznaKraj}
           </p>
         </div>
       </>
@@ -63,24 +62,24 @@ export default function Korpa() {
   return (
     <>
       <h1 tabIndex={-1} ref={glavniNaslov}>
-        Korpa rezervacija
+        {t.korpa.naslov}
       </h1>
 
-      {GRUPE.map((g) => {
+      {GRUPE.map((status) => {
         // samo stavke čija biljka postoji: broj u naslovu i spisak se uvek slažu
         const stavke = moje
-          .filter((r) => r.status === g.status)
+          .filter((r) => r.status === status)
           .flatMap((r) => {
             const biljka = biljke.find((b) => b.id === r.biljkaId)
             return biljka ? [{ r, biljka }] : []
           })
         return (
-          <section key={g.status} className="grupa-stavki">
-            <h2 tabIndex={-1} ref={(el) => { naslovi.current[g.status] = el }}>
-              {g.naslov} ({stavke.length})
+          <section key={status} className="grupa-stavki">
+            <h2 tabIndex={-1} ref={(el) => { naslovi.current[status] = el }}>
+              {t.korpa.grupe[status]} ({stavke.length})
             </h2>
             {stavke.length === 0 ? (
-              <p className="mute">{g.prazno}</p>
+              <p className="mute">{t.korpa.praznaGrupa[status]}</p>
             ) : (
               <ul className="stavke">
                 {stavke.map(({ r, biljka }) => (
@@ -93,8 +92,8 @@ export default function Korpa() {
       })}
 
       <div className="ukupno">
-        <p className="ukupno-iznos">Ukupno za rezervisano: {formatCene(ukupno(rezervacije, aktivni.korisnickoIme, biljke))}</p>
-        <p className="mute">U zbir ulaze samo rezervisane stavke; pristigle i otkazane stavke se ne računaju.</p>
+        <p className="ukupno-iznos">{t.korpa.ukupno}: {formatCene(ukupno(rezervacije, aktivni.korisnickoIme, biljke), jezik)}</p>
+        <p className="mute">{t.korpa.ukupnoHint}</p>
       </div>
     </>
   )

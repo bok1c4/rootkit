@@ -1,9 +1,9 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu.
- * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: fokus se vraća i kad je otvarač body/nestao/onemogućen; ishod rezervacije (uspeh) ide u poruku. Završne ispravke: cekaPrijavuRef se uključuje samo za login_required iz potvrde. Zadatak 11: panel je otvoren po podrazumevanju (osim ako je zatvoren u ovoj kartici), indikator „nova poruka”. Ispravka 1: pozdrav se dodaje samo ako nema poruka (jednom i u StrictMode), otvorenRef se postavlja u efektu. Zadatak 12: okvirni tekstovi agenta (ishod rezervacije, prazan unos, greška, nastavak posle prijave) idu kroz rečnik.
+ * (4) Uočena ograničenja ili greške: pregled Zadatka 9: fokus se posle zatvaranja panela nije vraćao na dugme sudo; ispravljeno; sitno, nije ispravljeno: ref se piše tokom renderovanja, nepotrošena namera „Prijavi se” vratila bi kasniju prijavu na staru stranicu, a izvrsiNarudzbu je u fajlu prikaza.; Zadatak 12: najnovije.current se i dalje piše tokom renderovanja (samo otvorenRef je prebačen u efekat).
  */
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -13,7 +13,9 @@ import { ChatService, type Ishod } from '../services/ChatService.ts'
 import { POCETNO_STANJE, pozdrav } from '../services/agent/korak.ts'
 import { proveriDodavanje, tekstDodavanja } from '../services/rezervacije.ts'
 import { postaviSudoZatvoren, sacuvajOllamu, sudoZatvoren, ucitajOllamu, type OllamaPodesavanja } from '../services/skladiste.ts'
+import { useJezik } from './Jezik.tsx'
 import { useStanje, type StanjeVrednost } from './Stanje.tsx'
+import type { Jezik, Recnik } from '../i18n/index.ts'
 
 // Id-jevi elemenata koje povezuju zaglavlje (dugme) i panel.
 export const PANEL_ID = 'agent-panel'
@@ -47,21 +49,22 @@ function izvrsiNarudzbu(
   prilog: Extract<Prilog, { tip: 'create_order' }>,
   s: StanjeVrednost,
   otvoriKorpu: () => void,
+  t: Recnik,
+  jezik: Jezik,
 ): { tekst: string; uspeh: boolean } {
   const biljka = s.biljke.find((b) => b.id === prilog.biljkaId)
-  if (!biljka || !s.aktivni) return { tekst: 'Rezervacija nije dodata: niste prijavljeni.', uspeh: false }
+  if (!biljka || !s.aktivni) return { tekst: t.agent.narudzbaNijePrijavljen, uspeh: false }
   const d = proveriDodavanje(s.rezervacije, s.aktivni.korisnickoIme, biljka.id, prilog.kolicina)
-  if (!d.moze) {
-    return { tekst: `Rezervacija nije dodata: ${biljka.naziv} već imate × ${d.postojeca}, a ukupno može najviše 99.`, uspeh: false }
-  }
+  if (!d.moze) return { tekst: t.obavestenja.nijeDodata(biljka.naziv, d.postojeca), uspeh: false }
   s.rezervisi(biljka.id, prilog.kolicina, prilog.preuzimanje, '')
-  const tekst = tekstDodavanja(biljka.naziv, d)
-  s.obavesti(tekst, { tekst: 'Otvori korpu', na: otvoriKorpu })
-  return { tekst: `${tekst}. Stavka je u korpi sa statusom „rezervisano”.`, uspeh: true }
+  const tekst = tekstDodavanja(biljka.naziv, d, jezik)
+  s.obavesti(tekst, { tekst: t.obavestenja.otvoriKorpu, na: otvoriKorpu })
+  return { tekst: t.agent.narudzbaUspela(tekst), uspeh: true }
 }
 
 export function AgentProvider({ children }: { children: ReactNode }) {
   const stanjeApp = useStanje()
+  const { jezik, t } = useJezik()
   const navigate = useNavigate()
   const [otvoren, postaviOtvoren] = useState(() => !sudoZatvoren()) // otvoren po podrazumevanju
   const [nova, postaviNova] = useState(false)
@@ -71,8 +74,8 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   const [podesavanja, postaviPodesavanjaStanje] = useState(ucitajOllamu)
 
   // Funkcije ispod su stabilne (useCallback), pa najnovije vrednosti čitaju preko ref-ova.
-  const najnovije = useRef({ stanjeApp, navigate, podesavanja })
-  najnovije.current = { stanjeApp, navigate, podesavanja }
+  const najnovije = useRef({ stanjeApp, navigate, podesavanja, jezik, t })
+  najnovije.current = { stanjeApp, navigate, podesavanja, jezik, t }
   const otvorenRef = useRef(otvoren) // da posalji() zna da li je panel otvoren kad odgovor stigne
   const stanjeRef = useRef(stanjeAgenta) // stanje razgovora, uvek najnovije (i usred asinhronog poziva)
   const cekaRef = useRef(false) // zaštita od slanja dok se čeka odgovor
@@ -143,7 +146,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
       cekaRef.current = true
       cekaPrijavuRef.current = false
       const epoha = epohaRef.current
-      dodaj([{ od: 'korisnik', tekst: tekst.trim() === '' ? '(prazan unos)' : tekst }])
+      dodaj([{ od: 'korisnik', tekst: tekst.trim() === '' ? najnovije.current.t.agent.praznUnos : tekst }])
       postaviCeka(true)
 
       const { stanjeApp: s, podesavanja: pod } = najnovije.current
@@ -158,7 +161,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
         })
       } catch {
         // Ne bi trebalo da se desi (ChatService hvata greške Ollame), ali panel ne sme da ostane zaključan.
-        ishod = { stanje: stanjeRef.current, odgovori: [{ tekst: 'Došlo je do greške. Pokušajte ponovo.', brzi: ['nazad', 'ispočetka'] }] }
+        ishod = { stanje: stanjeRef.current, odgovori: [{ tekst: najnovije.current.t.agent.greska, brzi: ['nazad', 'ispočetka'] }] }
       }
       if (epohaRef.current !== epoha) return // za to vreme su vraćeni demo podaci: odgovor se odbacuje
 
@@ -174,7 +177,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
         let uspeh: boolean | undefined
         if (odgovor.prilog?.tip === 'create_order') {
           // Rezervacija se izvršava tačno ovde, jednom po prilogu: ne u renderovanju i ne u efektu.
-          const ishodNarudzbe = izvrsiNarudzbu(odgovor.prilog, sada.stanjeApp, () => sada.navigate('/korpa'))
+          const ishodNarudzbe = izvrsiNarudzbu(odgovor.prilog, sada.stanjeApp, () => sada.navigate('/korpa'), sada.t, sada.jezik)
           tekstPoruke = ishodNarudzbe.tekst
           uspeh = ishodNarudzbe.uspeh
         }
@@ -201,7 +204,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
     if (aktivniIme === null || !cekaPrijavuRef.current) return
     cekaPrijavuRef.current = false
     if (stanjeRef.current.korak !== 'nar_potvrda') return
-    dodaj([{ od: 'sistem', tekst: 'Prijavljeni ste. Nastavljam od potvrde.' }])
+    dodaj([{ od: 'sistem', tekst: najnovije.current.t.agent.nastavljam }])
     void posalji('da')
   }, [aktivniIme, posalji, dodaj])
 

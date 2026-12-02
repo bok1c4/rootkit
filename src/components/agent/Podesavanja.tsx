@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: sitno, nije ispravljeno: adresa servera se ne trimuje pri unosu.
  */
 
 import { useId } from 'react'
 import type { OllamaPodesavanja } from '../../services/skladiste.ts'
+import { useJezik } from '../../stanje/Jezik.tsx'
 
 interface Props {
   id: string // id odeljka, da ga dugme sa zupčanikom može nazvati u aria-controls
@@ -16,11 +17,12 @@ interface Props {
 }
 
 export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
+  const { t } = useJezik()
   const polje = useId()
   const bezModela = podesavanja.model.trim() === ''
 
   return (
-    <section id={id} className="agent-podesavanja" aria-label="Podešavanja agenta">
+    <section id={id} className="agent-podesavanja" aria-label={t.agent.podesavanjaOznaka}>
       <div className="agent-polje">
         <input
           id={`${polje}-ukljuceno`}
@@ -30,14 +32,14 @@ export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
           aria-describedby={`${polje}-objasnjenje`}
           onChange={(e) => naPromenu({ ...podesavanja, ukljuceno: e.target.checked })}
         />
-        <label htmlFor={`${polje}-ukljuceno`}>Koristi Ollamu</label>
+        <label htmlFor={`${polje}-ukljuceno`}>{t.agent.koristiOllamu}</label>
       </div>
       <p id={`${polje}-objasnjenje`} className="agent-objasnjenje">
-        Kad je uključeno, poruke koje sudo ne razume pravilima šalju se na server ispod.
-        {bezModela && ' Prekidač je isključen dok ne upišete model.'}
+        {t.agent.ollamaObjasnjenje}
+        {bezModela && t.agent.ollamaBezModela}
       </p>
       <div className="agent-polje agent-polje-tekst">
-        <label htmlFor={`${polje}-adresa`}>Adresa servera</label>
+        <label htmlFor={`${polje}-adresa`}>{t.agent.adresaServera}</label>
         <input
           id={`${polje}-adresa`}
           type="text"
@@ -46,7 +48,7 @@ export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
         />
       </div>
       <div className="agent-polje agent-polje-tekst">
-        <label htmlFor={`${polje}-model`}>Model</label>
+        <label htmlFor={`${polje}-model`}>{t.agent.model}</label>
         <input
           id={`${polje}-model`}
           type="text"

@@ -1,18 +1,20 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: tajmer staje dok je obaveštenje pod mišem ili fokusom.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: tajmer staje dok je obaveštenje pod mišem ili fokusom. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: pregled je našao da tajmer od 6 s ne staje za „Poništi” kod korisnika tastature; ispravljeno; sitno, nije ispravljeno: pauzirano obaveštenje ostaje dok je fokus u njemu.
  */
 
 import { useEffect, useState } from 'react'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useObavestenja, type Obavestenje } from '../stanje/Stanje.tsx'
 
 const TRAJANJE_MS = 6000
 
 function Stavka({ o, zatvori }: { o: Obavestenje; zatvori: (id: string) => void }) {
   // Nestaje posle 6 s, ali odbrojavanje stoji dok je pod mišem ili fokusom i kreće ispočetka kad se napusti.
+  const { t } = useJezik()
   const [pauza, postaviPauzu] = useState(false)
   useEffect(() => {
     if (pauza) return
@@ -41,7 +43,7 @@ function Stavka({ o, zatvori }: { o: Obavestenje; zatvori: (id: string) => void 
           {o.akcija.tekst}
         </button>
       )}
-      <button type="button" className="obavestenje-zatvori" aria-label="Zatvori obaveštenje" onClick={() => zatvori(o.id)}>
+      <button type="button" className="obavestenje-zatvori" aria-label={t.obavestenja.zatvori} onClick={() => zatvori(o.id)}>
         <span aria-hidden="true">×</span>
       </button>
     </div>

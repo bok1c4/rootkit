@@ -1,12 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravka Zadatka 7: modalno ponašanje preuzeto iz useModalniDijalog.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Ispravka Zadatka 7: modalno ponašanje preuzeto iz useModalniDijalog. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useId } from 'react'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useModalniDijalog } from './useModalniDijalog.ts'
 
 interface Props {
@@ -24,9 +25,10 @@ export default function Potvrda({
   pitanje,
   potvrdi,
   otkazi,
-  tekstPotvrde = 'Potvrdi',
-  tekstOtkazivanja = 'Otkaži',
+  tekstPotvrde,
+  tekstOtkazivanja,
 }: Props) {
+  const { t } = useJezik()
   const { ref, naCancel } = useModalniDijalog(otkazi) // Escape je isto što i „Otkaži”
   const naslovId = useId()
   const pitanjeId = useId()
@@ -43,10 +45,10 @@ export default function Potvrda({
       <p id={pitanjeId}>{pitanje}</p>
       <div className="potvrda-dugmad">
         <button type="button" className="sporedno" onClick={otkazi}>
-          {tekstOtkazivanja}
+          {tekstOtkazivanja ?? t.potvrda.otkazi}
         </button>
         <button type="button" onClick={potvrdi}>
-          {tekstPotvrde}
+          {tekstPotvrde ?? t.potvrda.potvrdi}
         </button>
       </div>
     </dialog>

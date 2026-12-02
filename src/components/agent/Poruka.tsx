@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: „Otvori korpu” samo kad je rezervacija uspela; „Prijavi se” pamti trenutnu stranicu.
+ * (2) Upit: ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 9 iz plana; pregleda ga AI pregledač. Ispravka 1 Zadatka 9: „Otvori korpu” samo kad je rezervacija uspela; „Prijavi se” pamti trenutnu stranicu. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 9: posle prijave iz panela korisnik je završavao na /profil, a „Otvori korpu” se prikazivao i kad rezervacija nije uspela; ispravljeno; sitno, nije ispravljeno: uvod() izdvaja blokove biljaka poređenjem teksta (krhko, bez testa).
  */
 
@@ -11,6 +11,7 @@ import type { Biljka } from '../../models/modeli.ts'
 import { zapamti } from '../../services/namera.ts'
 import { blokBiljke, redoviBiljke } from '../../services/agent/korak.ts'
 import type { PorukaAgenta } from '../../stanje/Agent.tsx'
+import { useJezik } from '../../stanje/Jezik.tsx'
 
 interface Props {
   poruka: PorukaAgenta
@@ -20,7 +21,6 @@ interface Props {
 }
 
 const PREFIKS = { korisnik: '$', sudo: 'sudo>', sistem: '#' }
-const CITAC = { korisnik: 'Vi: ', sudo: 'sudo: ', sistem: 'Sistem: ' }
 
 // Tekst odgovora sa biljkama je „uvod + blokovi biljaka”. Blokove crtaju kartice, pa se ovde ostavlja samo uvod.
 function uvod(tekst: string, biljke: Biljka[]): string {
@@ -29,6 +29,7 @@ function uvod(tekst: string, biljke: Biljka[]): string {
 }
 
 function Kartica({ biljka }: { biljka: Biljka }) {
+  const { t } = useJezik()
   const [naziv, ...ostalo] = redoviBiljke(biljka)
   return (
     <li className="agent-kartica">
@@ -37,7 +38,7 @@ function Kartica({ biljka }: { biljka: Biljka }) {
         <div key={red}>{red}</div>
       ))}
       <Link to={`/biljka/${biljka.id}`}>
-        otvori biljku<span className="samo-citac">: {naziv}</span>
+        {t.agent.otvoriBiljku}<span className="samo-citac">: {naziv}</span>
       </Link>
     </li>
   )
@@ -51,6 +52,7 @@ function zapamtiStranicu(putanja: string) {
 
 export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props) {
   const lokacija = useLocation()
+  const { t } = useJezik()
   const prilog = poruka.odgovor?.prilog
   const tekst = prilog?.tip === 'plant_list' ? uvod(poruka.tekst, prilog.biljke) : poruka.tekst
   const brzi = poslednja ? poruka.odgovor?.brzi : undefined
@@ -61,7 +63,7 @@ export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props
         <span className="agent-prefiks" aria-hidden="true">
           {PREFIKS[poruka.od]}{' '}
         </span>
-        <span className="samo-citac">{CITAC[poruka.od]}</span>
+        <span className="samo-citac">{t.agent.citac[poruka.od]}</span>
         {tekst}
       </p>
       {prilog?.tip === 'plant_list' && (
@@ -73,13 +75,13 @@ export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props
       )}
       {prilog?.tip === 'create_order' && poruka.uspeh && (
         <p className="agent-veza">
-          <Link to="/korpa">Otvori korpu</Link>
+          <Link to="/korpa">{t.agent.otvoriKorpu}</Link>
         </p>
       )}
       {prilog?.tip === 'login_required' && (
         <p className="agent-veza">
           <Link to="/prijava" onClick={() => zapamtiStranicu(lokacija.pathname + lokacija.search)}>
-            Prijavi se
+            {t.agent.prijaviSe}
           </Link>
         </p>
       )}

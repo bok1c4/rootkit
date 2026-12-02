@@ -1,15 +1,17 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/15-zadatak6-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/15-zadatak6-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 6 iz plana; pregleda ga AI pregledač. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useId, useRef, useState, type FormEvent } from 'react'
 import type { Korisnik } from '../models/modeli.ts'
+import { oznakaTipa, poredjajPoOznaci, poruka } from '../i18n/index.ts'
 import { sviTipovi } from '../services/PlantService.ts'
 import { validirajKorisnika } from '../services/UserService.ts'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 type Greske = Record<string, string>
@@ -29,6 +31,7 @@ interface Props {
 
 export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdustani, korisnickoImeSamoCitanje }: Props) {
   const { korisnici, biljke } = useStanje()
+  const { jezik, t } = useJezik()
   const prefiks = useId()
   const [k, postaviK] = useState<Korisnik>(pocetno)
   const [dotaknuta, postaviDotaknuta] = useState<Record<string, boolean>>({})
@@ -36,9 +39,12 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
   const [spoljne, postaviSpoljne] = useState<Greske>({})
   const polja = useRef<Record<string, HTMLElement | null>>({})
 
-  // Greške se računaju iz trenutnog stanja; prikazuju se samo za polja koja su napuštena (ili posle slanja).
+  // Greške se računaju iz trenutnog stanja kao ključevi; prikazuju se (prevedene) samo za polja koja su napuštena (ili posle slanja).
   const sve: Greske = { ...validirajKorisnika(k, korisnici, korisnickoImeSamoCitanje ? pocetno.korisnickoIme : undefined), ...spoljne }
-  const prikaz = (ime: string): string | undefined => ((dotaknuta[ime] || poslato) && sve[ime]) || undefined
+  const prikaz = (ime: string): string | undefined => {
+    const kljuc = (dotaknuta[ime] || poslato) && sve[ime]
+    return kljuc ? poruka(t, kljuc) : undefined
+  }
 
   const promeni = (ime: keyof Korisnik, vrednost: string) => {
     postaviK({ ...k, [ime]: vrednost })
@@ -102,21 +108,21 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
     )
   }
 
-  const vrste = sviTipovi(biljke)
+  const vrste = poredjajPoOznaci(sviTipovi(biljke), (k) => oznakaTipa(t, k), jezik)
   const greskaVrsta = prikaz('omiljeneVrste')
 
   return (
     <form className="forma-korisnika" onSubmit={posalji} noValidate>
       <div className="dva">
-        {polje('ime', 'Ime', 'text', 'given-name')}
-        {polje('prezime', 'Prezime', 'text', 'family-name')}
+        {polje('ime', t.profil.ime, 'text', 'given-name')}
+        {polje('prezime', t.profil.prezime, 'text', 'family-name')}
       </div>
-      {polje('email', 'Email', 'email', 'email')}
-      {polje('telefon', 'Telefon', 'tel', 'tel')}
-      {polje('adresa', 'Adresa', 'text', 'street-address')}
+      {polje('email', t.profil.email, 'email', 'email')}
+      {polje('telefon', t.profil.telefon, 'tel', 'tel')}
+      {polje('adresa', t.profil.adresa, 'text', 'street-address')}
 
       <fieldset className="polje grupa" aria-describedby={greskaVrsta ? `${prefiks}-vrste-greska` : undefined}>
-        <legend>Omiljene vrste</legend>
+        <legend>{t.profil.omiljeneVrste}</legend>
         {vrste.map((vrsta, i) => (
           <label key={vrsta} className="red">
             <input
@@ -128,7 +134,7 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
               onChange={() => prebaci(vrsta)}
               aria-invalid={greskaVrsta !== undefined}
             />
-            {vrsta}
+            {oznakaTipa(t, vrsta)}
           </label>
         ))}
         {greskaVrsta && (
@@ -138,13 +144,13 @@ export default function FormaKorisnika({ pocetno, tekstDugmeta, naSlanje, naOdus
         )}
       </fieldset>
 
-      {polje('korisnickoIme', korisnickoImeSamoCitanje ? 'Korisničko ime (ne može se menjati)' : 'Korisničko ime', 'text', 'username', korisnickoImeSamoCitanje)}
-      {polje('lozinka', 'Lozinka', 'password', korisnickoImeSamoCitanje ? 'current-password' : 'new-password')}
+      {polje('korisnickoIme', korisnickoImeSamoCitanje ? t.profil.korisnickoImeSamoCitanje : t.profil.korisnickoIme, 'text', 'username', korisnickoImeSamoCitanje)}
+      {polje('lozinka', t.profil.lozinka, 'password', korisnickoImeSamoCitanje ? 'current-password' : 'new-password')}
 
       <div className="potvrda-dugmad">
         {naOdustani && (
           <button type="button" className="sporedno" onClick={naOdustani}>
-            Odustani
+            {t.profil.odustani}
           </button>
         )}
         <button type="submit">{tekstDugmeta}</button>

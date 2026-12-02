@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije. Zadatak 9: „Pitaj sudo” otvara panel agenta. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača).
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/37-zadatak10-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu; pregleda ga AI pregledač. Zadatak 5 (AI izvršilac) ga je zamenio pravom stranicom biljke. Zadatak 7: naslovi sekcija su h2, nazivi redova specifikacije su th. Ispravka Zadatka 7: jedinstven key recenzije. Zadatak 9: „Pitaj sudo” otvara panel agenta. Ispravka Zadatka 10: useNaslov (naslov kartice pregledača). Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -13,28 +13,31 @@ import DijalogRezervacije from '../components/DijalogRezervacije.tsx'
 import Merac from '../components/Merac.tsx'
 import Ocena from '../components/Ocena.tsx'
 import { useNaslov } from '../components/useNaslov.ts'
-import { biljkaPoId, brojOcena, prosecnaOcena, rangCene, TEKST_SVETLA, TEKST_VODE } from '../services/PlantService.ts'
+import { oznakaGrupe, oznakaTipa } from '../i18n/index.ts'
+import { biljkaPoId, brojOcena, prosecnaOcena, rangCene } from '../services/PlantService.ts'
 import { formatCene, formatDatuma } from '../services/format.ts'
 import { useAgent } from '../stanje/Agent.tsx'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 
 export default function BiljkaStrana() {
   const { id } = useParams()
   const { biljke } = useStanje()
   const { otvori } = useAgent()
+  const { jezik, t } = useJezik()
   const [dijalogOtvoren, postaviDijalog] = useState(false)
 
   // Samo cifre su ispravan id; „abc” i „1x” su isto što i nepostojeći.
   const biljka = id !== undefined && /^\d+$/.test(id) ? biljkaPoId(biljke, Number(id)) : undefined
-  useNaslov(biljka ? biljka.naziv : 'Biljka nije pronađena')
+  useNaslov(biljka ? biljka.naziv : t.naslovi.biljkaNepronadjena)
 
   if (!biljka) {
     return (
       <>
-        <h1>Biljka nije pronađena</h1>
-        <p>Biljka sa oznakom „{id}” ne postoji u katalogu.</p>
+        <h1>{t.naslovi.biljkaNepronadjena}</h1>
+        <p>{t.biljka.nepronadjenaTekst(id)}</p>
         <p>
-          <Link to="/katalog">Nazad na katalog</Link>
+          <Link to="/katalog">{t.biljka.nazadNaKatalog}</Link>
         </p>
       </>
     )
@@ -45,35 +48,35 @@ export default function BiljkaStrana() {
 
   return (
     <>
-      <nav className="putanja" aria-label="Putanja">
-        <Link to="/katalog">Katalog</Link> / <span aria-current="page">{biljka.naziv}</span>
+      <nav className="putanja" aria-label={t.biljka.putanja}>
+        <Link to="/katalog">{t.biljka.katalog}</Link> / <span aria-current="page">{biljka.naziv}</span>
       </nav>
 
       <div className="glava-biljke">
         <div className="slika-biljke">
-          <CrtezBiljke id={biljka.id} naslov={`Crtež biljke: ${biljka.naziv}`} />
+          <CrtezBiljke id={biljka.id} naslov={t.biljka.crtez(biljka.naziv)} />
         </div>
 
         <div>
           <div className="kartica-sifra">
-            MODEL {biljka.sifra} · PROIZVEDENO {formatDatuma(biljka.datumProizvodnje)}
+            {t.biljka.model} {biljka.sifra} · {t.biljka.proizvedeno} {formatDatuma(biljka.datumProizvodnje, jezik)}
           </div>
           <h1>{biljka.naziv}</h1>
           <Ocena vrednost={prosecnaOcena(biljka)} broj={brojOcena(biljka)} />
 
           <p className="oznake-red">
-            <span className="mute">Tip:</span>{' '}
-            {biljka.tipovi.map((t) => (
-              <span key={t} className="oznaka">
-                {t}
+            <span className="mute">{t.biljka.tip}</span>{' '}
+            {biljka.tipovi.map((tip) => (
+              <span key={tip} className="oznaka">
+                {oznakaTipa(t, tip)}
               </span>
             ))}
           </p>
           <p className="oznake-red">
-            <span className="mute">Ciljna grupa:</span>{' '}
+            <span className="mute">{t.biljka.ciljnaGrupa}</span>{' '}
             {biljka.ciljneGrupe.map((g) => (
               <span key={g} className="oznaka">
-                {g}
+                {oznakaGrupe(t, g)}
               </span>
             ))}
           </p>
@@ -82,55 +85,55 @@ export default function BiljkaStrana() {
 
           <div className="kupi">
             <div className="cena">
-              <b>{formatCene(biljka.cena)}</b>
-              <span className="mute"> · rang cene: {rangCene(biljka.cena)}</span>
+              <b>{formatCene(biljka.cena, jezik)}</b>
+              <span className="mute"> · {t.biljka.rangCene}: {t.rang[rangCene(biljka.cena)]}</span>
             </div>
             <button type="button" onClick={() => postaviDijalog(true)}>
-              Rezerviši
+              {t.biljka.rezervisi}
             </button>
             <button type="button" className="sporedno" onClick={otvori}>
-              Pitaj sudo
+              {t.biljka.pitajSudo}
             </button>
           </div>
         </div>
       </div>
 
-      <h2>Specifikacija</h2>
+      <h2>{t.biljka.specifikacija}</h2>
       <table className="spec">
         <tbody>
           <tr>
-            <th scope="row">Svetlo</th>
+            <th scope="row">{t.biljka.svetlo}</th>
             <td>
-              <Merac naziv="Svetlo" nivo={biljka.spec.svetlo} tekst={TEKST_SVETLA[biljka.spec.svetlo]} />
+              <Merac naziv={t.biljka.svetlo} nivo={biljka.spec.svetlo} tekst={t.biljka.tekstSvetla[biljka.spec.svetlo]} />
             </td>
           </tr>
           <tr>
-            <th scope="row">Zalivanje</th>
+            <th scope="row">{t.biljka.zalivanje}</th>
             <td>
-              <Merac naziv="Zalivanje" nivo={biljka.spec.voda} tekst={TEKST_VODE[biljka.spec.voda]} />
+              <Merac naziv={t.biljka.zalivanje} nivo={biljka.spec.voda} tekst={t.biljka.tekstVode[biljka.spec.voda]} />
             </td>
           </tr>
           <tr>
-            <th scope="row">Temperatura</th>
+            <th scope="row">{t.biljka.temperatura}</th>
             <td>{biljka.spec.temperatura}</td>
           </tr>
           <tr>
-            <th scope="row">Visina</th>
+            <th scope="row">{t.biljka.visina}</th>
             <td>{biljka.spec.visina}</td>
           </tr>
           <tr>
-            <th scope="row">Datum proizvodnje</th>
-            <td>{formatDatuma(biljka.datumProizvodnje)}</td>
+            <th scope="row">{t.biljka.datumProizvodnje}</th>
+            <td>{formatDatuma(biljka.datumProizvodnje, jezik)}</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>Uputstvo za održavanje</h2>
+      <h2>{t.biljka.uputstvo}</h2>
       <p>
-        <b>Sadnja.</b> {biljka.sadnja}
+        <b>{t.biljka.sadnja}</b> {biljka.sadnja}
       </p>
       <p>
-        <b>Nega.</b>
+        <b>{t.biljka.nega}</b>
       </p>
       <ol>
         {biljka.nega.map((korak) => (
@@ -138,12 +141,12 @@ export default function BiljkaStrana() {
         ))}
       </ol>
 
-      <h2>Recenzije kupaca</h2>
+      <h2>{t.biljka.recenzijeKupaca}</h2>
       <p>
         <Ocena vrednost={prosecnaOcena(biljka)} broj={brojOcena(biljka)} />
       </p>
       {recenzije.length === 0 ? (
-        <p className="mute">Ova biljka još nema recenzija.</p>
+        <p className="mute">{t.biljka.nemaRecenzija}</p>
       ) : (
         <ul className="recenzije">
           {recenzije.map((r, i) => (
@@ -151,7 +154,7 @@ export default function BiljkaStrana() {
               <b>{r.autor}</b>
               <small className="mute">
                 {' '}
-                {formatDatuma(r.datum)} · {r.ocena} / 5
+                {formatDatuma(r.datum, jezik)} · {r.ocena} / 5
               </small>
               <div>{r.tekst}</div>
             </li>

@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka: useModalniDijalog.
+ * (2) Upit: ai-log/21-zadatak7-izvrsilac.md, ai-log/23-zadatak7-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 7 iz plana; pregleda ga AI pregledač. Ispravka: useModalniDijalog. Zadatak 12: UI tekstovi prebačeni u rečnik (useJezik/t), prikaz na srpskom i engleskom.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 import { useId, useState, type FormEvent } from 'react'
 import type { Biljka, Rezervacija } from '../models/modeli.ts'
+import { useJezik } from '../stanje/Jezik.tsx'
 import { useStanje } from '../stanje/Stanje.tsx'
 import Ocena from './Ocena.tsx'
 import { useModalniDijalog } from './useModalniDijalog.ts'
@@ -21,6 +22,7 @@ interface Props {
 // Ocena „pristigle” stavke: izbor 1–5 i tekst. Dok ocena nije izabrana, „Sačuvaj ocenu” je isključeno, a razlog se vidi.
 export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) {
   const { oceni, obavesti } = useStanje()
+  const { t } = useJezik()
   const { ref, naCancel } = useModalniDijalog(naZatvori) // Escape je isto što i „Odustani”
   const naslovId = useId()
   const tekstId = useId()
@@ -34,7 +36,7 @@ export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) 
     if (ocena === 0) return
     oceni(rezervacija.id, ocena, tekst.trim())
     naZatvori()
-    obavesti(`Ocena sačuvana: ${biljka.naziv} · ${ocena} / 5`)
+    obavesti(t.obavestenja.ocenaSacuvana(biljka.naziv, ocena))
   }
 
   return (
@@ -45,29 +47,29 @@ export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) 
       onCancel={naCancel}
     >
       <form onSubmit={naSlanje} noValidate>
-        <h2 id={naslovId}>Ocena: {biljka.naziv}</h2>
+        <h2 id={naslovId}>{t.dijalozi.ocenaNaslov(biljka.naziv)}</h2>
 
         <div className="polje">
           <Ocena izbor vrednost={ocena} naPromenu={postaviOcenu} />
         </div>
 
         <div className="polje">
-          <label htmlFor={tekstId}>Komentar (nije obavezan)</label>
+          <label htmlFor={tekstId}>{t.dijalozi.komentar}</label>
           <textarea id={tekstId} rows={3} value={tekst} onChange={(e) => postaviTekst(e.target.value)} />
         </div>
 
         {ocena === 0 && (
           <p id={razlogId} className="hint">
-            Izaberite ocenu od 1 do 5 da biste mogli da je sačuvate.
+            {t.dijalozi.ocenaHint}
           </p>
         )}
 
         <div className="potvrda-dugmad">
           <button type="button" className="sporedno" onClick={naZatvori}>
-            Odustani
+            {t.dijalozi.odustani}
           </button>
           <button type="submit" disabled={ocena === 0} aria-describedby={ocena === 0 ? razlogId : undefined}>
-            Sačuvaj ocenu
+            {t.dijalozi.sacuvajOcenu}
           </button>
         </div>
       </form>
