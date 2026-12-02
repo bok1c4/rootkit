@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda; ispravka 2: „Tražim: …” posle „nazad”, bez duplog reda bez ocena.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -225,7 +225,7 @@ test('nula pogodaka: „nazad” je prvi brzi odgovor i uklanja poslednji kriter
   expect(nazad.stanje.filter).toEqual({ tipovi: ['sobna'] })
   expect(nazad.stanje.pogoci).toEqual([1, 3])
   expect(nazad.odgovori[0].prilog).toMatchObject({ tip: 'plant_list' })
-  expect(nazad.odgovori[0].tekst).toContain('Tražim: tip sobna.')
+  expect(nazad.odgovori[0].tekst.startsWith('Tražim: tip sobna. Uklonio sam poslednji kriterijum.')).toBe(true)
   expect(k(nazad.stanje, { intent: 'back' }).stanje).toEqual(POCETNO_STANJE)
 })
 
@@ -248,7 +248,8 @@ test('sažetak recenzije: najnovija recenzija u navodnicima, skraćena; bez ocen
   const t = sledeciKorak(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'sansevierija' } }, [duga], true).odgovori[0].tekst
   expect(t).toMatch(/Poslednja recenzija: „Cveta već tri meseca bez prestanka i svi u kancelariji su…”/)
   const kaktus = k(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'kaktus' } }).odgovori[0].tekst
-  expect(kaktus).toContain('Poslednja recenzija: još nema ocena')
+  expect(kaktus).not.toContain('Poslednja recenzija')
+  expect(kaktus.match(/još nema ocena/g)).toHaveLength(1)
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */
