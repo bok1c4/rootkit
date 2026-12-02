@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke: testovi raspodele ocena i tipa „sezonska”.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3 pooštreni testovi tekstova za nivoe i kataloga. Završne ispravke: testovi raspodele ocena i tipa „sezonska”. Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: slab test tekstova nivoa i nepotpuni testovi kataloga; pooštreno u Zadatku 3.
  */
 
 import { expect, test } from 'vitest'
 import type { Filter } from '../models/modeli.ts'
+import { recnici } from '../i18n/index.ts'
 import { normalizuj } from './tekst.ts'
 import { A, B, C } from './probneBiljke.ts'
 import {
@@ -19,8 +20,6 @@ import {
   rangCene,
   sveCiljneGrupe,
   sviTipovi,
-  TEKST_SVETLA,
-  TEKST_VODE,
 } from './PlantService.ts'
 
 const imena = (f: Filter) => filtriraj([A, B, C], f).map((b) => b.naziv)
@@ -60,12 +59,14 @@ test('pomoćne funkcije nad listom', () => {
   expect(sveCiljneGrupe([A, B, C])).toEqual(['iskusan', 'početnik', 'poklon'])
 })
 
-test('tekstovi za nivoe', () => {
+test('tekstovi za nivoe postoje u rečniku oba jezika', () => {
   const nivoi = [1, 2, 3, 4, 5] as const
-  nivoi.forEach((n) => {
-    expect(TEKST_SVETLA[n].length).toBeGreaterThan(0)
-    expect(TEKST_VODE[n].length).toBeGreaterThan(0)
-  })
+  for (const jezik of ['sr', 'en'] as const) {
+    nivoi.forEach((n) => {
+      expect(recnici[jezik].biljka.tekstSvetla[n].length).toBeGreaterThan(0)
+      expect(recnici[jezik].biljka.tekstVode[n].length).toBeGreaterThan(0)
+    })
+  }
 })
 
 test('katalog', () => {

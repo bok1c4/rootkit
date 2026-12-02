@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom). U završnim ispravkama promenjene su ocene i tekstovi nekoliko recenzija (Zamioculcas, Tulipani, Orhideja, Lavanda) da prosečne ocene variraju, i tip „sezona” je preimenovan u „sezonska”.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu (12 biljaka, opisi i recenzije su izmišljeni za prototip); pregleda ga AI pregledač. U Zadatku 3 ispravljena nega Havortije i Tulipana (usklađena sa nivoom vode) i tekst recenzije Mamilarije (usklađen sa datumom). U završnim ispravkama promenjene su ocene i tekstovi nekoliko recenzija (Zamioculcas, Tulipani, Orhideja, Lavanda) da prosečne ocene variraju, i tip „sezona” je preimenovan u „sezonska”. Zadatak 13, sitne ispravke Zadatka 12: mnozina.ts premešten u src/services; jezik dokumenta je sr-Latn; temperatura i visina tri biljke su neutralne za jezik; TEKST_SVETLA/TEKST_VODE uklonjeni iz PlantService.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: nega Havortije i Tulipana nije se slagala sa nivoom vode, a recenzija Mamilarije sa datumom; ispravljeno u Zadatku 3.
  */
 
@@ -55,7 +55,7 @@ export const BILJKE: Biljka[] = [
     ciljneGrupe: ['početnik', 'kancelarija'],
     datumProizvodnje: '2026-01-25',
     cena: 790,
-    spec: { svetlo: 2, voda: 3, temperatura: '15–30 °C', visina: '30 cm (vitice do 2 m)' },
+    spec: { svetlo: 2, voda: 3, temperatura: '15–30 °C', visina: '30 cm–2 m' },
     recenzije: [
       { autor: 'Luka D.', datum: '2026-03-08', ocena: 5, tekst: 'Visi sa police iznad monitora i raste kao lud.' },
       { autor: 'Ana S.', datum: '2026-04-14', ocena: 4, tekst: 'Lako se razmnožava, već imam tri saksije.' },
@@ -124,7 +124,7 @@ export const BILJKE: Biljka[] = [
     ciljneGrupe: ['iskusan', 'poklon'],
     datumProizvodnje: '2026-04-01',
     cena: 890,
-    spec: { svetlo: 5, voda: 2, temperatura: 'od -15 do 35 °C', visina: '40–60 cm' },
+    spec: { svetlo: 5, voda: 2, temperatura: '-15–35 °C', visina: '40–60 cm' },
     recenzije: [
       { autor: 'Mirjana C.', datum: '2026-06-05', ocena: 4, tekst: 'Cela terasa miriše, pčele su stalno na njoj.' },
       { autor: 'Dejan A.', datum: '2026-07-14', ocena: 3, tekst: 'Zahteva mnogo sunca, na terasi sa senkom mi je uvenula.' },
@@ -141,7 +141,7 @@ export const BILJKE: Biljka[] = [
     ciljneGrupe: ['iskusan', 'poklon'],
     datumProizvodnje: '2026-03-02',
     cena: 1150,
-    spec: { svetlo: 5, voda: 3, temperatura: 'od -10 do 35 °C', visina: '60–100 cm' },
+    spec: { svetlo: 5, voda: 3, temperatura: '-10–35 °C', visina: '60–100 cm' },
     recenzije: [
       { autor: 'Aleksandar G.', datum: '2026-05-10', ocena: 5, tekst: 'Mirisna biljka, koristim je u kuhinji svaki dan.' },
       { autor: 'Tamara O.', datum: '2026-06-22', ocena: 4, tekst: 'Dobro raste na terasi, samo traži mnogo sunca.' },
