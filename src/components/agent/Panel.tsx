@@ -125,4 +125,6 @@ export default function Panel() {
     </aside>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Panel je bočni terminal sa sudo agentom: poruke, polje za unos i dugme za podešavanja. AI ga je napravio u Zadatku 9, a kasnije je ispravljeno da se pozdrav ne ponavlja u StrictMode-u i da Escape zatvara panel samo kad je fokus u njemu. Moram da objasnim useEffect za Ctrl+K i Escape i zašto se listener skida u povratnoj funkciji. Pre odbrane treba da probam sam da vratim fokus u polje nakon odgovora i da vidim šta radi vratiFokus.
+ */

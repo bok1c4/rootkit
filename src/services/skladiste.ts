@@ -185,4 +185,6 @@ export function postaviSudoZatvoren(zatvoren: boolean): void {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovo je jedino mesto koje piše i čita localStorage i proverava oblik sačuvanih podataka. Pregled je našao da su se elementi poput „[null]” propuštali i kasnije rušili aplikaciju, pa se sada proverava oblik svakog elementa. Treba da razumem ucitaj(): pokvaren ili nepostojeći zapis vraća demo podatke, a stariji zapisi se dopunjuju demo nalozima. Sacuvaj piše četiri ključa jedan po jedan, nije atomski, i jeSkupRecenzija ne proverava ključeve. To treba da priznam na odbrani.
+ */

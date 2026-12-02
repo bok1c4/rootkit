@@ -193,4 +193,6 @@ export default function CrtezBiljke({ id, naslov }: { id: number; naslov?: strin
     </svg>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ova komponenta crta biljke kao SVG na milimetarskom papiru, pa se koristi na kartici, na stranici biljke i u korpi. Crteže je napisao AI; u završnim ispravkama izbor oblika više ne ide preko id % 6, nego preko mape CRTEZ_BILJKE (id → oblik), pa svaka biljka liči na sebe. Treba da razumem zašto je crtež aria-hidden dok se ne prosledi naslov i kako ista saksija važi za sve oblike osim tulipana u vazi. Pre odbrane proveriti da crtež loze (Aloja vera) ne prelazi preko saksije, jer to nije ispravljeno.
+ */

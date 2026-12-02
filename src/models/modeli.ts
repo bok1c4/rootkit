@@ -68,4 +68,6 @@ export interface Rezervacija {
   datum: string
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde su osnovni tipovi podataka: Biljka, Recenzija, Filter, Korisnik, Rezervacija i unije Status, Preuzimanje i Nivo. AI ih je napisao u Zadatku 2 prema planu i pregledač nije imao primedbi. Treba da razumem zašto su Status i Nivo unije literala: TypeScript tako odbija vrednost koja nije dozvoljena. Filter ima sva polja opciona, pa prazan filter znači sve biljke. Pre odbrane treba da znam kojim je poljima Rezervacija vezana za korisnika i biljku.
+ */

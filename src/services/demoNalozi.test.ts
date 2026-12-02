@@ -65,4 +65,6 @@ test('opis korpe: engleski', () => {
   expect(opisKorpe(sve, 'ana', 'en')).toBe('1 reserved, 2 arrived, 1 cancelled')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovi testovi štite dopunu starih sačuvanih podataka demo nalozima i opis korpe iz stvarnih podataka. AI ih je napisao u Zadatku 11, a u Zadatku 12 prilagodio ključevima grešaka i dodao engleski. Vredi objasniti test da se obrisana demo rezervacija postojećeg naloga ne vraća, kao i da ponovni poziv ne pravi duplikate; zato je dopuna bezbedna za pozivanje više puta. Treba da razumem funkciju koja ne menja ulaz nego vraća nove nizove. Pre odbrane želim da proverim šta se desi sa tuđim korisnicima koji već postoje u sačuvanim podacima.
+ */

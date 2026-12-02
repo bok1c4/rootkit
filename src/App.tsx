@@ -80,4 +80,6 @@ export default function App() {
     </AgentProvider>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj fajl povezuje aplikaciju: definiše rute, raspored sa zaglavljem, podnožjem i panelom sudo, i zaštićene stranice za korpu i profil. AI ga je napisao u prvom zadatku, a kasnije dodao Zasticeno, AgentProvider iznad ruta i brisanje zapamćene namere kad gost napusti prijavu. Treba da razumem zašto je provajder agenta iznad ruta: razgovor tako preživljava promenu stranice. Treba da objasnim i Outlet, u kome Raspored prikazuje izabranu stranicu. Pre odbrane želim da proverim kako useRef pamti prethodnu putanju u efektu za brisanje namere.
+ */

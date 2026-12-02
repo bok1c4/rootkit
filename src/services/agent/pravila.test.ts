@@ -181,4 +181,6 @@ test('srpski „kaktus” nalazi Mamilariju kao engleski „cactus”', () => {
   expect(pk('cactus')).toEqual({ intent: 'search', filter: { naziv: 'mamilarija' } })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovi testovi štite prepoznavanje namere pravilima: tekst poruke postaje Namera, na primer pretraga, naručivanje ili „nazad”. AI ih je napisao u Zadatku 8, a posle pregleda dodao godinu kao datumsku granicu, obrnut opseg i engleske primere poput „4 stars or more”. Vredi objasniti test granice reči: „do” nije u „dodaj”, „od” nije u „godina”. Takve greške nastaju kad se ključna reč traži kao običan podniz. Treba da razumem diskriminisanu uniju po intent. Pre odbrane želim da probam nekoliko novih rečenica i vidim šta se prepoznaje.
+ */

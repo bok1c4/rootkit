@@ -59,4 +59,6 @@ export default function KarticaBiljke({ biljka, naRezervisi }: Props) {
     </article>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Kartica prikazuje jednu biljku u katalogu i na početnoj: crtež, šifru, naziv, ocenu, oznake, cenu sa rangom i dugmad „Rezerviši” i „Detalji”. AI ju je napisao u Zadatku 5, bez uočenih grešaka. Treba da razumem zašto je link na slici aria-hidden i tabIndex -1 (isti cilj je u nazivu), i zašto dugmad imaju skriven tekst za čitač ekrana sa nazivom biljke. Pre odbrane da proverim odakle rangCene() uzima pragove i gde se oni menjaju, jer to mogu da traže.
+ */

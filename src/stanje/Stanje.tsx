@@ -189,4 +189,6 @@ export function useObavestenja(): ObavestenjaVrednost {
   if (v === null) throw new Error('useObavestenja se mora koristiti unutar <StanjeProvider>.')
   return v
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Stanje.tsx je glavni kontekst aplikacije: korisnici, korpa, recenzije i funkcije koje ih menjaju. AI ga je napisao u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts radi testiranja, a funkcije konteksta stabilizovane sa useCallback i useMemo. Treba da razumem zašto funkcije čitaju stanje preko ref-a trenutno i zašto se „Poništi” brisanja radi preko vratiObrisano. Pre odbrane proveriti neispravljeno: „Ime P.” nije testirano, a crypto.randomUUID traži siguran kontekst.
+ */

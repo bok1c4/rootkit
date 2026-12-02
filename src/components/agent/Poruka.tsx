@@ -98,4 +98,6 @@ export default function Poruka({ poruka, poslednja, onemoguceno, naBrzi }: Props
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Poruka crta jedan red razgovora sa sudo agentom: tekst, kartice biljaka, veze „Otvori korpu” i „Prijavi se” i brze odgovore. AI je ispravio da se „Otvori korpu” prikazuje samo kad je rezervacija uspela i da „Prijavi se” pamti trenutnu stranicu. Treba da razumem da komponenta samo prikazuje odgovor kao podatak, bez dangerouslySetInnerHTML. Funkcija uvod() odvaja uvod od blokova biljaka poređenjem teksta, što je krhko i bez testa, pa to moram da proverim.
+ */

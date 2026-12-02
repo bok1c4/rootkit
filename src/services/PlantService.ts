@@ -85,4 +85,6 @@ export function sveCiljneGrupe(biljke: Biljka[]): string[] {
   return jedinstveno(biljke.flatMap((b) => b.ciljneGrupe))
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde su čiste funkcije nad katalogom: filtriraj, prosecnaOcena, rangCene i pomoćne. AI ih je napisao u Zadatku 2, a u Zadatku 3 ispravljeno je poređenje tipova preko normalizuj i localeCompare sa „sr-Latn”. Treba da razumem filtriraj: jedan if po kriterijumu, a biljka ostaje samo ako prođe sve, pa prazan filter vraća sve. rangCene ima pragove 1000 i 2500. Pre odbrane treba da vežbam kako se dodaje novi kriterijum ili promenila pragove.
+ */

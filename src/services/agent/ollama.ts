@@ -122,4 +122,6 @@ export async function prepoznajOllamom(
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovo je jedino mesto u aplikaciji koje zove fetch: šalje poruku Ollami i vraća nameru. AI ga je napisao u Zadatku 8, a u Zadatku 13 upit sadrži jezik interfejsa i nazive biljaka na oba jezika. Treba da razumem proveriNameru: odgovor modela je nepoverljiv ulaz, pa se svaki nepoznat intent ili id biljke odbacuje greškom, a pozivalac tada nastavlja sa pravilima. Postoji rok od 8 sekundi preko AbortController-a. Pre odbrane treba da proverim kako se testira sa lažnim fetch-om.
+ */

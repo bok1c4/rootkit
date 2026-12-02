@@ -29,4 +29,6 @@ export default function Merac({ nivo, tekst, naziv }: Props) {
     </div>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Merač prikazuje nivo svetla ili vode kao traku od pet polja uz tekst. AI ga je napravio u Zadatku 4 prema planu, i nisu uočena ograničenja. Treba da razumem role="img" sa aria-label: čitač ekrana čita jednu rečenicu (npr. „Svetlo: 2 od 5”), a pojedinačna polja trake su samo ukras. Polje je puno kad je n <= nivo. Pre odbrane da proverim kako t.biljka.merac sklapa tu rečenicu u srpskom i engleskom rečniku i da li bih znao da promenim broj polja.
+ */

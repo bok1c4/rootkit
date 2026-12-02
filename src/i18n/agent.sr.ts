@@ -121,4 +121,6 @@ export const agentSr = {
 
 export type AgentRecnik = typeof agentSr
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde su svi tekstovi koje sudo piše sabrani u jedan objekat, umesto da budu razbacani po korak.ts i ChatService.ts. AI ih je premestio u Zadatku 13, a srpske rečenice su ostale iste kao ranije. Treba da razumem da je tip AgentRecnik izveden sa typeof agentSr, pa je srpski rečnik izvor tipa, i da su tekstovi sa parametrima funkcije. Brzi odgovori moraju da se prepoznaju u pravila.ts, što treba da proverim posle svake izmene teksta.
+ */

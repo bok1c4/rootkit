@@ -76,4 +76,6 @@ export default function DijalogOcene({ rezervacija, biljka, naZatvori }: Props) 
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Dijalog služi da korisnik oceni „pristiglu” stavku ocenom 1–5 i komentarom. AI ga je generisao u Zadatku 7; posle pregleda koristi useModalniDijalog umesto sopstvenog koda. Treba da razumem zašto je ocena 0 znak „još nije izabrana”, pa je dugme „Sačuvaj ocenu” onemogućeno, a razlog se čita preko aria-describedby. Pre odbrane da proverim kako se komentar čuva kroz oceni() u kontekstu i šta bi se desilo ako tekst ostane prazan, jer sam to samo pročitao.
+ */

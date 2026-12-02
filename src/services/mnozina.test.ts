@@ -63,4 +63,6 @@ test('mnozinaBiljakaAkuzativ: „Našao sam …” traži akuzativ', () => {
   expect([1, 2, 5, 21].map(mnozinaBiljakaAkuzativ)).toEqual(['1 biljku', '2 biljke', '5 biljaka', '21 biljku'])
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovi testovi štite srpske množinske oblike: ocena, stavki i biljaka, uključujući akuzativ za „Našao sam …”. AI ih je napisao u Zadatku 4, a kasnije dodao biljke i akuzativ, pa je fajl premešten u src/services. Vredi objasniti pravilo da 12–14 i 0 idu u oblik „ocena”, a 21 u „biljka”, jer ono što važi za 2–4 ne važi za 12–14. Treba da razumem toBe sa tačnim tekstom. Pre odbrane želim da proverim da li pravilo radi i za brojeve veće od sto.
+ */

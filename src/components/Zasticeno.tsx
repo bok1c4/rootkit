@@ -36,4 +36,6 @@ export default function Zasticeno({ razlog, children }: { razlog: Razlog; childr
   return aktivni === null ? null : <>{children}</>
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Zasticeno okružuje stranice koje traže prijavu (korpa, profil). AI ga je napisao u Zadatku 6; pregled je našao da odjava sa profila vraća na prijavu uz zapamćenu nameru i da posle odjave ostaje prazna stranica, što je ispravljeno. Treba da razumem ref bioPrijavljen: razlikuje gosta, koji se pamti i šalje na /prijava, od korisnika koji se odjavio i ide na početnu. Preusmeravanje je u useEffect-u, a ne u renderu. Pre odbrane da objasnim zašto komponenta vraća null.
+ */

@@ -40,4 +40,6 @@ export function poredjajPoOznaci(kljucevi: string[], oznaka: (kljuc: string) => 
   return [...kljucevi].sort((a, b) => oznaka(a).localeCompare(oznaka(b), jezik === 'sr' ? 'sr-Latn' : 'en'))
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj fajl povezuje dva rečnika: izvozi tip Jezik, rečnike recnici i agentRecnici i male pomoćne funkcije. AI ga je napravio u Zadatku 12, a u Zadatku 13 dodao rečnike agenta. Treba da razumem poruka(t, kljuc): servisi vraćaju ključ greške, a ovde se on pretvara u rečenicu na izabranom jeziku, pa su servisi nezavisni od jezika. Tip jeJezik je type guard. Pre odbrane treba da prođem gde se još koristi poredjajPoOznaci.
+ */

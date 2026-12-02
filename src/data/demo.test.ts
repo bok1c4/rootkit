@@ -50,4 +50,6 @@ test('ocena u demo rezervaciji postoji samo kod pristiglih (nijedna demo rezerva
   expect(ocenjene).toEqual([])
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj test štiti demo podatke: tačno četiri korisnika, jedinstvena imena i id-jevi, ispravna validacija i broj rezervacija po korisniku. AI ga je napisao u Zadatku 11, a posle drugog završnog pregleda prilagodio, jer nijedna demo rezervacija više ne nosi recenziju. Treba da razumem da se validirajKorisnika poziva nad svakim demo nalogom, pa test hvata loš podatak pre nego što ga korisnik vidi, a Set služi za proveru jedinstvenosti. Pre odbrane želim da proverim zašto stefan namerno nema nijednu rezervaciju.
+ */

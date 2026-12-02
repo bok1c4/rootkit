@@ -146,4 +146,6 @@ export default function Prijava() {
   )
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Stranica za prijavu ima demo naloge i obrazac. AI ju je napisao u Zadatku 6; pregled je našao da se namera gubi bez router state-a i da greška nije označena, pa su dodati aria-invalid, fokus i posebne poruke za prazna polja. Lista demo naloga sada dolazi iz stanja, ne iz konstanti. Treba da razumem da posle uspešne prijave stranica ne navigira sama, nego useNastavak. Razlog se čita preko procitaj(), koji ne briše nameru. Pre odbrane proveriti šta se dešava sa lozinkom posle greške.
+ */

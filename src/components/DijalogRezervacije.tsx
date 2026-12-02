@@ -150,4 +150,6 @@ export default function DijalogRezervacije({ biljka, naZatvori }: Props) {
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj dijalog otvara rezervaciju biljke iz kataloga, početne i stranice biljke. AI ga je pravio kroz više zadataka; posle pregleda je pravilo „najviše 99 po stavci” izdvojeno u rezervacije.ts, jer je bilo duplirano. Treba da razumem granu za gosta: rezervacija se pamti preko zapamti() i izvršava je useNastavak tek posle prijave. Takođe, ako je biljka već u korpi, preuzimanje i napomena su onemogućeni uz vidljiv razlog. Pre odbrane proveriti da li znam gde bih promenio ograničenje od 99.
+ */

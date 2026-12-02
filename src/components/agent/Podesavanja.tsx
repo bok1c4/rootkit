@@ -62,4 +62,6 @@ export default function Podesavanja({ id, podesavanja, naPromenu }: Props) {
     </section>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovo je odeljak u panelu u kome se uključuje Ollama i unose adresa servera i model. AI ga je generisao u Zadatku 9, a u Zadatku 12 su tekstovi prebačeni u rečnik. Treba da razumem useId: svaki label je vezan za svoje polje preko htmlFor, a aria-describedby povezuje objašnjenje sa kvačicom. Kvačica je onemogućena dok model nije upisan. Pregled je našao da se adresa ne trimuje pri unosu; to nije ispravljeno, pa treba da znam da to kažem na odbrani.
+ */

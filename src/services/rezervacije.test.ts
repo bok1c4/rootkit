@@ -129,4 +129,6 @@ test('proveriKolicinu: ceo broj od 1 do 99, inače poruka', () => {
   for (const lose of ['', '  ', '0', '100', '2.5', 'abc', '-3']) expect(proveriKolicinu(lose)).toBe('kolicinaOpseg')
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovi testovi štite pravila korpe: koje se rezervacije mogu menjati, otkazati, obrisati i oceniti zavisno od statusa, i da ukupno sabira samo rezervisane stavke. AI ih je napisao u Zadatku 3, a posle pregleda dodao test da izmeni ne prepisuje status i id, pa proveriDodavanje i proveriKolicinu. Vredi objasniti test da loša količina vraća isti niz, jer čista funkcija ne sme da promeni ulaz. Treba da razumem toBe nad referencom. Pre odbrane želim da proverim granicu od 99 komada.
+ */

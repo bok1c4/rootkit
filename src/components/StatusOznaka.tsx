@@ -24,4 +24,6 @@ export default function StatusOznaka({ status }: { status: Status }) {
     </span>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Oznaka prikazuje status rezervacije (rezervisano, pristiglo, otkazano) kao znak plus tekst. AI ju je napisao u Zadatku 4, bez uočenih grešaka. Treba da razumem zašto uz boju stoji i znak (●, ✓, ✕): boja nikad nije jedini nosilac značenja, što je pravilo pristupačnosti iz projekta. Znak je aria-hidden, jer čitač ekrana čita tekst statusa. Mapa ZNAK je Record<Status, string>, pa TypeScript traži znak za svaki status. Pre odbrane da proverim kako bih dodao novi status.
+ */

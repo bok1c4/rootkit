@@ -32,4 +32,6 @@ export function mnozinaBiljaka(n: number): string {
 export function mnozinaBiljakaAkuzativ(n: number): string {
   return `${n} ${oblik(n, 'biljku', 'biljke', 'biljaka')}`
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde je srpska množina: oblik(n, jedan, malo, mnogo) bira oblik reči uz broj. AI ga je napisao u Zadatku 4, a kasnije dodao mnozinaBiljaka i akuzativ; nije bilo grešaka u pregledu. Treba da razumem pravilo: 1, 21, 31 (ali ne 11) daju prvi oblik, 2 do 4 (ali ne 12 do 14) drugi, a ostalo treći. Za reč „ocena” prvi i treći oblik su isti. Pre odbrane treba da navedem tri broja, na primer 11, 22 i 25, i oblike za njih.
+ */

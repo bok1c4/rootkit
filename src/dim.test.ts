@@ -11,4 +11,6 @@ import { expect, test } from 'vitest'
 test('osnovno računanje radi', () => {
   expect(1 + 1).toBe(2)
 })
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovo je zamenski test koji je plan tražio u prvom zadatku, samo da Vitest ima nešto da pokrene dok ne stignu pravi testovi. AI ga je napisao, a pregled je odlučio (R14) da ostane dok ne nastanu testovi servisa. Jedino što vredi razumeti je oblik testa: test sa imenom, expect nad vrednošću i toBe kao poređenje tačne vrednosti. Ovaj test ne štiti ništa u aplikaciji. Pre odbrane treba da odlučim da li ga treba obrisati, jer pravi testovi sada postoje.
+ */

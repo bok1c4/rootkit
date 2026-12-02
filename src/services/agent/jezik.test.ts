@@ -357,4 +357,6 @@ test('Ollama upozorenje je na jeziku interfejsa', async () => {
   }
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovi testovi štite engleski rad agenta sudo: engleske parnjake srpskih rečenica, ceo tok naručivanja, brze odgovore i promenu jezika usred razgovora. AI ih je napisao u Zadatku 13, prvo testove pa kod. Vredi objasniti test R34: godina je samo 2020–2035, pa „do 2000” znači cenu, a „do 2035” datum. Treba da razumem prepoznavanje namere: tekst postaje Namera, a ključne reči važe samo kao cele reči. Pre odbrane želim da proverim šta se događa sa brojem 2036 i zašto je to cena.
+ */

@@ -1080,4 +1080,6 @@ fieldset.grupa > label:not(.red) {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovo je ručno pisan CSS cele aplikacije, na promenljivama --bg, --panel, --ink, --mute, --line i --acc iz mockupa. AI ga je napisao u prvom zadatku i dopunjavao uz svaku stranicu; pregledi su uklonili pravila koja su kvarila izgled, a posle provere u pregledaču indikator agenta je ispravljen jer je bio jedva vidljiv. Treba da razumem kako @media (max-width: 900px) i pomeranje sadržaja uz otvoren panel sprečavaju preklapanje, kao i :focus-visible za tastaturu. Pre odbrane želim da proverim kontrast i izgled na 900 px.
+ */

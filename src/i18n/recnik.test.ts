@@ -94,4 +94,6 @@ describe('rečnici', () => {
   })
 })
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj test čuva da srpski i engleski rečnik interfejsa ostanu usklađeni. AI ga je napisao u Zadatku 12. Prvi test poredi ključeve oba rečnika, pa ključ koji postoji samo na jednom jeziku obara test; zato listovi rekurzivno skupljaju putanje poput katalog.naslov. Treba da razumem i proveru da svaki ključ greške iz servisa ima tekst u oba jezika. Servisi ne vraćaju rečenice nego ključeve, a rečnik ih prevodi. Pre odbrane želim da dodam ključ samo na srpskom i vidim šta pada.
+ */

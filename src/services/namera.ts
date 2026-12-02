@@ -83,4 +83,6 @@ export function procitaj(): Zapamceno | null {
   }
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovaj fajl pamti šta je gost hteo da uradi pre prijave, u sessionStorage, da ga prijava vrati i izvrši rezervaciju. AI ga je napisao u Zadatku 6, a pregled je našao da se namera gubi bez router state-a i da se nečitljiva količina prihvata; dodat je procitaj i stroža provera. Treba da razumem uzmi(): ona čita i briše, pa se namera izvrši najviše jednom. Procitaj i uzmi dupliraju čitanje, što nije ispravljeno i treba da znam da kažem.
+ */

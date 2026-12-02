@@ -54,4 +54,6 @@ export default function Potvrda({
     </dialog>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Potvrda je zajednički dijalog „Da li ste sigurni?” koji koriste podnožje, otkazivanje i brisanje u korpi. AI ju je napisao u Zadatku 4; posle pregleda modalno ponašanje dolazi iz useModalniDijalog. Treba da razumem native <dialog> otvoren sa showModal(): pozadina je neaktivna, fokus ostaje u dijalogu, a Escape se vraća kao „Otkaži”. Naslov i pitanje su povezani sa aria-labelledby i aria-describedby. Pre odbrane da proverim kako roditelj kontroliše prikaz, jer se komponenta samo montira i skida.
+ */

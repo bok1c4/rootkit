@@ -57,4 +57,6 @@ export const C: Biljka = {
   recenzije: [],
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde su tri probne biljke A, B i C koje koriste testovi, a nisu deo kataloga. AI ih je napisao u Zadatku 2 i testovi kasnijih zadataka ih dele. Treba da razumem zašto testovi koriste svoje podatke: rezultat testa ne sme da zavisi od toga da li neko izmeni pravi katalog. Biljka A ima cenu 1290 i dve recenzije, pa se na njoj lako proverava prosek. Pre odbrane treba da znam koji test koristi koju biljku.
+ */

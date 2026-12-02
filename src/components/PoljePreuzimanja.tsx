@@ -44,4 +44,6 @@ export default function PoljePreuzimanja({ vrednost, naPromenu, adresa, onemoguc
     </fieldset>
   )
 }
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Komponenta je grupa radio dugmadi „Dostava” i „Lično preuzimanje” sa objašnjenjem ispod. Pregled je našao da se isti kod ponavlja u dva dijaloga, pa ga je AI izdvojio; u završnim ispravkama polje može da se onemogući (onemoguceno, opisId). Treba da razumem disabled na fieldset-u, koji onemogućava sva dugmad odjednom, i aria-describedby sa dva id-a, pa čitač ekrana čita i razlog i adresu. Pre odbrane da proverim šta se prikazuje gostu bez adrese.
+ */

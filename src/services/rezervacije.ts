@@ -116,4 +116,6 @@ export function ukupno(sve: Rezervacija[], korisnickoIme: string, biljke: Biljka
     }, 0)
 }
 
-/* REFLEKSIJA (autor, 50–100 reči): */
+/* REFLEKSIJA (autor, 50–100 reči): [AI PREDLOG — prepraviti svojim rečima]
+Ovde su čiste funkcije za rezervacije: rezervisi, izmeni, otkazi, oceni i ukupno. Pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u dijalogu i povratku posle prijave, pa je izdvojeno u proveriDodavanje i testirano. Treba da razumem pomoćnu funkciju promeni: ako uslov nije ispunjen, vraća isti niz, pa pozivalac poredi referencu da vidi da li se nešto desilo. Ista biljka u statusu „rezervisano” samo povećava količinu. Pre odbrane treba da znam koji status dozvoljava koju radnju.
+ */
