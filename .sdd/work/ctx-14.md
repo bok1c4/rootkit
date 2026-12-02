@@ -1,0 +1,5 @@
+- The brief (`.sdd/work/zadatak-14-brief.md`, Serbian) is your requirements. Read `.sdd/progress.md` fully (it is the factual source for AI-KORISCENJE §3 and PROCES.md; every number you state must come from the repo, `git log`, `ai-log/` or the ledger — count, don't estimate), `ai-log/` file names, the current deliverables (`AI-KORISCENJE.md`, `ODBRANA.md`, `README.md`, `PORTFOLIO.md`, `docs/dokumentacija.html`, `scripts/snimci.mjs`) and `src/` as needed.
+- The project branch is now called `razvoj` (Ruling R33). Do not create, rename or switch branches.
+- Screenshot/PDF tooling: same pattern as before (`npm run snimci`, headless Chrome via CDP, `--print-to-pdf`, pypdf page/image count). Start and stop your own preview server; do not touch the controller's dev server on port 5173 or its browser pane.
+- This is a long task. Commit in steps (A code fixes; B disclosure branch note; C screenshots+PDF; E documents). If you run out of room, commit what is done and report precisely what is left (status DONE_WITH_CONCERNS) rather than rushing.
+- Ignore the untracked `CLAUDE.md` in the project root (not yours; do not commit it).
