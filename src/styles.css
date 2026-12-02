@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama. Ispravka Zadatka 10: kolone .dva sa minmax(0, 1fr) (polje „Do” za datum ne izlazi iz okvira), dugmad profila uz levu ivicu. Završne ispravke: oznaka .polje > label bez .red (razmak uz kućice), polja za datum jedno ispod drugog (.dva.datumi). Zadatak 11: indikator agenta uz dugme sudo, lista demo naloga. Ispravka 1: indikator je samostalan znak ispred dugmeta sudo.
+ * (2) Upit: ai-log/01-zadatak1-izvrsilac.md, ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/15-zadatak6-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/33-zadatak9-ispravka1.md, ai-log/37-zadatak10-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 1 prema planu (pravac B iz mockupa); pregleda ga AI pregledač. Izmenjeno u Zadatku 4 (AI izvršilac). Ispravka: dodata završna REFLEKSIJA. Zadatak 5: stilovi za katalog, filtere, karticu, stranicu biljke i dijalog rezervacije. Zadatak 6: stilovi za prijavu, registraciju i profil. Zadatak 5 sitne ispravke: red specifikacije je th. Zadatak 7: stilovi za korpu. Zadatak 9: pomeranje sadržaja i obaveštenja dok je panel agenta otvoren. Ispravka 1 Zadatka 9: sadržaj se pomera za širinu panela na svim širinama. Ispravka Zadatka 10: kolone .dva sa minmax(0, 1fr) (polje „Do” za datum ne izlazi iz okvira), dugmad profila uz levu ivicu. Završne ispravke: oznaka .polje > label bez .red (razmak uz kućice), polja za datum jedno ispod drugog (.dva.datumi). Zadatak 11: indikator agenta uz dugme sudo, lista demo naloga. Ispravka 1: indikator je samostalan znak ispred dugmeta sudo. Zadatak 12: stil prekidača jezika (.jezik-prekidac).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 1: pravila td:first-child i body{overflow-x:hidden} kvarila su izgled (više ne postoje); pregled Zadatka 4: nedostajao je završni komentar za refleksiju (ispravljeno); Zadatak 10 (snimanje ekrana): polje „Do” za datum izlazilo je iz okvira filtera na širini 1280; ispravljeno u ispravci Zadatka 10.
  */
 
@@ -224,6 +224,38 @@ button:disabled {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+/* prekidač jezika SR / EN u zaglavlju (Zadatak 12): dva spojena dugmeta, izabrani je popunjen */
+.jezik-prekidac {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.jezik-prekidac button {
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  border-radius: 0;
+}
+
+.jezik-prekidac button:first-child {
+  border-radius: var(--r2) 0 0 var(--r2);
+}
+
+.jezik-prekidac button:last-child {
+  border-radius: 0 var(--r2) var(--r2) 0;
+  margin-left: -1px;
+}
+
+.jezik-prekidac button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.jezik-prekidac button[aria-pressed='true'] {
+  background: var(--acc);
+  color: var(--acc-ink);
 }
 
 /* ---- oznaka (tag) ---- */

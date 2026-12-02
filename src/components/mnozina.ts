@@ -1,13 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Dodato u Zadatku 5: mnozinaBiljaka. Zadatak 7: krajevi redova vraćeni na LF. Zadatak 9: dodat akuzativ (mnozinaBiljakaAkuzativ).
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4 prema planu; pregleda ga AI pregledač. Dodato u Zadatku 5: mnozinaBiljaka. Zadatak 7: krajevi redova vraćeni na LF. Zadatak 9: dodat akuzativ (mnozinaBiljakaAkuzativ). Zadatak 12: izvezena funkcija oblik (koristi je rečnik).
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
 // Srpska množina: 1, 21, 31… (ali ne 11) → prvi oblik; 2–4, 22–24… (ali ne 12–14) → drugi; ostalo → treći.
-function oblik(n: number, jedan: string, malo: string, mnogo: string): string {
+export function oblik(n: number, jedan: string, malo: string, mnogo: string): string {
   const poslednja = n % 10
   const poslednjeDve = n % 100
   if (poslednja === 1 && poslednjeDve !== 11) return jedan

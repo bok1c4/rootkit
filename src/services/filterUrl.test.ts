@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: testovi za negativne cene, necelu ocenu, duplikate tipova, broj i obrnute opsege.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: testovi za negativne cene, necelu ocenu, duplikate tipova, broj i obrnute opsege. Zadatak 12: testovi prilagođeni ključevima grešaka i dopunjeni engleskim primerima.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -106,6 +106,16 @@ describe('obrnutiOpsezi', () => {
   })
 })
 
+describe('obrnutiOpsezi, engleski', () => {
+  it('poruke na engleskom sa engleskim formatima', () => {
+    const p = obrnutiOpsezi({ cenaOd: 2000, cenaDo: 500, datumOd: '2026-05-01', datumDo: '2026-01-01' }, 'en')
+    expect(p[0]).toContain('The price range is reversed')
+    expect(p[0]).toContain('2,000 RSD')
+    expect(p[1]).toContain('The date range is reversed')
+    expect(p[1]).toContain('1 May 2026')
+  })
+})
+
 describe('aktivniFilteri', () => {
   it('prazan filter nema oznaka', () => {
     expect(aktivniFilteri({})).toEqual([])
@@ -118,6 +128,18 @@ describe('aktivniFilteri', () => {
     expect(oznake[1].bez).toEqual({ naziv: 'poto', tipovi: ['tropsko'], cenaOd: 1000 })
     expect(oznake[2].bez).toEqual({ naziv: 'poto', tipovi: ['sobna'], cenaOd: 1000 })
     expect(oznake[0].bez).toEqual({ tipovi: ['sobna', 'tropsko'], cenaOd: 1000 })
+  })
+
+  it('engleski: oznake i nazivi tipova na engleskom, ključevi u filteru ostaju srpski', () => {
+    const f: Filter = { tipovi: ['sobna'], ciljnaGrupa: 'početnik', cenaOd: 1000, datumOd: '2026-05-01' }
+    const oznake = aktivniFilteri(f, 'en')
+    expect(oznake.map((o) => o.tekst)).toEqual([
+      'Type: indoor',
+      'Target group: beginner',
+      'Date from: 1 May 2026',
+      'Price from: 1,000 RSD',
+    ])
+    expect(oznake[0].bez).toEqual({ ciljnaGrupa: 'početnik', cenaOd: 1000, datumOd: '2026-05-01' })
   })
 
   it('poslednji tip uklonjen: ključ tipovi nestaje', () => {

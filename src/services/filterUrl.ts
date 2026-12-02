@@ -1,12 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: izvezen broj, dodat obrnutiOpsezi iz Katalog.tsx, odbačene negativne cene, necela ocena i duplikati tipova.
+ * (2) Upit: ai-log/13-zadatak5-izvrsilac.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 5 iz plana; pregleda ga AI pregledač. Zadatak 7: izvezen broj, dodat obrnutiOpsezi iz Katalog.tsx, odbačene negativne cene, necela ocena i duplikati tipova. Zadatak 12: aktivniFilteri i obrnutiOpsezi primaju opcioni jezik.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 5: negativne cene, necela ocena i duplirani tipovi iz adrese bili su prihvaćeni, a obrnutiOpsezi je bio u prikazu bez testa; ispravljeno u Zadatku 7.
  */
 
 import type { Filter } from '../models/modeli.ts'
+import { recnici, type Jezik } from '../i18n/index.ts'
 import { formatCene, formatDatuma } from './format.ts'
 
 // Filter ↔ adresa. Ime parametra u adresi: naziv, opis, tip (ponovljen za svaki tip), grupa,
@@ -72,17 +73,15 @@ export function filterIzAdrese(upit: string): Filter {
 }
 
 // Poruke za opsege koji su okrenuti naopako („od” veće od „do”). Jednake granice nisu obrnute.
-export function obrnutiOpsezi(f: Filter): string[] {
+// Rečenice su u rečniku izabranog jezika (podrazumevano srpski).
+export function obrnutiOpsezi(f: Filter, jezik: Jezik = 'sr'): string[] {
+  const t = recnici[jezik].filteri
   const poruke: string[] = []
   if (f.cenaOd !== undefined && f.cenaDo !== undefined && f.cenaOd > f.cenaDo) {
-    poruke.push(
-      `Opseg cene je obrnut: „od” (${formatCene(f.cenaOd)}) je veće od „do” (${formatCene(f.cenaDo)}). Zamenite te dve vrednosti ili ispravite jednu od njih.`,
-    )
+    poruke.push(t.opsegCene(formatCene(f.cenaOd, jezik), formatCene(f.cenaDo, jezik)))
   }
   if (f.datumOd && f.datumDo && f.datumOd > f.datumDo) {
-    poruke.push(
-      `Opseg datuma je obrnut: „od” (${formatDatuma(f.datumOd)}) je posle „do” (${formatDatuma(f.datumDo)}). Zamenite ta dva datuma ili ispravite jedan od njih.`,
-    )
+    poruke.push(t.opsegDatuma(formatDatuma(f.datumOd, jezik), formatDatuma(f.datumDo, jezik)))
   }
   return poruke
 }
@@ -100,23 +99,26 @@ function bezKljuca(f: Filter, kljuc: keyof Filter): Filter {
   return kopija
 }
 
-// Oznake za sve zadate kriterijume; svaki tip je posebna oznaka.
-export function aktivniFilteri(f: Filter): AktivniFilter[] {
+// Oznake za sve zadate kriterijume; svaki tip je posebna oznaka. Tekst oznake je na izabranom jeziku
+// (tip i ciljna grupa se prikazuju kroz rečnik oznaka), a `bez` ostaje filter sa srpskim ključevima.
+export function aktivniFilteri(f: Filter, jezik: Jezik = 'sr'): AktivniFilter[] {
+  const t = recnici[jezik]
+  const o = t.filteri.oznake
   const lista: AktivniFilter[] = []
-  if (f.naziv) lista.push({ tekst: `Naziv: ${f.naziv}`, bez: bezKljuca(f, 'naziv') })
-  if (f.opis) lista.push({ tekst: `Opis: ${f.opis}`, bez: bezKljuca(f, 'opis') })
-  for (const t of f.tipovi ?? []) {
-    const ostali = (f.tipovi ?? []).filter((x) => x !== t)
+  if (f.naziv) lista.push({ tekst: `${o.naziv}: ${f.naziv}`, bez: bezKljuca(f, 'naziv') })
+  if (f.opis) lista.push({ tekst: `${o.opis}: ${f.opis}`, bez: bezKljuca(f, 'opis') })
+  for (const tip of f.tipovi ?? []) {
+    const ostali = (f.tipovi ?? []).filter((x) => x !== tip)
     const bez = ostali.length > 0 ? { ...f, tipovi: ostali } : bezKljuca(f, 'tipovi')
-    lista.push({ tekst: `Tip: ${t}`, bez })
+    lista.push({ tekst: `${o.tip}: ${t.oznakeTipova[tip] ?? tip}`, bez })
   }
-  if (f.ciljnaGrupa) lista.push({ tekst: `Ciljna grupa: ${f.ciljnaGrupa}`, bez: bezKljuca(f, 'ciljnaGrupa') })
-  if (f.datumOd) lista.push({ tekst: `Datum od: ${formatDatuma(f.datumOd)}`, bez: bezKljuca(f, 'datumOd') })
-  if (f.datumDo) lista.push({ tekst: `Datum do: ${formatDatuma(f.datumDo)}`, bez: bezKljuca(f, 'datumDo') })
-  if (f.cenaOd !== undefined) lista.push({ tekst: `Cena od: ${formatCene(f.cenaOd)}`, bez: bezKljuca(f, 'cenaOd') })
-  if (f.cenaDo !== undefined) lista.push({ tekst: `Cena do: ${formatCene(f.cenaDo)}`, bez: bezKljuca(f, 'cenaDo') })
-  if (f.minOcena !== undefined) lista.push({ tekst: `Najmanja ocena: ${f.minOcena}`, bez: bezKljuca(f, 'minOcena') })
-  if (f.tekstRecenzije) lista.push({ tekst: `U recenzijama: ${f.tekstRecenzije}`, bez: bezKljuca(f, 'tekstRecenzije') })
+  if (f.ciljnaGrupa) lista.push({ tekst: `${o.grupa}: ${t.oznakeGrupa[f.ciljnaGrupa] ?? f.ciljnaGrupa}`, bez: bezKljuca(f, 'ciljnaGrupa') })
+  if (f.datumOd) lista.push({ tekst: `${o.datumOd}: ${formatDatuma(f.datumOd, jezik)}`, bez: bezKljuca(f, 'datumOd') })
+  if (f.datumDo) lista.push({ tekst: `${o.datumDo}: ${formatDatuma(f.datumDo, jezik)}`, bez: bezKljuca(f, 'datumDo') })
+  if (f.cenaOd !== undefined) lista.push({ tekst: `${o.cenaOd}: ${formatCene(f.cenaOd, jezik)}`, bez: bezKljuca(f, 'cenaOd') })
+  if (f.cenaDo !== undefined) lista.push({ tekst: `${o.cenaDo}: ${formatCene(f.cenaDo, jezik)}`, bez: bezKljuca(f, 'cenaDo') })
+  if (f.minOcena !== undefined) lista.push({ tekst: `${o.minOcena}: ${f.minOcena}`, bez: bezKljuca(f, 'minOcena') })
+  if (f.tekstRecenzije) lista.push({ tekst: `${o.recenzija}: ${f.tekstRecenzije}`, bez: bezKljuca(f, 'tekstRecenzije') })
   return lista
 }
 

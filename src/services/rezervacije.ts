@@ -1,11 +1,12 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6: dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7: proveriKolicinu izdvojen iz DijalogRezervacije.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/17-zadatak6-ispravka1.md, ai-log/21-zadatak7-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: izmeni kopira samo tri dozvoljena polja. Zadatak 6: dodato proveriDodavanje i tekstDodavanja (ispravljeno posle pregleda). Zadatak 7: proveriKolicinu izdvojen iz DijalogRezervacije. Zadatak 12: proveriKolicinu vraća ključ greške, tekstDodavanja prima jezik.
  * (4) Uočena ograničenja ili greške: pregled Zadatka 6 je našao duplirano pravilo „99 po stavci” u dijalogu i u povratku posle prijave; izdvojeno i testirano.
  */
 
+import { recnici, type Jezik } from '../i18n/index.ts'
 import type { Biljka, Preuzimanje, Rezervacija } from '../models/modeli.ts'
 
 // Količina mora biti ceo broj od 1 do 99.
@@ -13,10 +14,10 @@ function ispravnaKolicina(n: number): boolean {
   return Number.isInteger(n) && n >= 1 && n <= 99
 }
 
-// Količina iz polja za unos: poruka o grešci ili null. Koriste je oba dijaloga (rezervacija i izmena).
+// Količina iz polja za unos: ključ greške („kolicinaOpseg”, tekst je u rečniku) ili null. Koriste je oba dijaloga (rezervacija i izmena).
 export function proveriKolicinu(tekst: string): string | null {
   const n = Number(tekst)
-  if (tekst.trim() === '' || !ispravnaKolicina(n)) return 'Unesite ceo broj od 1 do 99.'
+  if (tekst.trim() === '' || !ispravnaKolicina(n)) return 'kolicinaOpseg'
   return null
 }
 
@@ -64,9 +65,9 @@ export function proveriDodavanje(
   return { moze: ispravnaKolicina(kolicina) && ispravnaKolicina(ukupno), povecava: ista !== undefined, postojeca, ukupno }
 }
 
-// Tekst obaveštenja posle uspešne rezervacije.
-export function tekstDodavanja(naziv: string, d: { povecava: boolean; ukupno: number }): string {
-  return d.povecava ? `Količina povećana: ${naziv} × ${d.ukupno} u korpi` : `Rezervisano: ${naziv} × ${d.ukupno}`
+// Tekst obaveštenja posle uspešne rezervacije (rečenicu pravi rečnik izabranog jezika).
+export function tekstDodavanja(naziv: string, d: { povecava: boolean; ukupno: number }, jezik: Jezik = 'sr'): string {
+  return recnici[jezik].obavestenja.dodato(naziv, d)
 }
 
 // Izmena samo za „rezervisano”.

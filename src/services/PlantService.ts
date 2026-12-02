@@ -1,13 +1,14 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama.
+ * (2) Upit: ai-log/03-zadatak2-izvrsilac.md, ai-log/05-zadatak3-izvrsilac.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 2 prema planu; pregleda ga AI pregledač. U Zadatku 3: tipovi se porede preko normalizuj, localeCompare sa 'sr-Latn', bez ! u funkcijama. Zadatak 12: TEKST_SVETLA i TEKST_VODE su sada iz srpskog rečnika (engleski parnjaci su u en.ts).
  * (4) Uočena ograničenja ili greške: pregled Zadatka 2: tipovi su se poredili bez normalizuj, localeCompare je koristio 'sr', a u funkcijama su stajali operatori „!”; ispravljeno u Zadatku 3.
  */
 
 import type { Biljka, Filter, Nivo } from '../models/modeli.ts'
 import { BILJKE } from '../data/biljke.ts'
+import { recnici } from '../i18n/index.ts'
 import { normalizuj } from './tekst.ts'
 
 export { BILJKE }
@@ -75,20 +76,8 @@ export function sveCiljneGrupe(biljke: Biljka[]): string[] {
   return jedinstveno(biljke.flatMap((b) => b.ciljneGrupe))
 }
 
-export const TEKST_SVETLA: Record<Nivo, string> = {
-  1: 'skoro bez svetla (soba bez prozora, uz veštačko svetlo)',
-  2: 'malo svetla (dalje od prozora ili senovit ugao)',
-  3: 'umereno svetlo (blizu prozora, bez direktnog sunca)',
-  4: 'dosta svetla (svetao prozor, nekoliko sati sunca)',
-  5: 'puno direktnog sunca (južni prozor ili otvoren prostor)',
-}
-
-export const TEKST_VODE: Record<Nivo, string> = {
-  1: 'na 2–3 nedelje',
-  2: 'jednom u dve nedelje',
-  3: 'jednom nedeljno',
-  4: 'dvaput nedeljno',
-  5: 'svaki dan',
-}
+// Tekstovi nivoa svetla i vode su u rečnicima (i18n); ovde su srpski, a stranica biljke koristi rečnik izabranog jezika.
+export const TEKST_SVETLA: Record<Nivo, string> = recnici.sr.biljka.tekstSvetla
+export const TEKST_VODE: Record<Nivo, string> = recnici.sr.biljka.tekstVode
 
 /* REFLEKSIJA (autor, 50–100 reči): */

@@ -1,12 +1,13 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika. Zadatak 11: ucitaj vraća sva četiri demo korisnika; sessionStorage ključ za zatvoren panel sudo. Ispravka 1: stari sačuvani podaci se dopunjuju demo nalozima koji nedostaju.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/31-zadatak9-izvrsilac.md, ai-log/40-zavrsni-ispravke.md, ai-log/42-zadatak11-izvrsilac.md, ai-log/44-zadatak11-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: proverava se i oblik elemenata, a aktivni korisnik mora postojati. Zadatak 9: podešavanja Ollame (rootkit_ollama). Završne ispravke: sačuvana prazna lista korisnika vraća demo korisnika. Zadatak 11: ucitaj vraća sva četiri demo korisnika; sessionStorage ključ za zatvoren panel sudo. Ispravka 1: stari sačuvani podaci se dopunjuju demo nalozima koji nedostaju. Zadatak 12: ucitajJezik i sacuvajJezik (ključ rootkit_jezik, van KLJUCEVI).
  * (4) Uočena ograničenja ili greške: pregled je našao da su se elementi nizova (npr. "[null]") propuštali i kasnije rušili aplikaciju; ispravljeno; sitno, nije ispravljeno: sacuvaj piše četiri ključa jedan po jedan (nije atomski), a jeSkupRecenzija ne proverava ključeve.
  */
 
 import { DEMO_KORISNICI, DEMO_REZERVACIJE } from '../data/demo.ts'
+import { jeJezik, type Jezik } from '../i18n/index.ts'
 import { dopuniDemoNalozima } from './demoNalozi.ts'
 import type { Korisnik, Recenzija, Rezervacija } from '../models/modeli.ts'
 
@@ -138,6 +139,28 @@ export function sacuvajOllamu(p: OllamaPodesavanja): void {
     localStorage.setItem(KLJUC_OLLAMA, JSON.stringify(p))
   } catch {
     // localStorage nije dostupan: podešavanja važe do osvežavanja stranice.
+  }
+}
+
+// ---------- jezik interfejsa ----------
+// Zaseban ključ, van KLJUCEVI: „Vrati demo podatke” ne menja izbor jezika.
+export const KLJUC_JEZIK = 'rootkit_jezik'
+
+// Sačuvan izbor ili „sr”; pokvaren ili nepoznat zapis se ignoriše. Zapis je običan tekst („sr” ili „en”).
+export function ucitajJezik(): Jezik {
+  try {
+    const tekst = localStorage.getItem(KLJUC_JEZIK)
+    return jeJezik(tekst) ? tekst : 'sr'
+  } catch {
+    return 'sr'
+  }
+}
+
+export function sacuvajJezik(jezik: Jezik): void {
+  try {
+    localStorage.setItem(KLJUC_JEZIK, jezik)
+  } catch {
+    // localStorage nije dostupan: izbor važi do osvežavanja stranice.
   }
 }
 

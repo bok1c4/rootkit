@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: novi testovi za trim i zabranu izmene korisničkog imena.
+ * (2) Upit: ai-log/05-zadatak3-izvrsilac.md, ai-log/07-zadatak3-ispravka1.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 3 prema planu; pregleda ga AI pregledač. Ispravljeno posle pregleda: novi testovi za trim i zabranu izmene korisničkog imena. Zadatak 12: testovi prilagođeni ključevima grešaka i dopunjeni engleskim primerima.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -46,6 +46,32 @@ test('validirajKorisnika: email i telefon', () => {
   })
 })
 
+test('validirajKorisnika: vraća ključeve grešaka, a ne rečenice', () => {
+  const g = validirajKorisnika(
+    { ...dobar, ime: '', prezime: '', adresa: '', email: '', telefon: '', omiljeneVrste: [], korisnickoIme: '', lozinka: '' },
+    [],
+  )
+  expect(g).toEqual({
+    ime: 'imeObavezno',
+    prezime: 'prezimeObavezno',
+    adresa: 'adresaObavezna',
+    email: 'emailPrazan',
+    telefon: 'telefonPrazan',
+    omiljeneVrste: 'vrsteObavezne',
+    korisnickoIme: 'korisnickoImePrazno',
+    lozinka: 'lozinkaPrazna',
+  })
+  expect(validirajKorisnika({ ...dobar, email: 'ana@primer' }, [])).toEqual({ email: 'emailOblik' })
+  expect(validirajKorisnika({ ...dobar, telefon: '12345' }, [])).toEqual({ telefon: 'telefonOblik' })
+  expect(validirajKorisnika({ ...dobar, lozinka: '123' }, [])).toEqual({ lozinka: 'lozinkaKratka' })
+  expect(validirajKorisnika(dobar, [dobar])).toEqual({ korisnickoIme: 'korisnickoImeZauzeto' })
+  expect(izmeniProfil([], 'ana', dobar)).toEqual({ ok: false, greske: { korisnickoIme: 'korisnikNijePronadjen' } })
+  expect(izmeniProfil([dobar], 'ana', { ...dobar, korisnickoIme: 'bob' })).toEqual({
+    ok: false,
+    greske: { korisnickoIme: 'korisnickoImeSeNeMenja' },
+  })
+})
+
 test('registruj', () => {
   const reg = registruj([], dobar)
   expect(reg.ok && reg.korisnici.length).toBe(1)
@@ -75,7 +101,7 @@ test('izmeniProfil: zamenjuje korisnika, ostala polja se menjaju', () => {
 test('izmeniProfil: korisničko ime se ne može menjati', () => {
   const marko = { ...dobar, korisnickoIme: 'marko' }
   const r = izmeniProfil([dobar, marko], 'ana', { ...dobar, korisnickoIme: 'anica' })
-  expect(r).toEqual({ ok: false, greske: { korisnickoIme: 'Korisničko ime se ne može menjati.' } })
+  expect(r).toEqual({ ok: false, greske: { korisnickoIme: 'korisnickoImeSeNeMenja' } })
   expect(izmeniProfil([dobar, marko], 'ana', { ...dobar, korisnickoIme: 'marko' }).ok).toBe(false)
 })
 
