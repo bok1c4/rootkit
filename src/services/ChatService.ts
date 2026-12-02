@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika; Ollama ne sme da potvrdi, zada količinu ili preuzimanje.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -16,6 +16,7 @@ export interface Okolina {
   stanje: StanjeAgenta
   biljke: Biljka[]
   prijavljen: boolean
+  ime?: string
   ollama?: { adresa: string; model: string }
 }
 
@@ -33,11 +34,13 @@ async function handleUserInput(poruka: string, okolina: Okolina): Promise<Ishod>
   if (namera.intent === 'nlu_fallback' && okolina.ollama && poruka.trim() !== '') {
     try {
       namera = await prepoznajOllamom(poruka, okolina.stanje, okolina.biljke, okolina.ollama.adresa, okolina.ollama.model)
+      // Bezbednost: model ne sme da potvrdi rezervaciju niti da zada njene podatke; to rade samo pravila.
+      if (namera.intent === 'confirm' || namera.intent === 'quantity' || namera.intent === 'pickup') namera = { intent: 'nlu_fallback' }
     } catch {
       upozorenje = 'Ollama nije odgovorila ispravno; nastavljam sa ugrađenim pravilima.'
     }
   }
-  const { stanje, odgovori } = sledeciKorak(okolina.stanje, namera, okolina.biljke, okolina.prijavljen)
+  const { stanje, odgovori } = sledeciKorak(okolina.stanje, namera, okolina.biljke, okolina.prijavljen, okolina.ime)
   return upozorenje === undefined ? { stanje, odgovori } : { stanje, odgovori, upozorenje }
 }
 

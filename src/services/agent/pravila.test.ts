@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -107,6 +107,20 @@ test('svi brzi odgovori za pretragu prepoznaju se kao pretraga', () => {
   for (const b of ['Nađi biljku', 'Naruči biljku', 'Pomoć', 'Još predloga', 'nazad', 'ispočetka']) {
     expect(pk(b).intent, b).not.toBe('nlu_fallback')
   }
+})
+
+test('višerečni izrazi u drugom padežu i „iskusan” u padežu', () => {
+  expect(pk('za sobu bez sunca')).toEqual({ intent: 'search', filter: { ciljnaGrupa: 'soba bez sunca' } })
+  expect(pk('za iskusne')).toEqual({ intent: 'search', filter: { ciljnaGrupa: 'iskusan' } })
+  expect(pk('za iskusnog baštovana')).toEqual({ intent: 'search', filter: { ciljnaGrupa: 'iskusan' } })
+  expect(pk('malo sunca bez svetla')).toEqual({ intent: 'nlu_fallback' })
+})
+
+test('„kupus” i „kupatilo” nisu naručivanje; „kupi” jeste', () => {
+  expect(p('kupus')).toEqual({ intent: 'nlu_fallback' })
+  expect(p('kupatilo')).toEqual({ intent: 'nlu_fallback' })
+  expect(p('kupi kaktus')).toEqual({ intent: 'order', biljkaId: 3 })
+  expect(p('želim da kupim lavandu')).toEqual({ intent: 'order', biljkaId: 2 })
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

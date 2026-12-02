@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: polje prethodniFilteri.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -30,6 +30,7 @@ export type Korak = 'pocetak' | 'pretraga' | 'nar_biljka' | 'nar_kolicina' | 'na
 export interface StanjeAgenta {
   korak: Korak
   filter: Filter // sabrani kriterijumi pretrage
+  prethodniFilteri: Filter[] // ranije verzije filtera, da „nazad” ukloni poslednji kriterijum
   pogoci: number[] // id-jevi svih pogodaka
   prikazano: number // koliko je pogodaka već prikazano
   nacrt: { biljkaId?: number; kolicina?: number; preuzimanje?: Preuzimanje } // rezervacija u pripremi

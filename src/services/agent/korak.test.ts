@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -54,7 +54,7 @@ test('naručivanje: biljka, količina, preuzimanje, potvrda, gost, kraj, nazad, 
   expect(k(POCETNO_STANJE, { intent: 'order' }).stanje.korak).toBe('nar_biljka')
 })
 
-test('ChatService primer: sažetak potvrde ima količinu, naziv i ukupnu cenu', () => {
+test('sažetak potvrde ima količinu, naziv i ukupnu cenu', () => {
   let n = k(POCETNO_STANJE, { intent: 'order', biljkaId: 2 })
   n = k(n.stanje, { intent: 'quantity', kolicina: 2 })
   n = k(n.stanje, { intent: 'pickup', preuzimanje: 'dostava' })
@@ -187,6 +187,68 @@ test('svaki odgovor ima bar jedan brzi odgovor, u svakom koraku i za svaku namer
     expect(r.odgovori[0].brzi).toContain('nazad')
     expect(r.odgovori[0].brzi).toContain('ispočetka')
   }
+})
+
+const NA_POTVRDI = (() => {
+  let n = k(POCETNO_STANJE, { intent: 'order', biljkaId: 2 })
+  n = k(n.stanje, { intent: 'quantity', kolicina: 2 })
+  return k(n.stanje, { intent: 'pickup', preuzimanje: 'licno' }).stanje
+})()
+
+test('about_user: ime prijavljenog, poziv gostu', () => {
+  const sa = sledeciKorak(POCETNO_STANJE, { intent: 'about_user' }, [A, B, C], true, 'Ana')
+  expect(sa.odgovori[0].tekst).toContain('Prijavljeni ste kao Ana.')
+  expect(sa.odgovori[0].tekst).toContain('Profil')
+  const gost = sledeciKorak(POCETNO_STANJE, { intent: 'about_user' }, [A, B, C], false, 'Ana')
+  expect(gost.odgovori[0].tekst).not.toContain('Ana')
+  expect(gost.odgovori[0].tekst).toContain('Prijavite se')
+  expect(gost.odgovori[0].prilog).toEqual({ tip: 'login_required' })
+})
+
+test('svaki odgovor pretrage počinje aktivnim kriterijumima', () => {
+  const s1 = k(POCETNO_STANJE, { intent: 'search', filter: { tipovi: ['malo svetla'] } })
+  expect(s1.odgovori[0].tekst.startsWith('Tražim: tip malo svetla.')).toBe(true)
+  const s2 = k(s1.stanje, { intent: 'search', filter: { naziv: 'lavanda' } })
+  expect(s2.odgovori[0].tekst.startsWith('Tražim: tip malo svetla, naziv lavanda.')).toBe(true)
+  const s3 = k(s2.stanje, { intent: 'search', filter: { cenaDo: 1000, datumOd: '2026-01-01', datumDo: '2026-12-31' } })
+  expect(s3.odgovori[0].tekst).toContain('cena do 1.000 RSD, godina 2026')
+})
+
+test('nula pogodaka: „nazad” je prvi brzi odgovor i uklanja poslednji kriterijum', () => {
+  const s1 = k(POCETNO_STANJE, { intent: 'search', filter: { tipovi: ['sobna'] } })
+  const s0 = k(s1.stanje, { intent: 'search', filter: { naziv: 'lavanda' } })
+  expect(s0.stanje.pogoci).toEqual([])
+  expect(s0.odgovori[0].brzi![0]).toBe('nazad')
+  expect(s0.odgovori[0].tekst).toContain('Recite „nazad” da uklonim poslednji kriterijum.')
+  const nazad = k(s0.stanje, { intent: 'back' })
+  expect(nazad.stanje.korak).toBe('pretraga')
+  expect(nazad.stanje.filter).toEqual({ tipovi: ['sobna'] })
+  expect(nazad.stanje.pogoci).toEqual([1, 3])
+  expect(nazad.odgovori[0].prilog).toMatchObject({ tip: 'plant_list' })
+  expect(nazad.odgovori[0].tekst).toContain('Tražim: tip sobna.')
+  expect(k(nazad.stanje, { intent: 'back' }).stanje).toEqual(POCETNO_STANJE)
+})
+
+test('pretraga usred rezervacije kaže da prekida rezervaciju i briše nacrt', () => {
+  const r = k(NA_POTVRDI, { intent: 'search', filter: { cenaDo: 1000 } })
+  expect(r.odgovori[0].tekst.startsWith('Prekidam rezervaciju i tražim: cena do 1.000 RSD.')).toBe(true)
+  expect(r.stanje.korak).toBe('pretraga')
+  expect(r.stanje.nacrt).toEqual({})
+  expect(r.stanje.filter).toEqual({ cenaDo: 1000 })
+  expect(k(NA_POTVRDI, { intent: 'search', filter: {} }).odgovori[0].tekst).toContain('Prekidam rezervaciju')
+})
+
+test('sažetak recenzije: najnovija recenzija u navodnicima, skraćena; bez ocena', () => {
+  const sans = k(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'sansevierija' } }).odgovori[0].tekst
+  expect(sans).toContain('Poslednja recenzija: „Lepa biljka.”')
+  const duga: typeof A = {
+    ...A,
+    recenzije: [{ autor: 'X', datum: '2027-01-01', ocena: 5, tekst: 'Cveta već tri meseca bez prestanka i svi u kancelariji su oduševljeni njome.' }],
+  }
+  const t = sledeciKorak(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'sansevierija' } }, [duga], true).odgovori[0].tekst
+  expect(t).toMatch(/Poslednja recenzija: „Cveta već tri meseca bez prestanka i svi u kancelariji su…”/)
+  const kaktus = k(POCETNO_STANJE, { intent: 'search', filter: { naziv: 'kaktus' } }).odgovori[0].tekst
+  expect(kaktus).toContain('Poslednja recenzija: još nema ocena')
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

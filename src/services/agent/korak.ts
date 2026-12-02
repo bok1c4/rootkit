@@ -1,12 +1,12 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: ime korisnika, „Tražim: …”, „nazad” uklanja poslednji kriterijum, prekid rezervacije, sažetak recenzije.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
-import type { Biljka, Filter } from '../../models/modeli.ts'
+import type { Biljka, Filter, Preuzimanje } from '../../models/modeli.ts'
 import type { Namera, Odgovor, StanjeAgenta } from '../../models/agent.ts'
 import { mnozinaBiljaka, mnozinaOcena } from '../../components/mnozina.ts'
 import { biljkaPoId, brojOcena, filtriraj, prosecnaOcena, rangCene } from '../PlantService.ts'
@@ -14,7 +14,7 @@ import { formatCene, formatDatuma, skrati } from '../format.ts'
 
 type Rezultat = { stanje: StanjeAgenta; odgovori: Odgovor[] }
 
-export const POCETNO_STANJE: StanjeAgenta = { korak: 'pocetak', filter: {}, pogoci: [], prikazano: 0, nacrt: {} }
+export const POCETNO_STANJE: StanjeAgenta = { korak: 'pocetak', filter: {}, prethodniFilteri: [], pogoci: [], prikazano: 0, nacrt: {} }
 
 const PO_STRANI = 3
 const NAZAD_I_ISPOCETKA = ['nazad', 'ispočetka']
@@ -43,6 +43,13 @@ function tekstOcene(b: Biljka): string {
   return `${String(prosecnaOcena(b)).replace('.', ',')} / 5 (${n} ${mnozinaOcena(n)})`
 }
 
+// Tekst najnovije recenzije u navodnicima, skraćen na oko 60 znakova.
+function sazetakRecenzije(b: Biljka): string {
+  if (b.recenzije.length === 0) return 'još nema ocena'
+  const najnovija = b.recenzije.reduce((a, r) => (r.datum > a.datum ? r : a))
+  return `„${skrati(najnovija.tekst, 60)}”`
+}
+
 // Jedan blok teksta po biljci: naziv, opis, tip, ciljna grupa, datum, cena sa rangom, ocena.
 function blokBiljke(b: Biljka): string {
   return [
@@ -53,6 +60,7 @@ function blokBiljke(b: Biljka): string {
     `Proizvedeno: ${formatDatuma(b.datumProizvodnje)}`,
     `Cena: ${formatCene(b.cena)} (${rangCene(b.cena)} rang)`,
     `Ocena: ${tekstOcene(b)}`,
+    `Poslednja recenzija: ${sazetakRecenzije(b)}`,
   ].join('\n')
 }
 
@@ -158,39 +166,77 @@ function prikaziPogotke(stanje: StanjeAgenta, biljke: Biljka[], od: number, uvod
   }
 }
 
+// Aktivni kriterijumi običnim rečima, redom kojim su dodavani: „tip malo svetla, naziv lavanda”.
+function opisiFilter(f: Filter): string {
+  const delovi: string[] = []
+  let datumGotov = false
+  for (const kljuc of Object.keys(f) as (keyof Filter)[]) {
+    if (kljuc === 'naziv') delovi.push(`naziv ${f.naziv}`)
+    else if (kljuc === 'opis') delovi.push(`opis ${f.opis}`)
+    else if (kljuc === 'tipovi') delovi.push(`tip ${(f.tipovi ?? []).join(' ili ')}`)
+    else if (kljuc === 'ciljnaGrupa') delovi.push(`ciljna grupa ${f.ciljnaGrupa}`)
+    else if (kljuc === 'cenaOd') delovi.push(`cena od ${formatCene(f.cenaOd ?? 0)}`)
+    else if (kljuc === 'cenaDo') delovi.push(`cena do ${formatCene(f.cenaDo ?? 0)}`)
+    else if (kljuc === 'minOcena') delovi.push(`ocena najmanje ${f.minOcena}`)
+    else if (kljuc === 'tekstRecenzije') delovi.push(`recenzija „${f.tekstRecenzije}”`)
+    else if (!datumGotov) {
+      datumGotov = true
+      const { datumOd, datumDo } = f
+      if (datumOd && datumDo && datumOd.slice(0, 4) === datumDo.slice(0, 4) && datumOd.endsWith('-01-01') && datumDo.endsWith('-12-31')) {
+        delovi.push(`godina ${datumOd.slice(0, 4)}`)
+      } else {
+        if (datumOd) delovi.push(`proizvedeno od ${formatDatuma(datumOd)}`)
+        if (datumDo) delovi.push(`proizvedeno do ${formatDatuma(datumDo)}`)
+      }
+    }
+  }
+  return delovi.join(', ')
+}
+
+// Pokreće pretragu sa datim filterom i vraća novo stanje i odgovor. `poslednji` je kriterijum
+// koji je korisnik upravo dodao (za poruku kad nema pogodaka); `uvod` je početak odgovora.
+function pokaziPretragu(filter: Filter, prethodni: Filter[], biljke: Biljka[], uvod: string, poslednji?: keyof Filter): Rezultat {
+  const ids = filtriraj(biljke, filter).map((b) => b.id)
+  const novo: StanjeAgenta = { korak: 'pretraga', filter, prethodniFilteri: prethodni, pogoci: ids, prikazano: Math.min(PO_STRANI, ids.length), nacrt: {} }
+  const aktivni = `${uvod}${opisiFilter(filter)}.`
+  if (ids.length === 0) {
+    const kljucevi = Object.keys(filter) as (keyof Filter)[]
+    const oznaka = OZNAKE_KRITERIJUMA[poslednji ?? kljucevi[kljucevi.length - 1]]
+    return {
+      stanje: novo,
+      odgovori: [
+        {
+          tekst: `${aktivni} Nema biljke koja ispunjava sve kriterijume. Najnoviji kriterijum je „${oznaka}”. Recite „nazad” da uklonim poslednji kriterijum.`,
+          brzi: ['nazad', 'ispočetka', 'Pomoć'],
+        },
+      ],
+    }
+  }
+  const prvi = `Našao sam ${mnozinaBiljaka(ids.length)}.`
+  const nastavak = ids.length > novo.prikazano ? `${prvi} Prikazujem prve ${novo.prikazano}:` : prvi
+  return { stanje: novo, odgovori: [prikaziPogotke(novo, biljke, 0, `${aktivni} ${nastavak}`)] }
+}
+
 function pretrazi(stanje: StanjeAgenta, noviFilter: Filter, biljke: Biljka[]): Rezultat {
-  const osnova = stanje.korak === 'pretraga' ? stanje : POCETNO_STANJE
+  const uPretrazi = stanje.korak === 'pretraga'
+  const prekida = stanje.korak === 'nar_kolicina' || stanje.korak === 'nar_preuzimanje' || stanje.korak === 'nar_potvrda'
+  const osnova = uPretrazi ? stanje : POCETNO_STANJE
   const kriterijumi = Object.keys(noviFilter) as (keyof Filter)[]
   if (kriterijumi.length === 0) {
     return {
       stanje: { ...osnova, korak: 'pretraga' },
       odgovori: [
         {
-          tekst:
-            'Po čemu da tražim? Možete da navedete naziv, opis (npr. „opis zalivanje”), tip, ciljnu grupu, godinu proizvodnje, cenu, ocenu ili reč iz recenzije.',
+          tekst: `${prekida ? 'Prekidam rezervaciju. ' : ''}Po čemu da tražim? Možete da navedete naziv, opis (npr. „opis zalivanje”), tip, ciljnu grupu, godinu proizvodnje, cenu, ocenu ili reč iz recenzije.`,
           brzi: [...BRZI_KRITERIJUMI, 'ispočetka'],
         },
       ],
     }
   }
-  const filter = { ...osnova.filter, ...noviFilter }
-  const ids = filtriraj(biljke, filter).map((b) => b.id)
-  const novo: StanjeAgenta = { korak: 'pretraga', filter, pogoci: ids, prikazano: Math.min(PO_STRANI, ids.length), nacrt: {} }
-  if (ids.length === 0) {
-    const poslednji = OZNAKE_KRITERIJUMA[kriterijumi[kriterijumi.length - 1]]
-    return {
-      stanje: novo,
-      odgovori: [
-        {
-          tekst: `Nema biljke koja ispunjava sve kriterijume. Najnoviji kriterijum je „${poslednji}”: probajte bez njega ili recite „ispočetka”.`,
-          brzi: ['ispočetka', 'nazad', 'Pomoć'],
-        },
-      ],
-    }
-  }
-  const prvi = `Našao sam ${mnozinaBiljaka(ids.length)}.`
-  const uvod = ids.length > novo.prikazano ? `${prvi} Prikazujem prve ${novo.prikazano}:` : prvi
-  return { stanje: novo, odgovori: [prikaziPogotke(novo, biljke, 0, uvod)] }
+  const imaStari = Object.keys(osnova.filter).length > 0
+  const prethodni = imaStari ? [...osnova.prethodniFilteri, osnova.filter] : osnova.prethodniFilteri
+  const uvod = prekida ? 'Prekidam rezervaciju i tražim: ' : 'Tražim: '
+  return pokaziPretragu({ ...osnova.filter, ...noviFilter }, prethodni, biljke, uvod, kriterijumi[kriterijumi.length - 1])
 }
 
 function jos(stanje: StanjeAgenta, biljke: Biljka[]): Rezultat {
@@ -218,7 +264,7 @@ function kolicina(stanje: StanjeAgenta, n: number, biljke: Biljka[]): Rezultat {
   return { stanje: novo, odgovori: [odgovorZaKorak(novo, biljke)] }
 }
 
-function preuzimanje(stanje: StanjeAgenta, nacin: 'dostava' | 'licno', biljke: Biljka[]): Rezultat {
+function preuzimanje(stanje: StanjeAgenta, nacin: Preuzimanje, biljke: Biljka[]): Rezultat {
   if (stanje.korak !== 'nar_preuzimanje' && stanje.korak !== 'nar_potvrda') {
     return bezPromene(stanje, biljke, 'Preuzimanje biramo kad naručujete. ')
   }
@@ -269,8 +315,15 @@ function nazad(stanje: StanjeAgenta, biljke: Biljka[]): Rezultat {
     case 'nar_kolicina':
       novo = { ...stanje, korak: 'nar_biljka', nacrt: {} }
       break
+    case 'pretraga': {
+      const prethodni = stanje.prethodniFilteri
+      if (prethodni.length === 0) {
+        novo = POCETNO_STANJE
+        break
+      }
+      return pokaziPretragu(prethodni[prethodni.length - 1], prethodni.slice(0, -1), biljke, 'Uklonio sam poslednji kriterijum. Tražim: ')
+    }
     case 'nar_biljka':
-    case 'pretraga':
       novo = POCETNO_STANJE
       break
     case 'pocetak':
@@ -289,10 +342,10 @@ function pomoc(stanje: StanjeAgenta, biljke: Biljka[]): Odgovor {
   }
 }
 
-function oKorisniku(stanje: StanjeAgenta, biljke: Biljka[], prijavljen: boolean): Odgovor {
+function oKorisniku(stanje: StanjeAgenta, biljke: Biljka[], prijavljen: boolean, ime?: string): Odgovor {
   if (prijavljen) {
     return {
-      tekst: 'Prijavljeni ste. Svoje podatke (ime, email, adresu, omiljene vrste) vidite i menjate na stranici Profil.',
+      tekst: `${ime ? `Prijavljeni ste kao ${ime}.` : 'Prijavljeni ste.'} Svoje podatke (ime, email, adresu, omiljene vrste) vidite i menjate na stranici Profil.`,
       brzi: brziZaKorak(stanje, biljke),
     }
   }
@@ -304,14 +357,20 @@ function oKorisniku(stanje: StanjeAgenta, biljke: Biljka[], prijavljen: boolean)
 }
 
 // Glavna funkcija agenta: (stanje, namera) → novo stanje i odgovori. Čista, bez bočnih efekata.
-export function sledeciKorak(stanje: StanjeAgenta, namera: Namera, biljke: Biljka[], prijavljen: boolean): Rezultat {
+export function sledeciKorak(
+  stanje: StanjeAgenta,
+  namera: Namera,
+  biljke: Biljka[],
+  prijavljen: boolean,
+  imeKorisnika?: string,
+): Rezultat {
   switch (namera.intent) {
     case 'greet':
       return { stanje, odgovori: [pozdrav()] }
     case 'help':
       return { stanje, odgovori: [pomoc(stanje, biljke)] }
     case 'about_user':
-      return { stanje, odgovori: [oKorisniku(stanje, biljke, prijavljen)] }
+      return { stanje, odgovori: [oKorisniku(stanje, biljke, prijavljen, imeKorisnika)] }
     case 'back':
       return nazad(stanje, biljke)
     case 'restart':

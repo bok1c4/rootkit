@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md
- * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Fetch je zamenjen lažnim (vi.stubGlobal); nijedan pravi server se ne kontaktira.
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md
+ * (3) Korišćenje i izmene: Testove je generisao AI izvršilac u Zadatku 8 iz plana (prvo testovi, pa kod); pregleda ih AI pregledač. Ispravka 1: testovi za nalaze pregleda. Fetch je zamenjen lažnim (vi.stubGlobal); nijedan pravi server se ne kontaktira.
  * (4) Uočena ograničenja ili greške: nisu uočena
  */
 
@@ -142,6 +142,28 @@ test('ChatService bez Ollame koristi pravila', async () => {
   const r = await ChatService.handleUserInput('do 1000', { stanje: POCETNO_STANJE, biljke: [A, B, C], prijavljen: false })
   expect(r.stanje.pogoci).toEqual([2])
   expect(r.upozorenje).toBeUndefined()
+})
+
+test.each([
+  ['confirm', '{"intent":"confirm"}'],
+  ['quantity', '{"intent":"quantity","kolicina":5}'],
+  ['pickup', '{"intent":"pickup","preuzimanje":"dostava"}'],
+])('ChatService: Ollama ne sme da zada %s', async (_naziv, response) => {
+  stubFetch(lazniOdgovor(response))
+  const potvrda = {
+    ...POCETNO_STANJE,
+    korak: 'nar_potvrda' as const,
+    nacrt: { biljkaId: 2, kolicina: 2, preuzimanje: 'licno' as const },
+  }
+  const r = await ChatService.handleUserInput('hocu onu mirisnu', { ...okolina, stanje: potvrda, prijavljen: true })
+  expect(r.stanje).toEqual(potvrda)
+  expect(r.odgovori.some((o) => o.prilog?.tip === 'create_order')).toBe(false)
+  expect(r.odgovori[0].tekst).toContain('Nisam razumeo')
+})
+
+test('ChatService prosleđuje ime korisnika', async () => {
+  const r = await ChatService.handleUserInput('ko sam ja', { stanje: POCETNO_STANJE, biljke, prijavljen: true, ime: 'Ana' })
+  expect(r.odgovori[0].tekst).toContain('Prijavljeni ste kao Ana.')
 })
 
 /* REFLEKSIJA (autor, 50–100 reči): */

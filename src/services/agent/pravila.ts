@@ -35,19 +35,28 @@ function samoOve(rec: string[], ...dozvoljene: string[]): boolean {
   return rec.length > 0 && rec.every((r) => dozvoljene.includes(r))
 }
 
-// Osnova reči za prepoznavanje padeža: reč bez poslednjeg slova („lavandu” → „lavand”).
-function osnova(rec: string): string {
-  const n = normalizuj(rec)
-  return n.length >= 5 ? n.slice(0, -1) : n
+// Da li token iz poruke pokriva katalošku reč. Reč duža od `minOsnova` slova prepoznaje se po osnovi
+// (bez poslednjeg slova, zbog padeža); kraće reči moraju da se poklope cele („bez”, „Poto”).
+// Reč na „-an” ima i drugu osnovu bez „an” („iskusan” → „iskusn”: iskusne, iskusnog).
+function pokrivaRec(token: string, rec: string, minOsnova: number): boolean {
+  if (rec.length <= minOsnova) return token === rec
+  const osnove = [rec.slice(0, -1)]
+  if (rec.length >= 6 && rec.endsWith('an')) osnove.push(rec.slice(0, -2))
+  return osnove.some((o) => token.startsWith(o))
 }
 
 // Da li tekst (reči razdvojene jednim razmakom) sadrži katalošku reč ili izraz „po osnovi”.
-// Osnova mora imati bar 4 slova; kratke reči (npr. „Poto”) moraju se poklopiti cele.
-export function sadrziOsnovu(tekst: string, rec: string): boolean {
-  const n = normalizuj(rec)
-  if (n.length < 4) return false
-  if (n.length < 5) return ` ${tekst} `.includes(` ${n} `)
-  return ` ${tekst}`.includes(` ${osnova(n)}`)
+// Izraz od više reči: svaka njegova reč mora da stoji po osnovi, jedna za drugom
+// („za sobu bez sunca” pogađa „soba bez sunca”). Jedna reč mora imati osnovu od bar 4 slova.
+export function sadrziOsnovu(tekst: string, izraz: string): boolean {
+  const recZaRec = reci(izraz)
+  if (recZaRec.length === 0 || (recZaRec.length === 1 && recZaRec[0].length < 4)) return false
+  const minOsnova = recZaRec.length > 1 ? 3 : 4
+  const tokeni = tekst.split(' ')
+  for (let i = 0; i + recZaRec.length <= tokeni.length; i++) {
+    if (recZaRec.every((rec, k) => pokrivaRec(tokeni[i + k], rec, minOsnova))) return true
+  }
+  return false
 }
 
 function prvaRec(naziv: string): string {
@@ -66,7 +75,7 @@ export function izvuciFilter(poruka: string, biljke: Biljka[]): Filter {
   const filter: Filter = {}
   const uzmi = (izraz: RegExp): RegExpExecArray | null => {
     const m = izraz.exec(tekst)
-    if (m) tekst = tekst.replace(m[0], ' ').replace(/\s+/g, ' ').trim()
+    if (m) tekst = `${tekst.slice(0, m.index)} ${tekst.slice(m.index + m[0].length)}`.replace(/\s+/g, ' ').trim()
     return m
   }
 
@@ -122,7 +131,7 @@ export function prepoznajPravilima(poruka: string, stanje: StanjeAgenta, biljke:
   if (samoOve(rec, 'da', 'potvrdi', 'potvrdjujem')) return { intent: 'confirm' }
   if (samoOve(rec, 'ne', 'odustani', 'odustajem')) return { intent: 'deny' }
 
-  if (imaPocetak(rec, 'naruc', 'rezervis', 'kup')) {
+  if (imaPocetak(rec, 'naruc', 'rezervis') || imaRec(rec, 'kupi', 'kupiti', 'kupim', 'kupujem')) {
     const biljka = pronadjiBiljku(tekst, biljke)
     if (biljka) return { intent: 'order', biljkaId: biljka.id }
     if (stanje.korak === 'pretraga' && stanje.pogoci.length === 1) return { intent: 'order', biljkaId: stanje.pogoci[0] }
