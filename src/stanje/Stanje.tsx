@@ -1,8 +1,8 @@
 /*
  * AI USE DISCLOSURE
  * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto. Završne ispravke: odjava briše zapamćenu nameru prijave.
+ * (2) Upit: ai-log/09-zadatak4-izvrsilac.md, ai-log/11-zadatak4-ispravka1.md, ai-log/40-zavrsni-ispravke.md, ai-log/46-zadatak12-izvrsilac.md
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 4; posle pregleda je reducer izdvojen u services/stanje.ts, a funkcije konteksta stabilizovane (useCallback/useMemo); pregleda ga AI pregledač. Završne ispravke: vratiObrisano prima rezervaciju i njeno mesto. Završne ispravke: odjava briše zapamćenu nameru prijave. Zadatak 12: biljke se prevode (biljkeNaJeziku) po izabranom jeziku; greška profila je ključ.
  * (4) Uočena ograničenja ili greške: pregled je našao netestiran reducer van services i nestabilne identitete funkcija konteksta; ispravljeno; sitno, nije ispravljeno: izvođenje „Ime P.” nije testirano, a crypto.randomUUID traži siguran kontekst (localhost je u redu).
  */
 
@@ -10,6 +10,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
 import type { Biljka, Korisnik, Preuzimanje, Rezervacija } from '../models/modeli.ts'
 import { BILJKE } from '../services/PlantService.ts'
+import { biljkeNaJeziku } from '../services/biljkeNaJeziku.ts'
+import { useJezik } from './Jezik.tsx'
 import { obrisi as obrisiNameru } from '../services/namera.ts'
 import { vratiDemoPodatke, sacuvaj, ucitaj } from '../services/skladiste.ts'
 import { reducer, type Izmene, type Podaci } from '../services/stanje.ts'
@@ -34,7 +36,7 @@ export interface StanjeVrednost {
   korisnici: Korisnik[]
   aktivni: Korisnik | null
   rezervacije: Rezervacija[]
-  biljke: Biljka[] // BILJKE + recenzije iz skladišta
+  biljke: Biljka[] // BILJKE na izabranom jeziku + recenzije iz skladišta
   demoEpoha: number // raste svaki put kad se vrate demo podaci (agent tada počinje ispočetka)
   prijava(korisnickoIme: string, lozinka: string): boolean
   odjava(): void
@@ -67,6 +69,7 @@ const StanjeKontekst = createContext<StanjeVrednost | null>(null)
 const ObavestenjaKontekst = createContext<ObavestenjaVrednost | null>(null)
 
 export function StanjeProvider({ children }: { children: ReactNode }) {
+  const { jezik } = useJezik()
   const [s, dispatch] = useReducer(reducer, undefined, pocetno)
   const [lista, postaviListu] = useState<Obavestenje[]>([])
 
@@ -79,9 +82,10 @@ export function StanjeProvider({ children }: { children: ReactNode }) {
     sacuvaj({ korisnici: s.korisnici, aktivni: s.aktivni, rezervacije: s.rezervacije, recenzije: s.recenzije })
   }, [s.korisnici, s.aktivni, s.rezervacije, s.recenzije])
 
+  // Biljke sa tekstovima izabranog jezika; recenzije koje su korisnici sami napisali ostaju na jeziku na kom su napisane.
   const biljke = useMemo(
-    () => BILJKE.map((b) => ({ ...b, recenzije: [...b.recenzije, ...(s.recenzije[b.id] ?? [])] })),
-    [s.recenzije],
+    () => biljkeNaJeziku(BILJKE, jezik).map((b) => ({ ...b, recenzije: [...b.recenzije, ...(s.recenzije[b.id] ?? [])] })),
+    [s.recenzije, jezik],
   )
 
   const aktivni = useMemo(
@@ -106,7 +110,7 @@ export function StanjeProvider({ children }: { children: ReactNode }) {
   }, [])
   const izmenaProfila = useCallback((korisnik: Korisnik) => {
     const { aktivni: ime, korisnici } = trenutno.current
-    if (ime === null) return { korisnickoIme: 'Prijavite se da biste menjali profil.' }
+    if (ime === null) return { korisnickoIme: 'profilPrijava' } // ključ greške; tekst je u rečniku
     const r = izmeniProfil(korisnici, ime, korisnik)
     if (!r.ok) return r.greske
     dispatch({ tip: 'izmenaProfila', korisnik })
