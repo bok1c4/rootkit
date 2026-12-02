@@ -1,9 +1,26 @@
 /*
  * AI USE DISCLOSURE
- * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za programiranje]. https://claude.com/claude-code
- * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md, ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md, ai-log/48-zadatak13-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md, ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
- * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu. Završne ispravke: „od 2025” i „do 2026” su datumske granice, a ne cena; „od X do Y” se čita kao opseg. Zadatak 13: prepoznavač razume i engleski (ključne reči, nazivi biljaka, tipova i grupa na oba jezika, cele reči, množina sa „s”); godina je samo 2020–2035 (R34), a broj uz „dinara/rsd” je cena. Drugi završni pregled: „jeftinije/manje/niže od N” i „cheaper/less than N” su gornja granica, „skuplje/više od N” i „more expensive/more than N” donja; „ili više / or more” iza ocene je deo ocene; „my name is …” nije pretraga po nazivu; „kaktus” nalazi Mamilariju.
- * (4) Uočena ograničenja ili greške: pregled je našao da „za sobu bez sunca” i „za iskusne” nisu prepoznati i da „kup” pogađa „kupus” i „kupatilo”; ispravljeno. Ispravka 2: zapis ovog bloka dopunjen; Zadatak 13: godina je datum samo 2020–2035 i nikad uz „din/dinara/rsd” (R34); sitno, nije ispravljeno: opšte reči („back”, „name”) u oba jezika mogu da se poklope sa običnim rečima, a sam broj „2000” je nerazumevanje.
+ * (1) Alat: Anthropic. (2026). Claude Code (Claude Opus 5.5 i Claude Sonnet 5.5) [AI pomoćnik za
+ *     programiranje]. https://claude.com/claude-code
+ * (2) Upit: ai-log/25-zadatak8-izvrsilac.md, ai-log/27-zadatak8-ispravka1.md,
+ *     ai-log/29-zadatak8-ispravka2.md, ai-log/40-zavrsni-ispravke.md,
+ *     ai-log/48-zadatak13-izvrsilac.md, ai-log/52-zadatak14-ispravka1.md,
+ *     ai-log/56-zavrsni-2-ispravke.md (grana razvoj)
+ * (3) Korišćenje i izmene: Fajl je generisao AI izvršilac u Zadatku 8 iz plana; pregleda ga AI
+ *     pregledač. Ispravka 1: višerečni izrazi se prepoznaju reč po reč (osnova po reči), osnova
+ *     „-an” („iskusne”), „kupi…” samo kao cela reč, isecanje prepoznatog dela po indeksu. Završne
+ *     ispravke: „od 2025” i „do 2026” su datumske granice, a ne cena; „od X do Y” se čita kao
+ *     opseg. Zadatak 13: prepoznavač razume i engleski (ključne reči, nazivi biljaka, tipova i
+ *     grupa na oba jezika, cele reči, množina sa „s”); godina je samo 2020–2035 (R34), a broj uz
+ *     „dinara/rsd” je cena. Drugi završni pregled: „jeftinije/manje/niže od N” i „cheaper/less than
+ *     N” su gornja granica, „skuplje/više od N” i „more expensive/more than N” donja; „ili više /
+ *     or more” iza ocene je deo ocene; „my name is …” nije pretraga po nazivu; „kaktus” nalazi
+ *     Mamilariju.
+ * (4) Uočena ograničenja ili greške: pregled je našao da „za sobu bez sunca” i „za iskusne” nisu
+ *     prepoznati i da „kup” pogađa „kupus” i „kupatilo”; ispravljeno. Ispravka 2: zapis ovog bloka
+ *     dopunjen; Zadatak 13: godina je datum samo 2020–2035 i nikad uz „din/dinara/rsd” (R34);
+ *     sitno, nije ispravljeno: opšte reči („back”, „name”) u oba jezika mogu da se poklope sa
+ *     običnim rečima, a sam broj „2000” je nerazumevanje.
  */
 
 import type { Biljka, Filter } from '../../models/modeli.ts'
