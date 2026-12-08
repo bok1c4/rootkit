@@ -1,4 +1,8 @@
-# Rootkit
+# rootkit
+
+UI prototype of a plant shop for people at a desk, with a bilingual text agent (sudo). React, TypeScript.
+
+`web` · `React` `TypeScript` `Vite` · [bok1c4.com](https://bok1c4.com/#work)
 
 Prototip korisničkog interfejsa digitalne prodavnice biljaka za ljude koji sede za računarom (programere i gejmere). Svaka biljka je predstavljena kao hardverska komponenta, sa šifrom modela i tabelom specifikacije, a tekstualni agent **sudo** (`>_`) traži biljke i prima rezervacije. Semestralni projekat iz predmeta Interakcija čovek–računar, 2026.
 
